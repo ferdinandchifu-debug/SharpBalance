@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f764a" />
+  <link rel="manifest" href="manifest.json" />
+  <title>SharpBalance — POS Accounting</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root {
+      --bg: #f4f7f5;
+      --card: #ffffff;
+      --primary: #0f764a;
+      --primary-dark: #0a5837;
+      --primary-light: #e6f4ee;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --warn: #d97706;
+      --warn-bg: #fef3c7;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 76px;
+    }
+    .hidden { display: none !important; }
+    .container { max-width: 480px; margin: 0 auto; padding: 14px; }
+
+    /* Header */
+    .topbar {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 14px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .topbar-inner {
+      max-width: 480px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .brand { font-size: 18px; font-weight: 800; color: var(--primary); }
+    .status-pill {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    /* Sticky Terminal Transactions header */
+    .tx-header-sticky {
+      position: sticky;
+      top: 56px;
+      z-index: 15;
+      background: var(--card);
+      padding: 10px 0;
+      margin: -4px 0 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* Cards */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    }
+    .hero-card {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      border: none;
+    }
+    .hero-label { font-size: 13px; opacity: 0.92; font-weight: 600; }
+    .hero-amount { font-size: 30px; font-weight: 800; margin: 4px 0; }
+    .hero-sub { font-size: 12px; opacity: 0.85; }
+    .badge-light {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.18);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    /* Grids & Pills */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .pill-row { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 10px; }
+    .pill {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    /* Inputs & Buttons */
+    label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+    input[type="number"], input[type="text"], input[type="email"], input[type="password"], input[type="date"], select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 15px;
+      background: #fff;
+      color: var(--text);
+    }
+    .field { margin-bottom: 10px; }
+    .btn {
+      width: 100%;
+      padding: 11px 14px;
+      border: none;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-outline { background: #fff; color: var(--primary); border: 1px solid var(--primary); }
+    .btn-danger { background: var(--danger-bg); color: var(--danger); }
+    .btn-sm { padding: 6px 10px; font-size: 12px; width: auto; }
+    .quick-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 6px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    /* Transaction rows */
+    .tx-row {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      margin-bottom: 8px;
+      background: #fafcfb;
+    }
+    .tx-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 8px; }
+    .tx-type { font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 6px; }
+    .tx-deposit { background: var(--primary-light); color: var(--primary-dark); }
+    .tx-withdrawal { background: #fee2e2; color: #b91c1c; }
+    .tx-meta { display: flex; justify-content: space-between; align-items: center; font-size: 12px; margin-top: 6px; color: var(--muted); }
+    .switch-label { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--text); margin: 0; }
+
+    /* Variance banners */
+    .banner { padding: 12px; border-radius: 12px; font-weight: 700; font-size: 14px; text-align: center; margin-top: 10px; }
+    .banner-ok { background: var(--primary-light); color: var(--primary-dark); }
+    .banner-bad { background: var(--danger-bg); color: var(--danger); }
+    .banner-warn { background: var(--warn-bg); color: var(--warn); }
+
+    /* Rows */
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+    }
+    .stat-row:last-child { border-bottom: none; }
+    .muted { color: var(--muted); font-size: 12px; }
+    .bold { font-weight: 800; }
+
+    /* Bottom Nav */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 4px 10px;
+      z-index: 30;
+    }
+    .nav-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      cursor: pointer;
+    }
+    .nav-btn.active { color: var(--primary); }
+    .nav-icon { font-size: 18px; }
+
+    /* Auth Screen */
+    .auth-wrap { max-width: 400px; margin: 40px auto; padding: 16px; }
+  </style>
+</head>
+<body>
+
+  <!-- AUTH VIEW -->
+  <div id="authView" class="auth-wrap hidden">
+    <div class="card">
+      <div class="brand" style="font-size:24px; margin-bottom:4px;">SharpBalance</div>
+      <div class="muted" style="margin-bottom:16px;">Sign in to sync your POS records across devices.</div>
+      <div class="field">
+        <label>Email</label>
+        <input type="email" id="authEmail" placeholder="you@example.com" />
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <input type="password" id="authPassword" placeholder="Minimum 6 characters" />
+      </div>
+      <div id="authMsg" class="muted" style="color:var(--danger); margin-bottom:10px;"></div>
+      <button class="btn btn-primary" onclick="handleLogin()">Sign In</button>
+      <button class="btn btn-outline" style="margin-top:8px;" onclick="handleSignup()">Create Account</button>
+      <button class="btn" style="margin-top:8px; background:#f3f4f6; color:#374151;" onclick="continueOffline()">Continue Offline (Guest Mode)</button>
+    </div>
+  </div>
+
+  <!-- MAIN APP -->
+  <div id="appShell" class="hidden">
+    <div class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">SharpBalance</div>
+        <div class="status-pill" id="syncBadge">Local Mode</div>
+      </div>
+    </div>
+
+    <div class="container">
+      <!-- HOME -->
+      <section id="tab-home">
+        <div class="pill-row">
+          <button class="pill active" onclick="goTab('home')">Today</button>
+          <button class="pill" onclick="openAnalysisPreset(7)">1W</button>
+          <button class="pill" onclick="openAnalysisPreset(30)">1M</button>
+          <button class="pill" onclick="openAnalysisPreset(180)">6M</button>
+          <button class="pill" onclick="openAnalysisPreset(365)">1Y</button>
+        </div>
+
+        <div class="card hero-card">
+          <div class="hero-label">Total business money</div>
+          <div class="hero-amount" id="homeTotalMoney">₦0</div>
+          <div class="hero-sub">money in cash + money in machine</div>
+          <div class="badge-light" id="homeProfitBadge">Today profit: ₦0</div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:12px;">
+          <div class="card" style="margin:0;">
+            <div class="muted">Cash in hand</div>
+            <div class="bold" style="font-size:18px; margin-top:4px;" id="homeCash">₦0</div>
+          </div>
+          <div class="card" style="margin:0;">
+            <div class="muted">Money in machine</div>
+            <div class="bold" style="font-size:18px; margin-top:4px;" id="homeMachine">₦0</div>
+          </div>
+        </div>
+
+        <div class="grid-3" style="margin-bottom:12px;">
+          <button class="quick-btn" onclick="goTab('balance')">⚖️<br>Balance Cash</button>
+          <button class="quick-btn" onclick="goTab('profit')">📈<br>Daily profit calculation</button>
+          <button class="quick-btn" onclick="goTab('analysis')">📅<br>Period Analysis</button>
+        </div>
+
+        <div class="card">
+          <div class="bold" style="margin-bottom:8px;">Recent Activity</div>
+          <div id="homeRecentList" class="muted">No transactions recorded today.</div>
+        </div>
+      </section>
+
+      <!-- CALCULATOR 1: BALANCE CASH -->
+      <section id="tab-balance" class="hidden">
+        <div class="card">
+          <div class="bold" style="font-size:16px; margin-bottom:8px;">Balance Cash (Calculator 1)</div>
+          <div class="field">
+            <label>Date</label>
+            <input type="date" id="activeDate" onchange="changeActiveDate(this.value)" />
+          </div>
+          <div class="field">
+            <label>Opening Cash in Hand (₦)</label>
+            <input type="number" id="c1OpeningCash" placeholder="0" oninput="syncOpeningAndCalc()" />
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="tx-header-sticky" style="display:flex; justify-content:space-between; align-items:center;">
+            <div class="bold">Terminal Transactions</div>
+            <div style="display:flex; gap:6px;">
+              <button class="btn btn-primary btn-sm" onclick="addTx('deposit')">+ Deposit</button>
+              <button class="btn btn-outline btn-sm" onclick="addTx('withdrawal')">+ Withdrawal</button>
+            </div>
+          </div>
+          <div id="txList"></div>
+        </div>
+
+        <div class="card">
+          <div class="stat-row">
+            <span>Expected Cash in Hand</span>
+            <span class="bold" id="c1Expected">₦0</span>
+          </div>
+          <div class="field" style="margin-top:10px;">
+            <label>Actual Counted Cash (₦)</label>
+            <input type="number" id="c1ActualCash" placeholder="Enter counted cash" oninput="renderCalc1()" />
+          </div>
+          <div id="c1VarianceBanner" class="banner banner-ok">Balanced — ₦0 variance</div>
+          <button class="btn btn-primary" style="margin-top:10px;" onclick="saveCurrentDay()">Save Day</button>
+        </div>
+      </section>
+
+      <!-- CALCULATOR 2: DAILY PROFIT CALCULATION -->
+      <section id="tab-profit" class="hidden">
+        <div class="card hero-card">
+          <div class="hero-label">Daily profit calculation</div>
+          <div class="hero-amount" id="c2NetProfit">₦0</div>
+          <div class="hero-sub" id="c2StatusText">Enter your start and end amounts</div>
+        </div>
+
+        <div class="card">
+          <div class="bold" style="margin-bottom:8px;">1. Starting Value</div>
+          <div class="field">
+            <label>Opening Cash (₦)</label>
+            <input type="number" id="c2OpenCash" placeholder="0" oninput="renderCalc2()" />
+          </div>
+          <div class="field">
+            <label>Opening Terminal Balance (₦)</label>
+            <input type="number" id="c2OpenTerm" placeholder="0" oninput="renderCalc2()" />
+          </div>
+          <div class="field">
+            <label>Additional Cash Brought In (₦)</label>
+            <input type="number" id="c2AddedCash" placeholder="0" oninput="renderCalc2()" />
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="bold" style="margin-bottom:8px;">2. Ending Value</div>
+          <div class="field">
+            <label>Final Cash at Hand (₦)</label>
+            <input type="number" id="c2CloseCash" placeholder="0" oninput="renderCalc2()" />
+          </div>
+          <div class="field">
+            <label>Closing Terminal Balance (₦)</label>
+            <input type="number" id="c2CloseTerm" placeholder="0" oninput="renderCalc2()" />
+          </div>
+          <div class="field">
+            <label>Personal Cash Taken Out (optional, ₦)</label>
+            <input type="number" id="c2Drawings" placeholder="0" oninput="renderCalc2()" />
+          </div>
+          <div class="stat-row">
+            <span>Net Stand Growth</span>
+            <span class="bold" id="c2NetChange">₦0</span>
+          </div>
+          <div class="stat-row">
+            <span>Business Profit (adjusted)</span>
+            <span class="bold" id="c2AdjustedProfit">₦0</span>
+          </div>
+          <button class="btn btn-primary" style="margin-top:10px;" onclick="saveCurrentDay()">Save Day</button>
+        </div>
+      </section>
+
+      <!-- MULTI-PERIOD ANALYSIS -->
+      <section id="tab-analysis" class="hidden">
+        <div class="card">
+          <div class="bold" style="font-size:16px; margin-bottom:8px;">Select Summary Period</div>
+          <div class="pill-row">
+            <button class="pill" onclick="openAnalysisPreset(1)">Today</button>
+            <button class="pill" onclick="openAnalysisPreset(30)">1 Month</button>
+            <button class="pill" onclick="openAnalysisPreset(180)">6 Months</button>
+            <button class="pill" onclick="openAnalysisPreset(365)">1 Year</button>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label>From</label>
+              <input type="date" id="rangeStart" onchange="renderAnalysis()" />
+            </div>
+            <div class="field">
+              <label>To</label>
+              <input type="date" id="rangeEnd" onchange="renderAnalysis()" />
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="stat-row">
+            <div>
+              <div class="bold">Initial business money</div>
+              <div class="muted">money in cash + money in machine (start)</div>
+            </div>
+            <div class="bold" id="anInitial">₦0</div>
+          </div>
+          <div class="stat-row">
+            <div>
+              <div class="bold">Final business money</div>
+              <div class="muted">money in cash + money in machine (end)</div>
+            </div>
+            <div class="bold" id="anFinal">₦0</div>
+          </div>
+          <div class="stat-row">
+            <div class="bold">Net change / Profit</div>
+            <div class="bold" id="anChange">₦0</div>
+          </div>
+          <div class="muted" id="anDaysCount" style="margin-top:8px;">0 saved day(s) in range</div>
+        </div>
+
+        <div class="card">
+          <div class="bold" style="margin-bottom:8px;">Saved Days</div>
+          <div id="anHistoryList" class="muted">No saved days in this range yet.</div>
+        </div>
+      </section>
+
+      <!-- SETTINGS & CHARGE TIERS -->
+      <section id="tab-settings" class="hidden">
+        <div class="card">
+          <div class="bold" style="margin-bottom:8px;">Account</div>
+          <div class="muted" id="accountEmailText" style="margin-bottom:10px;">Not signed in (local mode)</div>
+          <button class="btn btn-outline" id="authActionBtn" onclick="signOutOrLogin()">Sign In / Create Account</button>
+        </div>
+
+        <div class="card">
+          <div class="bold" style="margin-bottom:8px;">Preset Charge Tiers</div>
+          <div id="tierList"></div>
+          <div class="grid-3" style="margin-top:8px;">
+            <select id="newTierSide">
+              <option value="deposit">Deposit</option>
+              <option value="withdrawal">Withdrawal</option>
+            </select>
+            <input type="number" id="newTierMax" placeholder="Max ₦" />
+            <input type="number" id="newTierFee" placeholder="Fee ₦" />
+          </div>
+          <button class="btn btn-primary" style="margin-top:8px;" onclick="addTier()">+ Add Tier</button>
+        </div>
+
+        <div class="card">
+          <button class="btn btn-danger" onclick="clearToday()">Clear Today's Entries</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- BOTTOM NAV -->
+    <nav class="bottom-nav">
+      <button class="nav-btn active" data-tab="home" onclick="goTab('home')"><span class="nav-icon">🏠</span>Home</button>
+      <button class="nav-btn" data-tab="balance" onclick="goTab('balance')"><span class="nav-icon">⚖️</span>Balance</button>
+      <button class="nav-btn" data-tab="profit" onclick="goTab('profit')"><span class="nav-icon">📈</span>Profit Calc</button>
+      <button class="nav-btn" data-tab="analysis" onclick="goTab('analysis')"><span class="nav-icon">📅</span>Analysis</button>
+      <button class="nav-btn" data-tab="settings" onclick="goTab('settings')"><span class="nav-icon">⚙️</span>Settings</button>
+    </nav>
+  </div>
+
+  <script>
+    // === 1. SUPABASE CONFIG ===
+    const SUPABASE_URL = "https://kmbsccoapdqnqfcxpsav.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_xSRnuQrVRj7pjIZ_5rEGBQ_Stsq4G9Y";
+
+    const sb = (SUPABASE_ANON_KEY && !SUPABASE_ANON_KEY.includes("PASTE_YOUR"))
+      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+      : null;
+
+    // === 2. STATE ===
+    let currentUser = null;
+    const todayStr = () => new Date().toISOString().slice(0, 10);
+    let activeDate = todayStr();
+
+    const defaultTiers = [
+      { side: "deposit", max: 5000, fee: 100 },
+      { side: "deposit", max: 10000, fee: 150 },
+      { side: "deposit", max: 20000, fee: 200 },
+      { side: "deposit", max: 50000, fee: 300 },
+      { side: "withdrawal", max: 10000, fee: 100 },
+      { side: "withdrawal", max: 20000, fee: 200 }
+    ];
+
+    let tiers = JSON.parse(localStorage.getItem("sb_tiers") || "null") || defaultTiers;
+    let records = JSON.parse(localStorage.getItem("sb_records") || "{}");
+
+    function getDay(date) {
+      if (!records[date]) {
+        records[date] = {
+          record_date: date,
+          opening_cash: 0,
+          opening_terminal: 0,
+          cash_added: 0,
+          closing_cash: 0,
+          closing_terminal: 0,
+          personal_drawings: 0,
+          transactions: []
+        };
+      }
+      return records[date];
+    }
+
+    function fmt(n) {
+      const val = Number(n) || 0;
+      const sign = val < 0 ? "-" : "";
+      return sign + "₦" + Math.abs(val).toLocaleString("en-NG");
+    }
+
+    function saveLocal() {
+      localStorage.setItem("sb_tiers", JSON.stringify(tiers));
+      localStorage.setItem("sb_records", JSON.stringify(records));
+    }
+
+    // === 3. AUTH ===
+    async function initApp() {
+      document.getElementById("activeDate").value = activeDate;
+      openAnalysisPreset(30, false);
+
+      if (sb) {
+        const { data: { session } } = await sb.auth.getSession();
+        if (session && session.user) {
+          currentUser = session.user;
+          await pullFromCloud();
+          showApp();
+          return;
+        }
+        document.getElementById("authView").classList.remove("hidden");
+      } else {
+        showApp();
+      }
+    }
+
+    function showApp() {
+      document.getElementById("authView").classList.add("hidden");
+      document.getElementById("appShell").classList.remove("hidden");
+      updateAuthUI();
+      loadDayIntoUI(activeDate);
+      renderTiers();
+      renderHome();
+      renderAnalysis();
+    }
+
+    function continueOffline() {
+      currentUser = null;
+      showApp();
+    }
+
+    async function handleLogin() {
+      if (!sb) return alert("Paste your Supabase anon key in index.html first.");
+      const email = document.getElementById("authEmail").value.trim();
+      const password = document.getElementById("authPassword").value;
+      const { data, error } = await sb.auth.signInWithPassword({ email, password });
+      if (error) return document.getElementById("authMsg").textContent = error.message;
+      currentUser = data.user;
+      await pullFromCloud();
+      showApp();
+    }
+
+    async function handleSignup() {
+      if (!sb) return alert("Paste your Supabase anon key in index.html first.");
+      const email = document.getElementById("authEmail").value.trim();
+      const password = document.getElementById("authPassword").value;
+      const { data, error } = await sb.auth.signUp({ email, password });
+      if (error) return document.getElementById("authMsg").textContent = error.message;
+      document.getElementById("authMsg").style.color = "var(--primary)";
+      document.getElementById("authMsg").textContent = "Account created! Check email if confirmation is enabled, or Sign In.";
+    }
+
+    async function signOutOrLogin() {
+      if (currentUser && sb) {
+        await sb.auth.signOut();
+        currentUser = null;
+      }
+      document.getElementById("appShell").classList.add("hidden");
+      document.getElementById("authView").classList.remove("hidden");
+    }
+
+    function updateAuthUI() {
+      const badge = document.getElementById("syncBadge");
+      const info = document.getElementById("accountEmailText");
+      const btn = document.getElementById("authActionBtn");
+      if (currentUser) {
+        badge.textContent = "Cloud Synced";
+        info.textContent = "Signed in as " + currentUser.email;
+        btn.textContent = "Sign Out";
+      } else {
+        badge.textContent = "Local Mode";
+        info.textContent = "Guest / Offline mode (saved on this phone)";
+        btn.textContent = "Sign In / Create Account";
+      }
+    }
+
+    async function pullFromCloud() {
+      if (!sb || !currentUser) return;
+      const { data, error } = await sb
+        .from("daily_records")
+        .select("*")
+        .eq("user_id", currentUser.id);
+      if (!error && data) {
+        data.forEach(row => {
+          records[row.record_date] = {
+            record_date: row.record_date,
+            opening_cash: Number(row.opening_cash) || 0,
+            opening_terminal: Number(row.opening_terminal) || 0,
+            cash_added: Number(row.cash_added) || 0,
+            closing_cash: Number(row.closing_cash) || 0,
+            closing_terminal: Number(row.closing_terminal) || 0,
+            personal_drawings: Number(row.personal_drawings) || 0,
+            transactions: Array.isArray(row.transactions) ? row.transactions : []
+          };
+        });
+        saveLocal();
+      }
+    }
+
+    async function pushDayToCloud(dayObj) {
+      if (!sb || !currentUser) return;
+      await sb.from("daily_records").upsert({
+        user_id: currentUser.id,
+        record_date: dayObj.record_date,
+        opening_cash: dayObj.opening_cash,
+        opening_terminal: dayObj.opening_terminal,
+        cash_added: dayObj.cash_added,
+        closing_cash: dayObj.closing_cash,
+        closing_terminal: dayObj.closing_terminal,
+        personal_drawings: dayObj.personal_drawings,
+        transactions: dayObj.transactions,
+        updated_at: new Date().toISOString()
+      }, { onConflict: "user_id,record_date" });
+    }
+
+    // === 4. NAVIGATION ===
+    function goTab(tab) {
+      ["home", "balance", "profit", "analysis", "settings"].forEach(t => {
+        document.getElementById("tab-" + t).classList.toggle("hidden", t !== tab);
+      });
+      document.querySelectorAll(".nav-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.tab === tab);
+      });
+      if (tab === "home") renderHome();
+      if (tab === "analysis") renderAnalysis();
+    }
+
+    function changeActiveDate(date) {
+      activeDate = date;
+      loadDayIntoUI(date);
+    }
+
+    // === 5. CALCULATOR 1 LOGIC ===
+    function matchPreset(side, amount) {
+      const sorted = tiers.filter(t => t.side === side).sort((a, b) => a.max - b.max);
+      const hit = sorted.find(t => amount <= t.max);
+      return hit ? Number(hit.fee) : 0;
+    }
+
+    function addTx(side) {
+      const day = getDay(activeDate);
+      day.transactions.push({
+        id: Date.now() + Math.random(),
+        side,
+        terminalAmount: 0,
+        overrideCharge: "",
+        skipCharge: false
+      });
+      saveLocal();
+      renderCalc1();
+    }
+
+    function removeTx(id) {
+      const day = getDay(activeDate);
+      day.transactions = day.transactions.filter(t => t.id !== id);
+      saveLocal();
+      renderCalc1();
+    }
+
+    function updateTx(id, field, value) {
+      const day = getDay(activeDate);
+      const tx = day.transactions.find(t => t.id === id);
+      if (!tx) return;
+      tx[field] = value;
+      saveLocal();
+      renderCalc1();
+    }
+
+    function getExpectedCash(day) {
+      let cash = Number(day.opening_cash) || 0;
+      day.transactions.forEach(tx => {
+        const amt = Number(tx.terminalAmount) || 0;
+        const preset = matchPreset(tx.side, amt);
+        const effCharge = tx.skipCharge
+          ? 0
+          : (tx.overrideCharge !== "" && tx.overrideCharge !== null && tx.overrideCharge !== undefined
+              ? Number(tx.overrideCharge)
+              : preset);
+        if (tx.side === "deposit") {
+          cash += amt + effCharge;
+        } else {
+          cash -= (amt - effCharge);
+        }
+      });
+      return cash;
+    }
+
+    function syncOpeningAndCalc() {
+      const val = Number(document.getElementById("c1OpeningCash").value) || 0;
+      const day = getDay(activeDate);
+      day.opening_cash = val;
+      document.getElementById("c2OpenCash").value = val || "";
+      saveLocal();
+      renderCalc1();
+      renderCalc2();
+    }
+
+    function renderCalc1() {
+      const day = getDay(activeDate);
+      const list = document.getElementById("txList");
+      if (!day.transactions.length) {
+        list.innerHTML = `<div class="muted">Tap + Deposit or + Withdrawal to log terminal entries.</div>`;
+      } else {
+        list.innerHTML = day.transactions.map(tx => {
+          const amt = Number(tx.terminalAmount) || 0;
+          const preset = matchPreset(tx.side, amt);
+          const eff = tx.skipCharge
+            ? 0
+            : (tx.overrideCharge !== "" && tx.overrideCharge !== null ? Number(tx.overrideCharge) : preset);
+          const effect = tx.side === "deposit" ? (amt + eff) : -(amt - eff);
+          return `
+            <div class="tx-row">
+              <div class="tx-top">
+                <span class="tx-type ${tx.side === 'deposit' ? 'tx-deposit' : 'tx-withdrawal'}">
+                  ${tx.side === 'deposit' ? 'Deposit / Transfer' : 'Withdrawal / Cash-out'}
+                </span>
+                <button class="btn btn-sm" style="background:none;color:var(--danger);padding:0;" onclick="removeTx(${tx.id})">✕</button>
+              </div>
+              <div class="grid-2">
+                <div>
+                  <label>Terminal Amount (₦)</label>
+                  <input type="number" value="${tx.terminalAmount || ''}" placeholder="0"
+                    onchange="updateTx(${tx.id}, 'terminalAmount', this.value)" />
+                </div>
+                <div>
+                  <label>Override (Preset ₦${preset})</label>
+                  <input type="number" value="${tx.overrideCharge}" placeholder="Auto"
+                    ${tx.skipCharge ? 'disabled' : ''}
+                    onchange="updateTx(${tx.id}, 'overrideCharge', this.value)" />
+                </div>
+              </div>
+              <div class="tx-meta">
+                <label class="switch-label">
+                  <input type="checkbox" ${tx.skipCharge ? 'checked' : ''}
+                    onchange="updateTx(${tx.id}, 'skipCharge', this.checked)" />
+                  Skip charge
+                </label>
+                <span class="bold">Cash effect: ${fmt(effect)}</span>
+              </div>
+            </div>`;
+        }).join("");
+      }
+
+      const expected = getExpectedCash(day);
+      document.getElementById("c1Expected").textContent = fmt(expected);
+      const actualInput = document.getElementById("c1ActualCash").value;
+      const banner = document.getElementById("c1VarianceBanner");
+      if (actualInput === "") {
+        banner.className = "banner banner-warn";
+        banner.textContent = "Enter actual counted cash to balance";
+      } else {
+        const diff = Number(actualInput) - expected;
+        day.closing_cash = Number(actualInput);
+        saveLocal();
+        if (diff === 0) {
+          banner.className = "banner banner-ok";
+          banner.textContent = "Balanced — ₦0 variance";
+        } else if (diff < 0) {
+          banner.className = "banner banner-bad";
+          banner.textContent = "Shortage: " + fmt(diff);
+        } else {
+          banner.className = "banner banner-warn";
+          banner.textContent = "Surplus: +" + fmt(diff);
+        }
+      }
+      renderHome();
+    }
+
+    // === 6. CALCULATOR 2 LOGIC ===
+    function renderCalc2() {
+      const day = getDay(activeDate);
+      day.opening_cash = Number(document.getElementById("c2OpenCash").value) || 0;
+      day.opening_terminal = Number(document.getElementById("c2OpenTerm").value) || 0;
+      day.cash_added = Number(document.getElementById("c2AddedCash").value) || 0;
+      day.closing_cash = Number(document.getElementById("c2CloseCash").value) || 0;
+      day.closing_terminal = Number(document.getElementById("c2CloseTerm").value) || 0;
+      day.personal_drawings = Number(document.getElementById("c2Drawings").value) || 0;
+
+      const startVal = day.opening_cash + day.opening_terminal + day.cash_added;
+      const endVal = day.closing_cash + day.closing_terminal;
+      const netChange = endVal - startVal;
+      const adjusted = netChange + day.personal_drawings;
+
+      document.getElementById("c2NetChange").textContent = fmt(netChange);
+      document.getElementById("c2AdjustedProfit").textContent = fmt(adjusted);
+      document.getElementById("c2NetProfit").textContent = fmt(adjusted);
+      document.getElementById("c2StatusText").textContent =
+        adjusted > 0 ? "Positive profit for the day" : (adjusted < 0 ? "Loss recorded — review cash/terminal" : "Break even");
+
+      saveLocal();
+      renderHome();
+    }
+
+    function loadDayIntoUI(date) {
+      const d = getDay(date);
+      document.getElementById("c1OpeningCash").value = d.opening_cash || "";
+      document.getElementById("c1ActualCash").value = d.closing_cash || "";
+      document.getElementById("c2OpenCash").value = d.opening_cash || "";
+      document.getElementById("c2OpenTerm").value = d.opening_terminal || "";
+      document.getElementById("c2AddedCash").value = d.cash_added || "";
+      document.getElementById("c2CloseCash").value = d.closing_cash || "";
+      document.getElementById("c2CloseTerm").value = d.closing_terminal || "";
+      document.getElementById("c2Drawings").value = d.personal_drawings || "";
+      renderCalc1();
+      renderCalc2();
+    }
+
+    async function saveCurrentDay() {
+      const day = getDay(activeDate);
+      saveLocal();
+      if (currentUser && sb) {
+        await pushDayToCloud(day);
+        alert("Saved to your phone & synced to cloud.");
+      } else {
+        alert("Saved offline on your phone.");
+      }
+      renderHome();
+      renderAnalysis();
+    }
+
+    // === 7. HOME & ANALYSIS ===
+    function renderHome() {
+      const d = getDay(activeDate);
+      const cash = d.closing_cash || getExpectedCash(d);
+      const machine = d.closing_terminal || d.opening_terminal || 0;
+      const totalMoney = cash + machine;
+      const startVal = (d.opening_cash || 0) + (d.opening_terminal || 0) + (d.cash_added || 0);
+      const profit = totalMoney - startVal + (d.personal_drawings || 0);
+
+      document.getElementById("homeCash").textContent = fmt(cash);
+      document.getElementById("homeMachine").textContent = fmt(machine);
+      document.getElementById("homeTotalMoney").textContent = fmt(totalMoney);
+      document.getElementById("homeProfitBadge").textContent = "Today profit: " + fmt(profit);
+
+      const list = document.getElementById("homeRecentList");
+      if (!d.transactions.length) {
+        list.innerHTML = `<div class="muted">No transactions recorded for ${activeDate}.</div>`;
+      } else {
+        list.innerHTML = d.transactions.slice(-5).reverse().map(tx => {
+          const amt = Number(tx.terminalAmount) || 0;
+          const preset = matchPreset(tx.side, amt);
+          const eff = tx.skipCharge ? 0 : (tx.overrideCharge !== "" ? Number(tx.overrideCharge) : preset);
+          const effect = tx.side === "deposit" ? (amt + eff) : -(amt - eff);
+          return `<div class="stat-row">
+            <span>${tx.side === 'deposit' ? 'Deposit' : 'Withdrawal'} (${fmt(amt)})</span>
+            <span class="bold">${fmt(effect)}</span>
+          </div>`;
+        }).join("");
+      }
+    }
+
+    function openAnalysisPreset(days, navigate = true) {
+      const end = new Date();
+      const start = new Date();
+      start.setDate(end.getDate() - (days - 1));
+      document.getElementById("rangeStart").value = start.toISOString().slice(0, 10);
+      document.getElementById("rangeEnd").value = end.toISOString().slice(0, 10);
+      renderAnalysis();
+      if (navigate) goTab("analysis");
+    }
+
+    function renderAnalysis() {
+      const s = document.getElementById("rangeStart").value;
+      const e = document.getElementById("rangeEnd").value;
+      const keys = Object.keys(records).filter(d => d >= s && d <= e).sort();
+      document.getElementById("anDaysCount").textContent = `${keys.length} saved day(s) in range`;
+      if (!keys.length) {
+        document.getElementById("anInitial").textContent = "₦0";
+        document.getElementById("anFinal").textContent = "₦0";
+        document.getElementById("anChange").textContent = "₦0";
+        renderHistoryList(keys);
+        return;
+      }
+      const first = records[keys[0]];
+      const last = records[keys[keys.length - 1]];
+      const initialMoney = (first.opening_cash || 0) + (first.opening_terminal || 0);
+      const finalMoney = (last.closing_cash || 0) + (last.closing_terminal || 0);
+      const change = finalMoney - initialMoney;
+      document.getElementById("anInitial").textContent = fmt(initialMoney);
+      document.getElementById("anFinal").textContent = fmt(finalMoney);
+      document.getElementById("anChange").textContent = (change >= 0 ? "+" : "") + fmt(change);
+      renderHistoryList(keys);
+    }
+
+    function renderHistoryList(keys) {
+      const list = document.getElementById("anHistoryList");
+      if (!list) return;
+      if (!keys.length) {
+        list.innerHTML = `<div class="muted">No saved days in this range yet.</div>`;
+        return;
+      }
+      list.innerHTML = [...keys].reverse().map(date => {
+        const d = records[date];
+        const endMoney = (d.closing_cash || 0) + (d.closing_terminal || 0);
+        const startMoney = (d.opening_cash || 0) + (d.opening_terminal || 0) + (d.cash_added || 0);
+        const profit = endMoney - startMoney + (d.personal_drawings || 0);
+        return `
+          <div class="stat-row">
+            <div>
+              <div class="bold">${date}</div>
+              <div class="muted">Profit: ${fmt(profit)} • Total: ${fmt(endMoney)}</div>
+            </div>
+            <button class="btn btn-outline btn-sm" onclick="openSavedDay('${date}')">Open</button>
+          </div>`;
+      }).join("");
+    }
+
+    function openSavedDay(date) {
+      activeDate = date;
+      document.getElementById("activeDate").value = date;
+      loadDayIntoUI(date);
+      goTab("home");
+    }
+
+    // === 8. TIERS & SETTINGS ===
+    function renderTiers() {
+      const list = document.getElementById("tierList");
+      list.innerHTML = tiers.map((t, i) => `
+        <div class="stat-row">
+          <span>${t.side === 'deposit' ? 'Deposit' : 'Withdrawal'} up to ${fmt(t.max)}</span>
+          <span><strong style="margin-right:8px;">${fmt(t.fee)}</strong>
+          <button style="background:none;border:none;color:var(--danger);cursor:pointer;" onclick="removeTier(${i})">✕</button></span>
+        </div>`).join("");
+    }
+
+    function addTier() {
+      const side = document.getElementById("newTierSide").value;
+      const max = Number(document.getElementById("newTierMax").value);
+      const fee = Number(document.getElementById("newTierFee").value);
+      if (!max || isNaN(fee)) return;
+      tiers.push({ side, max, fee });
+      saveLocal();
+      renderTiers();
+      renderCalc1();
+      document.getElementById("newTierMax").value = "";
+      document.getElementById("newTierFee").value = "";
+    }
+
+    function removeTier(i) {
+      tiers.splice(i, 1);
+      saveLocal();
+      renderTiers();
+      renderCalc1();
+    }
+
+    function clearToday() {
+      if (!confirm("Clear today's entries?")) return;
+      delete records[activeDate];
+      saveLocal();
+      loadDayIntoUI(activeDate);
+    }
+
+    initApp();
+  </script>
+</body>
+</html>

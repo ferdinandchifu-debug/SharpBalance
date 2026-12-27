@@ -1,0 +1,9 @@
+{
+  "name": "SharpBalance",
+  "short_name": "SharpBalance",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f4f7f5",
+  "theme_color": "#0f764a",
+  "description": "POS cash balancing and daily profit calculator"
+}
