@@ -20,8 +20,10 @@
       --danger: #dc2626;
       --danger-bg: #fee2e2;
       --warn: #d97706;
+      --warn-amber: #b45309;
       --warn-bg: #fef3c7;
       --removed: #7c3aed;
+      --removed-dark: #6d28d9;
       --removed-bg: #ede9fe;
       --removed-border: #c4b5fd;
       --amt-blue: #1d4ed8;
@@ -168,10 +170,12 @@
       border-color: var(--primary);
       box-shadow: 0 0 0 3px rgba(15, 118, 74, 0.12);
     }
-    input.amt-input {
-      color: var(--amt-blue);
-      font-weight: 700;
-    }
+    input.amt-input { color: var(--amt-blue); font-weight: 700; }
+    input.amt-send { color: var(--primary-dark); font-weight: 700; }
+    input.amt-withdrawal { color: var(--danger); font-weight: 700; }
+    input.amt-added { color: var(--warn-amber); font-weight: 700; }
+    input.amt-removed { color: var(--removed-dark); font-weight: 700; }
+
     input:disabled {
       background: #f3f4f6;
       opacity: 0.85;
@@ -266,7 +270,12 @@
 
     .tx-meta { display: flex; justify-content: space-between; align-items: center; font-size: 12px; margin-top: 6px; color: var(--muted); }
     .switch-label { display: flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 600; color: var(--text); margin: 0; }
+
     .amt-text { color: var(--amt-blue); font-weight: 700; }
+    .amt-send { color: var(--primary-dark); font-weight: 700; }
+    .amt-withdrawal { color: var(--danger); font-weight: 700; }
+    .amt-added { color: var(--warn-amber); font-weight: 700; }
+    .amt-removed { color: var(--removed-dark); font-weight: 700; }
 
     /* Mode Banner */
     .mode-bar {
@@ -502,7 +511,7 @@
           </div>
           <div class="field">
             <label>Additional Cash Brought In (₦)</label>
-            <input type="number" inputmode="decimal" id="c2AddedCash" class="amt-input" placeholder="0" oninput="renderCalc2()" />
+            <input type="number" inputmode="decimal" id="c2AddedCash" class="amt-added" placeholder="0" oninput="renderCalc2()" />
           </div>
         </div>
 
@@ -518,7 +527,7 @@
           </div>
           <div class="field">
             <label>Money Removed / Expenses (optional, ₦)</label>
-            <input type="number" inputmode="decimal" id="c2Drawings" class="amt-input" placeholder="0" oninput="renderCalc2()" />
+            <input type="number" inputmode="decimal" id="c2Drawings" class="amt-removed" placeholder="0" oninput="renderCalc2()" />
           </div>
           <div class="stat-row">
             <span>Net Stand Growth</span>
@@ -1000,10 +1009,10 @@
     }
 
     function txMetaLabel(side) {
-      if (side === "deposit") return { text: "Send/Bills", badge: "tx-send", row: "is-send" };
-      if (side === "withdrawal") return { text: "Withdrawal", badge: "tx-withdrawal", row: "is-withdrawal" };
-      if (side === "cash_added") return { text: "Added cash", badge: "tx-added", row: "is-added" };
-      return { text: "Money removed", badge: "tx-removed", row: "is-removed" };
+      if (side === "deposit") return { text: "Send/Bills", badge: "tx-send", row: "is-send", amtClass: "amt-send" };
+      if (side === "withdrawal") return { text: "Withdrawal", badge: "tx-withdrawal", row: "is-withdrawal", amtClass: "amt-withdrawal" };
+      if (side === "cash_added") return { text: "Added cash", badge: "tx-added", row: "is-added", amtClass: "amt-added" };
+      return { text: "Money removed", badge: "tx-removed", row: "is-removed", amtClass: "amt-removed" };
     }
 
     function renderCalc1() {
@@ -1041,7 +1050,7 @@
                 <div class="grid-2">
                   <div>
                     <label>Amount (₦)</label>
-                    <input type="number" inputmode="decimal" id="tx-amt-${tx.id}" class="amt-input" ${disabledAttr}
+                    <input type="number" inputmode="decimal" id="tx-amt-${tx.id}" class="${meta.amtClass}" ${disabledAttr}
                       value="${tx.terminalAmount !== "" ? tx.terminalAmount : ""}" placeholder="0"
                       onchange="updateTx(${tx.id}, 'terminalAmount', this.value)" />
                   </div>
@@ -1053,7 +1062,7 @@
                 </div>
                 <div class="tx-meta">
                   <span>Not counted as transaction</span>
-                  <span class="amt-text">${effect >= 0 ? "+" : ""}${fmt(effect)}</span>
+                  <span class="${meta.amtClass}">${effect >= 0 ? "+" : ""}${fmt(effect)}</span>
                 </div>
               </div>`;
           }
@@ -1075,13 +1084,13 @@
               <div class="grid-2">
                 <div>
                   <label>Amount (₦)</label>
-                  <input type="number" inputmode="decimal" id="tx-amt-${tx.id}" class="amt-input" ${disabledAttr}
+                  <input type="number" inputmode="decimal" id="tx-amt-${tx.id}" class="${meta.amtClass}" ${disabledAttr}
                     value="${tx.terminalAmount !== "" ? tx.terminalAmount : ""}" placeholder="0"
                     onchange="updateTx(${tx.id}, 'terminalAmount', this.value)" />
                 </div>
                 <div>
                   <label>Charge (Auto ₦${preset})</label>
-                  <input type="number" inputmode="decimal" class="amt-input" ${tx.skipCharge || viewMode ? "disabled" : ""}
+                  <input type="number" inputmode="decimal" class="${meta.amtClass}" ${tx.skipCharge || viewMode ? "disabled" : ""}
                     value="${tx.overrideCharge}" placeholder="Auto"
                     onchange="updateTx(${tx.id}, 'overrideCharge', this.value)" />
                 </div>
@@ -1092,7 +1101,7 @@
                     onchange="updateTx(${tx.id}, 'skipCharge', this.checked)" />
                   Skip charge
                 </label>
-                <span class="amt-text">Cash: ${effect >= 0 ? "+" : ""}${fmt(effect)}</span>
+                <span class="${meta.amtClass}">Cash: ${effect >= 0 ? "+" : ""}${fmt(effect)}</span>
               </div>
             </div>`;
         }).join("");
@@ -1231,8 +1240,8 @@
             effect = tx.side === "deposit" ? (amt + eff) : -(amt - eff);
           }
           return `<div class="stat-row">
-            <span><span class="tx-type ${meta.badge}" style="margin-right:6px;">${meta.text}</span><span class="amt-text">${fmt(amt)}</span></span>
-            <span class="bold">${effect >= 0 ? "+" : ""}${fmt(effect)}</span>
+            <span><span class="tx-type ${meta.badge}" style="margin-right:6px;">${meta.text}</span><span class="${meta.amtClass}">${fmt(amt)}</span></span>
+            <span class="${meta.amtClass}">${effect >= 0 ? "+" : ""}${fmt(effect)}</span>
           </div>`;
         }).join("");
       }
