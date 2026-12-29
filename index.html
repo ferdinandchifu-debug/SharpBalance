@@ -21,6 +21,9 @@
       --danger-bg: #fee2e2;
       --warn: #d97706;
       --warn-bg: #fef3c7;
+      --removed: #c2410c;
+      --removed-bg: #ffedd5;
+      --amt-blue: #1d4ed8;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
@@ -63,13 +66,39 @@
     /* Sticky Terminal Transactions header */
     .tx-header-sticky {
       position: sticky;
-      top: 56px;
+      top: 52px;
       z-index: 15;
       background: var(--card);
-      padding: 10px 0;
+      padding: 10px 0 8px;
       margin: -4px 0 10px;
       border-bottom: 1px solid var(--border);
     }
+
+    /* Count Summary Strip */
+    .count-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .count-chip {
+      background: #f9fafb;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 4px;
+      text-align: center;
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .count-chip strong {
+      display: block;
+      font-size: 15px;
+      margin-top: 1px;
+      color: var(--text);
+    }
+    .count-chip.send strong { color: var(--primary-dark); }
+    .count-chip.withdraw strong { color: var(--danger); }
 
     /* Cards */
     .card {
@@ -99,8 +128,9 @@
     }
 
     /* Grids & Pills */
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .grid-4 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
     .pill-row { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 10px; }
     .pill {
       border: 1px solid var(--border);
@@ -116,15 +146,23 @@
     .pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
     /* Inputs & Buttons */
-    label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+    label { display: block; font-size: 11px; font-weight: 600; color: var(--muted); margin-bottom: 3px; }
     input[type="number"], input[type="text"], input[type="email"], input[type="password"], input[type="date"], select {
       width: 100%;
-      padding: 10px 12px;
+      padding: 9px 10px;
       border: 1px solid var(--border);
       border-radius: 10px;
       font-size: 15px;
       background: #fff;
       color: var(--text);
+    }
+    input.amt-input {
+      color: var(--amt-blue);
+      font-weight: 700;
+    }
+    input:disabled {
+      background: #f3f4f6;
+      opacity: 0.85;
     }
     .field { margin-bottom: 10px; }
     .btn {
@@ -139,7 +177,11 @@
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-outline { background: #fff; color: var(--primary); border: 1px solid var(--primary); }
     .btn-danger { background: var(--danger-bg); color: var(--danger); }
-    .btn-sm { padding: 6px 10px; font-size: 12px; width: auto; }
+    .btn-amber { background: var(--warn-bg); color: #92400e; border: 1px solid #f59e0b; }
+    .btn-removed { background: var(--removed-bg); color: var(--removed); border: 1px solid #fb923c; }
+    .btn-withdraw { background: var(--danger-bg); color: var(--danger); border: 1px solid #f87171; }
+    .btn-sm { padding: 7px 8px; font-size: 12px; width: 100%; border-radius: 8px; }
+    .btn-xs { padding: 5px 10px; font-size: 12px; width: auto; border-radius: 8px; }
     .quick-btn {
       background: var(--card);
       border: 1px solid var(--border);
@@ -155,17 +197,43 @@
     /* Transaction rows */
     .tx-row {
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px;
+      border-left-width: 4px;
+      border-radius: 10px;
+      padding: 8px 10px;
       margin-bottom: 8px;
-      background: #fafcfb;
+      background: #fff;
     }
-    .tx-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 8px; }
-    .tx-type { font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 6px; }
-    .tx-deposit { background: var(--primary-light); color: var(--primary-dark); }
-    .tx-withdrawal { background: #fee2e2; color: #b91c1c; }
+    .tx-row.is-send { border-left-color: var(--primary); }
+    .tx-row.is-withdrawal { border-left-color: var(--danger); }
+    .tx-row.is-added { border-left-color: #d97706; background: #fffbeb; }
+    .tx-row.is-removed { border-left-color: #ea580c; background: #fff7ed; }
+
+    .tx-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; gap: 8px; }
+    .tx-type { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 6px; }
+    .tx-send { background: var(--primary-light); color: var(--primary-dark); }
+    .tx-withdrawal { background: var(--danger-bg); color: #b91c1c; }
+    .tx-added { background: var(--warn-bg); color: #92400e; }
+    .tx-removed { background: var(--removed-bg); color: var(--removed); }
+
     .tx-meta { display: flex; justify-content: space-between; align-items: center; font-size: 12px; margin-top: 6px; color: var(--muted); }
-    .switch-label { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--text); margin: 0; }
+    .switch-label { display: flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 600; color: var(--text); margin: 0; }
+    .amt-text { color: var(--amt-blue); font-weight: 700; }
+
+    /* Mode Banner */
+    .mode-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      background: #eff6ff;
+      color: #1e40af;
+      border: 1px solid #bfdbfe;
+    }
 
     /* Variance banners */
     .banner { padding: 12px; border-radius: 12px; font-weight: 700; font-size: 14px; text-align: center; margin-top: 10px; }
@@ -181,10 +249,29 @@
       padding: 8px 0;
       border-bottom: 1px solid var(--border);
       font-size: 14px;
+      gap: 8px;
     }
     .stat-row:last-child { border-bottom: none; }
     .muted { color: var(--muted); font-size: 12px; }
     .bold { font-weight: 800; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 84px;
+      transform: translateX(-50%);
+      background: #111827;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 50;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      max-width: 90vw;
+      text-align: center;
+    }
 
     /* Bottom Nav */
     .bottom-nav {
@@ -292,24 +379,37 @@
 
       <!-- CALCULATOR 1: BALANCE CASH -->
       <section id="tab-balance" class="hidden">
+        <div id="savedViewBanner" class="mode-bar hidden">
+          <span>Viewing saved record for <span id="savedViewDateText"></span></span>
+          <button class="btn btn-primary btn-xs" onclick="enableEditMode()">Edit / Continue</button>
+        </div>
+
         <div class="card">
-          <div class="bold" style="font-size:16px; margin-bottom:8px;">Balance Cash (Calculator 1)</div>
-          <div class="field">
-            <label>Date</label>
-            <input type="date" id="activeDate" onchange="changeActiveDate(this.value)" />
-          </div>
-          <div class="field">
-            <label>Opening Cash in Hand (₦)</label>
-            <input type="number" id="c1OpeningCash" placeholder="0" oninput="syncOpeningAndCalc()" />
+          <div class="bold" style="font-size:16px; margin-bottom:8px;">Balance Cash</div>
+          <div class="grid-2">
+            <div class="field" style="margin:0;">
+              <label>Date</label>
+              <input type="date" id="activeDate" onchange="changeActiveDate(this.value)" />
+            </div>
+            <div class="field" style="margin:0;">
+              <label>Opening Cash (₦)</label>
+              <input type="number" inputmode="decimal" id="c1OpeningCash" class="amt-input" placeholder="0" oninput="syncOpeningAndCalc()" />
+            </div>
           </div>
         </div>
 
         <div class="card">
-          <div class="tx-header-sticky" style="display:flex; justify-content:space-between; align-items:center;">
-            <div class="bold">Terminal Transactions</div>
-            <div style="display:flex; gap:6px;">
-              <button class="btn btn-primary btn-sm" onclick="addTx('deposit')">+ Deposit</button>
-              <button class="btn btn-outline btn-sm" onclick="addTx('withdrawal')">+ Withdrawal</button>
+          <div class="tx-header-sticky">
+            <div class="grid-4">
+              <button class="btn btn-primary btn-sm" id="btnAddSend" onclick="addTx('deposit')">+ Send/Bills</button>
+              <button class="btn btn-withdraw btn-sm" id="btnAddWithdraw" onclick="addTx('withdrawal')">+ Withdrawal</button>
+              <button class="btn btn-amber btn-sm" id="btnAddCash" onclick="addTx('cash_added')">+ Added cash</button>
+              <button class="btn btn-removed btn-sm" id="btnAddRemoved" onclick="addTx('cash_removed')">+ Money removed</button>
+            </div>
+            <div class="count-strip">
+              <div class="count-chip">Transactions<strong id="cntTotal">0</strong></div>
+              <div class="count-chip send">Send/Bills<strong id="cntSend">0</strong></div>
+              <div class="count-chip withdraw">Withdrawals<strong id="cntWithdraw">0</strong></div>
             </div>
           </div>
           <div id="txList"></div>
@@ -318,14 +418,14 @@
         <div class="card">
           <div class="stat-row">
             <span>Expected Cash in Hand</span>
-            <span class="bold" id="c1Expected">₦0</span>
+            <span class="amt-text" id="c1Expected">₦0</span>
           </div>
           <div class="field" style="margin-top:10px;">
             <label>Actual Counted Cash (₦)</label>
-            <input type="number" id="c1ActualCash" placeholder="Enter counted cash" oninput="renderCalc1()" />
+            <input type="number" inputmode="decimal" id="c1ActualCash" class="amt-input" placeholder="Enter counted cash" oninput="renderCalc1()" />
           </div>
           <div id="c1VarianceBanner" class="banner banner-ok">Balanced — ₦0 variance</div>
-          <button class="btn btn-primary" style="margin-top:10px;" onclick="saveCurrentDay()">Save Day</button>
+          <button class="btn btn-primary" id="btnSaveBalance" style="margin-top:10px;" onclick="saveCurrentDay()">Save Day</button>
         </div>
       </section>
 
@@ -341,15 +441,15 @@
           <div class="bold" style="margin-bottom:8px;">1. Starting Value</div>
           <div class="field">
             <label>Opening Cash (₦)</label>
-            <input type="number" id="c2OpenCash" placeholder="0" oninput="renderCalc2()" />
+            <input type="number" inputmode="decimal" id="c2OpenCash" class="amt-input" placeholder="0" oninput="renderCalc2()" />
           </div>
           <div class="field">
             <label>Opening Terminal Balance (₦)</label>
-            <input type="number" id="c2OpenTerm" placeholder="0" oninput="renderCalc2()" />
+            <input type="number" inputmode="decimal" id="c2OpenTerm" class="amt-input" placeholder="0" oninput="renderCalc2()" />
           </div>
           <div class="field">
             <label>Additional Cash Brought In (₦)</label>
-            <input type="number" id="c2AddedCash" placeholder="0" oninput="renderCalc2()" />
+            <input type="number" inputmode="decimal" id="c2AddedCash" class="amt-input" placeholder="0" oninput="renderCalc2()" />
           </div>
         </div>
 
@@ -357,23 +457,23 @@
           <div class="bold" style="margin-bottom:8px;">2. Ending Value</div>
           <div class="field">
             <label>Final Cash at Hand (₦)</label>
-            <input type="number" id="c2CloseCash" placeholder="0" oninput="renderCalc2()" />
+            <input type="number" inputmode="decimal" id="c2CloseCash" class="amt-input" placeholder="0" oninput="renderCalc2()" />
           </div>
           <div class="field">
             <label>Closing Terminal Balance (₦)</label>
-            <input type="number" id="c2CloseTerm" placeholder="0" oninput="renderCalc2()" />
+            <input type="number" inputmode="decimal" id="c2CloseTerm" class="amt-input" placeholder="0" oninput="renderCalc2()" />
           </div>
           <div class="field">
-            <label>Personal Cash Taken Out (optional, ₦)</label>
-            <input type="number" id="c2Drawings" placeholder="0" oninput="renderCalc2()" />
+            <label>Money Removed / Expenses (optional, ₦)</label>
+            <input type="number" inputmode="decimal" id="c2Drawings" class="amt-input" placeholder="0" oninput="renderCalc2()" />
           </div>
           <div class="stat-row">
             <span>Net Stand Growth</span>
-            <span class="bold" id="c2NetChange">₦0</span>
+            <span class="amt-text" id="c2NetChange">₦0</span>
           </div>
           <div class="stat-row">
             <span>Business Profit (adjusted)</span>
-            <span class="bold" id="c2AdjustedProfit">₦0</span>
+            <span class="amt-text" id="c2AdjustedProfit">₦0</span>
           </div>
           <button class="btn btn-primary" style="margin-top:10px;" onclick="saveCurrentDay()">Save Day</button>
         </div>
@@ -407,18 +507,18 @@
               <div class="bold">Initial business money</div>
               <div class="muted">money in cash + money in machine (start)</div>
             </div>
-            <div class="bold" id="anInitial">₦0</div>
+            <div class="amt-text" id="anInitial">₦0</div>
           </div>
           <div class="stat-row">
             <div>
               <div class="bold">Final business money</div>
               <div class="muted">money in cash + money in machine (end)</div>
             </div>
-            <div class="bold" id="anFinal">₦0</div>
+            <div class="amt-text" id="anFinal">₦0</div>
           </div>
           <div class="stat-row">
             <div class="bold">Net change / Profit</div>
-            <div class="bold" id="anChange">₦0</div>
+            <div class="amt-text" id="anChange">₦0</div>
           </div>
           <div class="muted" id="anDaysCount" style="margin-top:8px;">0 saved day(s) in range</div>
         </div>
@@ -442,17 +542,17 @@
           <div id="tierList"></div>
           <div class="grid-3" style="margin-top:8px;">
             <select id="newTierSide">
-              <option value="deposit">Deposit</option>
+              <option value="deposit">Send/Bills</option>
               <option value="withdrawal">Withdrawal</option>
             </select>
-            <input type="number" id="newTierMax" placeholder="Max ₦" />
-            <input type="number" id="newTierFee" placeholder="Fee ₦" />
+            <input type="number" inputmode="decimal" id="newTierMax" class="amt-input" placeholder="Max ₦" />
+            <input type="number" inputmode="decimal" id="newTierFee" class="amt-input" placeholder="Fee ₦" />
           </div>
           <button class="btn btn-primary" style="margin-top:8px;" onclick="addTier()">+ Add Tier</button>
         </div>
 
         <div class="card">
-          <button class="btn btn-danger" onclick="clearToday()">Clear Today's Entries</button>
+          <button class="btn btn-danger" onclick="clearCurrentDraft()">Clear Active Screen Entries</button>
         </div>
       </section>
     </div>
@@ -467,6 +567,8 @@
     </nav>
   </div>
 
+  <div id="toast" class="toast hidden"></div>
+
   <script>
     // === 1. SUPABASE CONFIG ===
     const SUPABASE_URL = "https://kmbsccoapdqnqfcxpsav.supabase.co";
@@ -480,6 +582,8 @@
     let currentUser = null;
     const todayStr = () => new Date().toISOString().slice(0, 10);
     let activeDate = todayStr();
+    let viewMode = false; // true when inspecting a saved record before tapping Edit / Continue
+    let lastAddedTxId = null;
 
     const defaultTiers = [
       { side: "deposit", max: 5000, fee: 100 },
@@ -492,21 +596,30 @@
 
     let tiers = JSON.parse(localStorage.getItem("sb_tiers") || "null") || defaultTiers;
     let records = JSON.parse(localStorage.getItem("sb_records") || "{}");
+    let drafts = JSON.parse(localStorage.getItem("sb_drafts") || "{}");
 
-    function getDay(date) {
-      if (!records[date]) {
-        records[date] = {
-          record_date: date,
-          opening_cash: 0,
-          opening_terminal: 0,
-          cash_added: 0,
-          closing_cash: 0,
-          closing_terminal: 0,
-          personal_drawings: 0,
-          transactions: []
-        };
+    function emptyDay(date) {
+      return {
+        record_date: date,
+        opening_cash: 0,
+        opening_terminal: 0,
+        cash_added: 0,
+        closing_cash: 0,
+        closing_terminal: 0,
+        personal_drawings: 0,
+        transactions: []
+      };
+    }
+
+    function getWorkingDay(date) {
+      if (!drafts[date]) {
+        drafts[date] = emptyDay(date);
       }
-      return records[date];
+      return drafts[date];
+    }
+
+    function isCustomerTx(side) {
+      return side === "deposit" || side === "withdrawal";
     }
 
     function fmt(n) {
@@ -518,6 +631,16 @@
     function saveLocal() {
       localStorage.setItem("sb_tiers", JSON.stringify(tiers));
       localStorage.setItem("sb_records", JSON.stringify(records));
+      localStorage.setItem("sb_drafts", JSON.stringify(drafts));
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add("hidden"), 2800);
     }
 
     // === 3. AUTH ===
@@ -555,7 +678,7 @@
     }
 
     async function handleLogin() {
-      if (!sb) return alert("Paste your Supabase anon key in index.html first.");
+      if (!sb) return showToast("Supabase key missing.");
       const email = document.getElementById("authEmail").value.trim();
       const password = document.getElementById("authPassword").value;
       const { data, error } = await sb.auth.signInWithPassword({ email, password });
@@ -566,7 +689,7 @@
     }
 
     async function handleSignup() {
-      if (!sb) return alert("Paste your Supabase anon key in index.html first.");
+      if (!sb) return showToast("Supabase key missing.");
       const email = document.getElementById("authEmail").value.trim();
       const password = document.getElementById("authPassword").value;
       const { data, error } = await sb.auth.signUp({ email, password });
@@ -605,7 +728,11 @@
         .from("daily_records")
         .select("*")
         .eq("user_id", currentUser.id);
-      if (!error && data) {
+      if (error) {
+        showToast("Cloud pull failed: " + error.message);
+        return;
+      }
+      if (data) {
         data.forEach(row => {
           records[row.record_date] = {
             record_date: row.record_date,
@@ -620,6 +747,30 @@
         });
         saveLocal();
       }
+    }
+
+    async function fetchDayFromCloud(date) {
+      if (!sb || !currentUser) return null;
+      const { data, error } = await sb
+        .from("daily_records")
+        .select("*")
+        .eq("user_id", currentUser.id)
+        .eq("record_date", date)
+        .maybeSingle();
+      if (error || !data) return null;
+      const mapped = {
+        record_date: data.record_date,
+        opening_cash: Number(data.opening_cash) || 0,
+        opening_terminal: Number(data.opening_terminal) || 0,
+        cash_added: Number(data.cash_added) || 0,
+        closing_cash: Number(data.closing_cash) || 0,
+        closing_terminal: Number(data.closing_terminal) || 0,
+        personal_drawings: Number(data.personal_drawings) || 0,
+        transactions: Array.isArray(data.transactions) ? data.transactions : []
+      };
+      records[date] = mapped;
+      saveLocal();
+      return mapped;
     }
 
     async function pushDayToCloud(dayObj) {
@@ -644,7 +795,7 @@
       return { ok: true };
     }
 
-    // === 4. NAVIGATION ===
+    // === 4. NAVIGATION & DATE SWITCHING ===
     function goTab(tab) {
       ["home", "balance", "profit", "analysis", "settings"].forEach(t => {
         document.getElementById("tab-" + t).classList.toggle("hidden", t !== tab);
@@ -656,120 +807,256 @@
       if (tab === "analysis") renderAnalysis();
     }
 
-    function changeActiveDate(date) {
+    async function changeActiveDate(date) {
       activeDate = date;
+      // If there's an unsaved draft for this date, keep editing it directly
+      if (drafts[date] && hasContent(drafts[date])) {
+        viewMode = false;
+        loadDayIntoUI(date);
+        return;
+      }
+      // Otherwise check saved records (and pull latest from cloud if signed in)
+      if (currentUser && sb) await fetchDayFromCloud(date);
+      if (records[date]) {
+        viewMode = true;
+      } else {
+        viewMode = false;
+      }
       loadDayIntoUI(date);
+    }
+
+    function hasContent(d) {
+      if (!d) return false;
+      return (d.opening_cash || d.opening_terminal || d.cash_added || d.closing_cash || d.closing_terminal || d.personal_drawings || (d.transactions && d.transactions.length > 0));
+    }
+
+    function getActiveData(date) {
+      if (viewMode && records[date]) return records[date];
+      return getWorkingDay(date);
+    }
+
+    function enableEditMode() {
+      if (!records[activeDate]) {
+        viewMode = false;
+        loadDayIntoUI(activeDate);
+        return;
+      }
+      drafts[activeDate] = JSON.parse(JSON.stringify(records[activeDate]));
+      saveLocal();
+      viewMode = false;
+      loadDayIntoUI(activeDate);
+      showToast("Edit mode enabled — make changes and tap Save Day.");
     }
 
     // === 5. CALCULATOR 1 LOGIC ===
     function matchPreset(side, amount) {
+      if (!isCustomerTx(side)) return 0;
       const sorted = tiers.filter(t => t.side === side).sort((a, b) => a.max - b.max);
       const hit = sorted.find(t => amount <= t.max);
       return hit ? Number(hit.fee) : 0;
     }
 
+    function syncCashFlowsFromTransactions(day) {
+      const addedSum = day.transactions
+        .filter(t => t.side === "cash_added")
+        .reduce((sum, t) => sum + (Number(t.terminalAmount) || 0), 0);
+      const removedSum = day.transactions
+        .filter(t => t.side === "cash_removed")
+        .reduce((sum, t) => sum + (Number(t.terminalAmount) || 0), 0);
+
+      if (day.transactions.some(t => t.side === "cash_added")) {
+        day.cash_added = addedSum;
+        document.getElementById("c2AddedCash").value = addedSum || "";
+      }
+      if (day.transactions.some(t => t.side === "cash_removed")) {
+        day.personal_drawings = removedSum;
+        document.getElementById("c2Drawings").value = removedSum || "";
+      }
+    }
+
     function addTx(side) {
-      const day = getDay(activeDate);
+      if (viewMode) return;
+      const day = getWorkingDay(activeDate);
+      const id = Date.now() + Math.floor(Math.random() * 1000);
       day.transactions.push({
-        id: Date.now() + Math.random(),
+        id,
         side,
-        terminalAmount: 0,
+        terminalAmount: "",
         overrideCharge: "",
-        skipCharge: false
+        skipCharge: false,
+        note: ""
       });
+      lastAddedTxId = id;
       saveLocal();
       renderCalc1();
     }
 
     function removeTx(id) {
-      const day = getDay(activeDate);
+      if (viewMode) return;
+      const day = getWorkingDay(activeDate);
       day.transactions = day.transactions.filter(t => t.id !== id);
+      syncCashFlowsFromTransactions(day);
       saveLocal();
       renderCalc1();
     }
 
     function updateTx(id, field, value) {
-      const day = getDay(activeDate);
+      if (viewMode) return;
+      const day = getWorkingDay(activeDate);
       const tx = day.transactions.find(t => t.id === id);
       if (!tx) return;
       tx[field] = value;
+      if (tx.side === "cash_added" || tx.side === "cash_removed") {
+        syncCashFlowsFromTransactions(day);
+      }
       saveLocal();
       renderCalc1();
+      renderCalc2(false);
     }
 
     function getExpectedCash(day) {
       let cash = Number(day.opening_cash) || 0;
+      const hasAddedRow = day.transactions.some(t => t.side === "cash_added");
+      const hasRemovedRow = day.transactions.some(t => t.side === "cash_removed");
+
+      if (!hasAddedRow) cash += Number(day.cash_added) || 0;
+      if (!hasRemovedRow) cash -= Number(day.personal_drawings) || 0;
+
       day.transactions.forEach(tx => {
         const amt = Number(tx.terminalAmount) || 0;
-        const preset = matchPreset(tx.side, amt);
-        const effCharge = tx.skipCharge
-          ? 0
-          : (tx.overrideCharge !== "" && tx.overrideCharge !== null && tx.overrideCharge !== undefined
-              ? Number(tx.overrideCharge)
-              : preset);
-        if (tx.side === "deposit") {
-          cash += amt + effCharge;
+        if (tx.side === "cash_added") {
+          cash += amt;
+        } else if (tx.side === "cash_removed") {
+          cash -= amt;
+        } else if (tx.side === "deposit") {
+          const preset = matchPreset("deposit", amt);
+          const eff = tx.skipCharge ? 0 : (tx.overrideCharge !== "" && tx.overrideCharge !== null && tx.overrideCharge !== undefined ? Number(tx.overrideCharge) : preset);
+          cash += amt + eff;
         } else {
-          cash -= (amt - effCharge);
+          const preset = matchPreset("withdrawal", amt);
+          const eff = tx.skipCharge ? 0 : (tx.overrideCharge !== "" && tx.overrideCharge !== null && tx.overrideCharge !== undefined ? Number(tx.overrideCharge) : preset);
+          cash -= (amt - eff);
         }
       });
       return cash;
     }
 
     function syncOpeningAndCalc() {
+      if (viewMode) return;
       const val = Number(document.getElementById("c1OpeningCash").value) || 0;
-      const day = getDay(activeDate);
+      const day = getWorkingDay(activeDate);
       day.opening_cash = val;
       document.getElementById("c2OpenCash").value = val || "";
       saveLocal();
       renderCalc1();
-      renderCalc2();
+      renderCalc2(false);
+    }
+
+    function txMetaLabel(side) {
+      if (side === "deposit") return { text: "Send/Bills", badge: "tx-send", row: "is-send" };
+      if (side === "withdrawal") return { text: "Withdrawal", badge: "tx-withdrawal", row: "is-withdrawal" };
+      if (side === "cash_added") return { text: "Added cash", badge: "tx-added", row: "is-added" };
+      return { text: "Money removed", badge: "tx-removed", row: "is-removed" };
     }
 
     function renderCalc1() {
-      const day = getDay(activeDate);
+      const day = getActiveData(activeDate);
+      const disabledAttr = viewMode ? "disabled" : "";
+
+      // Toggle view/edit banner & action buttons
+      document.getElementById("savedViewBanner").classList.toggle("hidden", !viewMode);
+      document.getElementById("savedViewDateText").textContent = activeDate;
+      ["btnAddSend", "btnAddWithdraw", "btnAddCash", "btnAddRemoved", "btnSaveBalance", "c1OpeningCash", "c1ActualCash"].forEach(id => {
+        document.getElementById(id).disabled = viewMode;
+      });
+
+      // Count-only summary (excludes Added cash & Money removed)
+      const sendCount = day.transactions.filter(t => t.side === "deposit").length;
+      const withdrawCount = day.transactions.filter(t => t.side === "withdrawal").length;
+      document.getElementById("cntSend").textContent = sendCount;
+      document.getElementById("cntWithdraw").textContent = withdrawCount;
+      document.getElementById("cntTotal").textContent = sendCount + withdrawCount;
+
       const list = document.getElementById("txList");
       if (!day.transactions.length) {
-        list.innerHTML = `<div class="muted">Tap + Deposit or + Withdrawal to log terminal entries.</div>`;
+        list.innerHTML = `<div class="muted">${viewMode ? "No entries in this saved record." : "Tap a button above to add an entry."}</div>`;
       } else {
         list.innerHTML = day.transactions.map(tx => {
+          const meta = txMetaLabel(tx.side);
           const amt = Number(tx.terminalAmount) || 0;
+
+          if (tx.side === "cash_added" || tx.side === "cash_removed") {
+            const effect = tx.side === "cash_added" ? amt : -amt;
+            return `
+              <div class="tx-row ${meta.row}">
+                <div class="tx-top">
+                  <span class="tx-type ${meta.badge}">${meta.text}</span>
+                  ${viewMode ? "" : `<button class="btn btn-xs" style="background:none;color:var(--danger);padding:0;" onclick="removeTx(${tx.id})">✕</button>`}
+                </div>
+                <div class="grid-2">
+                  <div>
+                    <label>Amount (₦)</label>
+                    <input type="number" inputmode="decimal" id="tx-amt-${tx.id}" class="amt-input" ${disabledAttr}
+                      value="${tx.terminalAmount !== "" ? tx.terminalAmount : ""}" placeholder="0"
+                      onchange="updateTx(${tx.id}, 'terminalAmount', this.value)" />
+                  </div>
+                  <div>
+                    <label>Note (optional)</label>
+                    <input type="text" ${disabledAttr} value="${tx.note || ""}" placeholder="${tx.side === "cash_added" ? "Source" : "Food, fuel..."}"
+                      onchange="updateTx(${tx.id}, 'note', this.value)" />
+                  </div>
+                </div>
+                <div class="tx-meta">
+                  <span>${tx.side === "cash_added" ? "Not counted as transaction" : "Not counted as transaction"}</span>
+                  <span class="amt-text">${effect >= 0 ? "+" : ""}${fmt(effect)}</span>
+                </div>
+              </div>`;
+          }
+
           const preset = matchPreset(tx.side, amt);
           const eff = tx.skipCharge
             ? 0
-            : (tx.overrideCharge !== "" && tx.overrideCharge !== null ? Number(tx.overrideCharge) : preset);
+            : (tx.overrideCharge !== "" && tx.overrideCharge !== null && tx.overrideCharge !== undefined
+                ? Number(tx.overrideCharge)
+                : preset);
           const effect = tx.side === "deposit" ? (amt + eff) : -(amt - eff);
+
           return `
-            <div class="tx-row">
+            <div class="tx-row ${meta.row}">
               <div class="tx-top">
-                <span class="tx-type ${tx.side === 'deposit' ? 'tx-deposit' : 'tx-withdrawal'}">
-                  ${tx.side === 'deposit' ? 'Deposit / Transfer' : 'Withdrawal / Cash-out'}
-                </span>
-                <button class="btn btn-sm" style="background:none;color:var(--danger);padding:0;" onclick="removeTx(${tx.id})">✕</button>
+                <span class="tx-type ${meta.badge}">${meta.text}</span>
+                ${viewMode ? "" : `<button class="btn btn-xs" style="background:none;color:var(--danger);padding:0;" onclick="removeTx(${tx.id})">✕</button>`}
               </div>
               <div class="grid-2">
                 <div>
-                  <label>Terminal Amount (₦)</label>
-                  <input type="number" value="${tx.terminalAmount || ''}" placeholder="0"
+                  <label>Amount (₦)</label>
+                  <input type="number" inputmode="decimal" id="tx-amt-${tx.id}" class="amt-input" ${disabledAttr}
+                    value="${tx.terminalAmount !== "" ? tx.terminalAmount : ""}" placeholder="0"
                     onchange="updateTx(${tx.id}, 'terminalAmount', this.value)" />
                 </div>
                 <div>
-                  <label>Override (Preset ₦${preset})</label>
-                  <input type="number" value="${tx.overrideCharge}" placeholder="Auto"
-                    ${tx.skipCharge ? 'disabled' : ''}
+                  <label>Charge (Auto ₦${preset})</label>
+                  <input type="number" inputmode="decimal" class="amt-input" ${tx.skipCharge || viewMode ? "disabled" : ""}
+                    value="${tx.overrideCharge}" placeholder="Auto"
                     onchange="updateTx(${tx.id}, 'overrideCharge', this.value)" />
                 </div>
               </div>
               <div class="tx-meta">
                 <label class="switch-label">
-                  <input type="checkbox" ${tx.skipCharge ? 'checked' : ''}
+                  <input type="checkbox" ${tx.skipCharge ? "checked" : ""} ${disabledAttr}
                     onchange="updateTx(${tx.id}, 'skipCharge', this.checked)" />
                   Skip charge
                 </label>
-                <span class="bold">Cash effect: ${fmt(effect)}</span>
+                <span class="amt-text">Cash: ${effect >= 0 ? "+" : ""}${fmt(effect)}</span>
               </div>
             </div>`;
         }).join("");
+      }
+
+      if (lastAddedTxId) {
+        const el = document.getElementById("tx-amt-" + lastAddedTxId);
+        if (el) el.focus();
+        lastAddedTxId = null;
       }
 
       const expected = getExpectedCash(day);
@@ -781,8 +1068,10 @@
         banner.textContent = "Enter actual counted cash to balance";
       } else {
         const diff = Number(actualInput) - expected;
-        day.closing_cash = Number(actualInput);
-        saveLocal();
+        if (!viewMode) {
+          day.closing_cash = Number(actualInput);
+          saveLocal();
+        }
         if (diff === 0) {
           banner.className = "banner banner-ok";
           banner.textContent = "Balanced — ₦0 variance";
@@ -798,19 +1087,22 @@
     }
 
     // === 6. CALCULATOR 2 LOGIC ===
-    function renderCalc2() {
-      const day = getDay(activeDate);
-      day.opening_cash = Number(document.getElementById("c2OpenCash").value) || 0;
-      day.opening_terminal = Number(document.getElementById("c2OpenTerm").value) || 0;
-      day.cash_added = Number(document.getElementById("c2AddedCash").value) || 0;
-      day.closing_cash = Number(document.getElementById("c2CloseCash").value) || 0;
-      day.closing_terminal = Number(document.getElementById("c2CloseTerm").value) || 0;
-      day.personal_drawings = Number(document.getElementById("c2Drawings").value) || 0;
+    function renderCalc2(save = true) {
+      const day = getActiveData(activeDate);
+      if (!viewMode && save) {
+        day.opening_cash = Number(document.getElementById("c2OpenCash").value) || 0;
+        day.opening_terminal = Number(document.getElementById("c2OpenTerm").value) || 0;
+        day.cash_added = Number(document.getElementById("c2AddedCash").value) || 0;
+        day.closing_cash = Number(document.getElementById("c2CloseCash").value) || 0;
+        day.closing_terminal = Number(document.getElementById("c2CloseTerm").value) || 0;
+        day.personal_drawings = Number(document.getElementById("c2Drawings").value) || 0;
+        saveLocal();
+      }
 
-      const startVal = day.opening_cash + day.opening_terminal + day.cash_added;
-      const endVal = day.closing_cash + day.closing_terminal;
+      const startVal = (day.opening_cash || 0) + (day.opening_terminal || 0) + (day.cash_added || 0);
+      const endVal = (day.closing_cash || 0) + (day.closing_terminal || 0);
       const netChange = endVal - startVal;
-      const adjusted = netChange + day.personal_drawings;
+      const adjusted = netChange + (day.personal_drawings || 0);
 
       document.getElementById("c2NetChange").textContent = fmt(netChange);
       document.getElementById("c2AdjustedProfit").textContent = fmt(adjusted);
@@ -818,12 +1110,11 @@
       document.getElementById("c2StatusText").textContent =
         adjusted > 0 ? "Positive profit for the day" : (adjusted < 0 ? "Loss recorded — review cash/terminal" : "Break even");
 
-      saveLocal();
       renderHome();
     }
 
     function loadDayIntoUI(date) {
-      const d = getDay(date);
+      const d = getActiveData(date);
       document.getElementById("c1OpeningCash").value = d.opening_cash || "";
       document.getElementById("c1ActualCash").value = d.closing_cash || "";
       document.getElementById("c2OpenCash").value = d.opening_cash || "";
@@ -833,25 +1124,42 @@
       document.getElementById("c2CloseTerm").value = d.closing_terminal || "";
       document.getElementById("c2Drawings").value = d.personal_drawings || "";
       renderCalc1();
-      renderCalc2();
+      renderCalc2(false);
     }
 
     async function saveCurrentDay() {
-      const day = getDay(activeDate);
-      saveLocal();
+      const day = getWorkingDay(activeDate);
+      syncCashFlowsFromTransactions(day);
+      const snapshot = JSON.parse(JSON.stringify(day));
+      records[activeDate] = snapshot;
+
       if (currentUser && sb) {
-        const res = await pushDayToCloud(day);
-        alert(res.ok ? "Saved to your phone & synced to cloud." : "Cloud sync failed: " + res.reason);
+        const res = await pushDayToCloud(snapshot);
+        if (!res.ok) {
+          saveLocal();
+          showToast("Cloud sync failed: " + res.reason);
+          return;
+        }
+        showToast("Saved & synced to cloud. Screen cleared.");
       } else {
-        alert("Saved offline on your phone.");
+        showToast("Saved on this phone. Screen cleared.");
       }
+
+      // Clear active draft so screen starts clean for next entry/shift
+      delete drafts[activeDate];
+      viewMode = false;
+      saveLocal();
+      loadDayIntoUI(activeDate);
       renderHome();
       renderAnalysis();
     }
 
     // === 7. HOME & ANALYSIS ===
     function renderHome() {
-      const d = getDay(activeDate);
+      const d = (drafts[activeDate] && hasContent(drafts[activeDate]))
+        ? drafts[activeDate]
+        : (records[activeDate] || emptyDay(activeDate));
+
       const cash = d.closing_cash || getExpectedCash(d);
       const machine = d.closing_terminal || d.opening_terminal || 0;
       const totalMoney = cash + machine;
@@ -865,16 +1173,22 @@
 
       const list = document.getElementById("homeRecentList");
       if (!d.transactions.length) {
-        list.innerHTML = `<div class="muted">No transactions recorded for ${activeDate}.</div>`;
+        list.innerHTML = `<div class="muted">No entries recorded for ${activeDate}.</div>`;
       } else {
         list.innerHTML = d.transactions.slice(-5).reverse().map(tx => {
+          const meta = txMetaLabel(tx.side);
           const amt = Number(tx.terminalAmount) || 0;
-          const preset = matchPreset(tx.side, amt);
-          const eff = tx.skipCharge ? 0 : (tx.overrideCharge !== "" ? Number(tx.overrideCharge) : preset);
-          const effect = tx.side === "deposit" ? (amt + eff) : -(amt - eff);
+          let effect = 0;
+          if (tx.side === "cash_added") effect = amt;
+          else if (tx.side === "cash_removed") effect = -amt;
+          else {
+            const preset = matchPreset(tx.side, amt);
+            const eff = tx.skipCharge ? 0 : (tx.overrideCharge !== "" && tx.overrideCharge !== null && tx.overrideCharge !== undefined ? Number(tx.overrideCharge) : preset);
+            effect = tx.side === "deposit" ? (amt + eff) : -(amt - eff);
+          }
           return `<div class="stat-row">
-            <span>${tx.side === 'deposit' ? 'Deposit' : 'Withdrawal'} (${fmt(amt)})</span>
-            <span class="bold">${fmt(effect)}</span>
+            <span><span class="tx-type ${meta.badge}" style="margin-right:6px;">${meta.text}</span><span class="amt-text">${fmt(amt)}</span></span>
+            <span class="bold">${effect >= 0 ? "+" : ""}${fmt(effect)}</span>
           </div>`;
         }).join("");
       }
@@ -925,22 +1239,25 @@
         const endMoney = (d.closing_cash || 0) + (d.closing_terminal || 0);
         const startMoney = (d.opening_cash || 0) + (d.opening_terminal || 0) + (d.cash_added || 0);
         const profit = endMoney - startMoney + (d.personal_drawings || 0);
+        const txCount = (d.transactions || []).filter(t => isCustomerTx(t.side)).length;
         return `
           <div class="stat-row">
             <div>
               <div class="bold">${date}</div>
-              <div class="muted">Profit: ${fmt(profit)} • Total: ${fmt(endMoney)}</div>
+              <div class="muted">${txCount} tx • Profit: ${fmt(profit)} • Total: ${fmt(endMoney)}</div>
             </div>
-            <button class="btn btn-outline btn-sm" onclick="openSavedDay('${date}')">Open</button>
+            <button class="btn btn-outline btn-xs" onclick="openSavedDay('${date}')">Open</button>
           </div>`;
       }).join("");
     }
 
-    function openSavedDay(date) {
+    async function openSavedDay(date) {
       activeDate = date;
       document.getElementById("activeDate").value = date;
+      if (currentUser && sb) await fetchDayFromCloud(date);
+      viewMode = Boolean(records[date]);
       loadDayIntoUI(date);
-      goTab("home");
+      goTab("balance");
     }
 
     // === 8. TIERS & SETTINGS ===
@@ -948,8 +1265,8 @@
       const list = document.getElementById("tierList");
       list.innerHTML = tiers.map((t, i) => `
         <div class="stat-row">
-          <span>${t.side === 'deposit' ? 'Deposit' : 'Withdrawal'} up to ${fmt(t.max)}</span>
-          <span><strong style="margin-right:8px;">${fmt(t.fee)}</strong>
+          <span>${t.side === "deposit" ? "Send/Bills" : "Withdrawal"} up to <span class="amt-text">${fmt(t.max)}</span></span>
+          <span><strong class="amt-text" style="margin-right:8px;">${fmt(t.fee)}</strong>
           <button style="background:none;border:none;color:var(--danger);cursor:pointer;" onclick="removeTier(${i})">✕</button></span>
         </div>`).join("");
     }
@@ -974,11 +1291,13 @@
       renderCalc1();
     }
 
-    function clearToday() {
-      if (!confirm("Clear today's entries?")) return;
-      delete records[activeDate];
+    function clearCurrentDraft() {
+      if (!confirm("Clear unsaved entries currently on screen?")) return;
+      delete drafts[activeDate];
+      viewMode = false;
       saveLocal();
       loadDayIntoUI(activeDate);
+      showToast("Active screen cleared.");
     }
 
     initApp();
