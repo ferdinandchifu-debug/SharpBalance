@@ -310,18 +310,466 @@
 
     /* Toast */
     .toast {
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --card: #ffffff;
+      --surface-subtle: #f8faf8;
+      --hero-tint: #ecf4e4;
+      --hero-border: #d7e6c8;
+      --primary: #0d4f33;
+      --primary-dark: #083824;
+      --lime-pill: #d9f28b;
+      --lime-ink: #243b08;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+
+      /* Entry coding (kept restrained so the canvas stays bright) */
+      --send: #0d4f33;
+      --send-bg: #e7f3ec;
+      --send-border: #b7dec7;
+      --withdraw: #111827;
+      --withdraw-bg: #f1f3f2;
+      --withdraw-border: #d1d5db;
+      --added: #b45309;
+      --added-bg: #fef3c7;
+      --added-border: #fde68a;
+      --removed: #6d28d9;
+      --removed-bg: #ede9fe;
+      --removed-border: #ddd6fe;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --danger-border: #fecaca;
+      --amt-blue: #1d4ed8;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      overscroll-behavior-y: contain;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .hidden { display: none !important; }
+    .container { max-width: 480px; margin: 0 auto; padding: 14px; }
+
+    /* Header */
+    .topbar {
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      padding: calc(12px + env(safe-area-inset-top, 0px)) 14px 12px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .topbar-inner {
+      max-width: 480px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .brand {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: -0.03em;
+    }
+    .status-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--hero-tint);
+      color: var(--primary-dark);
+      border: 1px solid var(--hero-border);
+      white-space: nowrap;
+    }
+
+    /* Sticky Terminal Transactions header */
+    .tx-header-sticky {
+      position: sticky;
+      top: calc(56px + env(safe-area-inset-top, 0px));
+      z-index: 15;
+      background: var(--card);
+      padding: 8px 0 10px;
+      margin: -2px 0 10px;
+      border-bottom: 1px solid var(--border);
+      scroll-margin-top: 72px;
+    }
+
+    /* Count Summary Strip */
+    .count-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .count-chip {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 7px 6px;
+      text-align: center;
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .count-chip strong {
+      display: block;
+      font-size: 15px;
+      margin-top: 2px;
+      color: var(--text);
+    }
+    .count-chip.send strong { color: var(--send); }
+    .count-chip.withdraw strong { color: var(--withdraw); }
+
+    /* Cards */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .hero-card {
+      background: var(--hero-tint);
+      color: var(--text);
+      border: 1px solid var(--hero-border);
+      border-radius: 24px;
+    }
+    .hero-label { font-size: 13px; color: var(--muted); font-weight: 600; }
+    .hero-amount {
+      font-size: 32px;
+      font-weight: 800;
+      margin: 4px 0;
+      letter-spacing: -0.03em;
+      color: var(--primary-dark);
+    }
+    .hero-sub { font-size: 12px; color: var(--muted); }
+    .badge-light {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    /* Grids & Pills */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .grid-4 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .grid-tier { display: grid; grid-template-columns: 1.45fr 1fr 1fr; gap: 6px; }
+    .pill-row {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 10px;
+      scrollbar-width: none;
+    }
+    .pill-row::-webkit-scrollbar { display: none; }
+    .pill {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      min-height: 36px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+    .pill:active { transform: scale(0.97); }
+    .pill.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    /* Inputs & Buttons */
+    label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    input[type="number"],
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="date"],
+    select {
+      width: 100%;
+      min-height: 44px;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      font-size: 16px;
+      background: var(--card);
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(13, 79, 51, 0.14);
+    }
+    input.amt-input { color: var(--amt-blue); font-weight: 700; }
+    input.amt-send { color: var(--send); font-weight: 700; }
+    input.amt-withdrawal { color: var(--withdraw); font-weight: 700; }
+    input.amt-added { color: var(--added); font-weight: 700; }
+    input.amt-removed { color: var(--removed); font-weight: 700; }
+    input:disabled {
+      background: var(--surface-subtle);
+      color: var(--muted);
+      box-shadow: none;
+    }
+    .field { margin-bottom: 10px; }
+
+    .btn {
+      width: 100%;
+      min-height: 44px;
+      padding: 11px 16px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      letter-spacing: -0.01em;
+      touch-action: manipulation;
+      transition: transform 0.1s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+    .btn-primary { background: var(--primary); color: #ffffff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-outline {
+      background: var(--card);
+      color: var(--primary);
+      border-color: var(--hero-border);
+    }
+    .btn-danger {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border-color: var(--danger-border);
+    }
+
+    /* Tonal pills for the 4 POS entry types */
+    .btn-send-tonal {
+      background: var(--send-bg);
+      color: var(--send);
+      border-color: var(--send-border);
+    }
+    .btn-withdraw-tonal {
+      background: var(--withdraw-bg);
+      color: var(--withdraw);
+      border-color: var(--withdraw-border);
+    }
+    .btn-amber-tonal {
+      background: var(--added-bg);
+      color: var(--added);
+      border-color: var(--added-border);
+    }
+    .btn-removed-tonal {
+      background: var(--removed-bg);
+      color: var(--removed);
+      border-color: var(--removed-border);
+    }
+
+    .btn-sm {
+      min-height: 40px;
+      padding: 8px 12px;
+      font-size: 12.5px;
+      width: 100%;
+      border-radius: 999px;
+    }
+    .btn-xs {
+      min-height: 32px;
+      padding: 5px 12px;
+      font-size: 12px;
+      width: auto;
+      border-radius: 999px;
+    }
+
+    .quick-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 13px 6px;
+      min-height: 74px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 0.1s ease, border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .quick-btn svg { width: 20px; height: 20px; color: var(--primary); }
+    .quick-btn:active {
+      transform: scale(0.97);
+      background: var(--hero-tint);
+      border-color: var(--hero-border);
+    }
+
+    /* Compact Transaction Rows */
+    .tx-row {
+      border: 1px solid var(--border);
+      border-left-width: 3px;
+      border-radius: 16px;
+      padding: 9px 11px;
+      margin-bottom: 8px;
+      background: var(--card);
+    }
+    .tx-row.is-send { border-left-color: var(--send); }
+    .tx-row.is-withdrawal { border-left-color: var(--withdraw); }
+    .tx-row.is-added { border-left-color: var(--added); }
+    .tx-row.is-removed { border-left-color: var(--removed); }
+
+    .tx-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      gap: 8px;
+    }
+    .tx-type {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .tx-send { background: var(--send-bg); color: var(--send); }
+    .tx-withdrawal { background: var(--withdraw-bg); color: var(--withdraw); }
+    .tx-added { background: var(--added-bg); color: var(--added); }
+    .tx-removed { background: var(--removed-bg); color: var(--removed); }
+
+    .tx-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11.5px;
+      margin-top: 6px;
+      color: var(--muted);
+    }
+    .switch-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 32px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+      margin: 0;
+      touch-action: manipulation;
+    }
+    .switch-label input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      margin: 0;
+    }
+
+    .amt-text { color: var(--amt-blue); font-weight: 700; }
+    .amt-send { color: var(--send); font-weight: 700; }
+    .amt-withdrawal { color: var(--withdraw); font-weight: 700; }
+    .amt-added { color: var(--added); font-weight: 700; }
+    .amt-removed { color: var(--removed); font-weight: 700; }
+
+    /* Mode Banner */
+    .mode-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 16px;
+      margin-bottom: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--hero-tint);
+      color: var(--primary-dark);
+      border: 1px solid var(--hero-border);
+    }
+
+    /* Variance banners */
+    .banner {
+      padding: 11px 14px;
+      border-radius: 14px;
+      font-weight: 600;
+      font-size: 13px;
+      text-align: center;
+      margin-top: 10px;
+      border: 1px solid transparent;
+    }
+    .banner-ok { background: var(--send-bg); color: var(--send); border-color: var(--send-border); }
+    .banner-bad { background: var(--danger-bg); color: var(--danger); border-color: var(--danger-border); }
+    .banner-warn { background: var(--added-bg); color: var(--added); border-color: var(--added-border); }
+
+    /* Rows */
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 13.5px;
+      gap: 8px;
+    }
+    .stat-row:last-child { border-bottom: none; }
+    .history-meta {
+      font-size: 11.5px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .muted { color: var(--muted); font-size: 12px; }
+    .bold { font-weight: 700; }
+
+    /* Toast */
+    .toast {
       position: fixed;
       left: 50%;
-      bottom: 84px;
+      bottom: calc(84px + env(safe-area-inset-bottom, 0px));
       transform: translateX(-50%);
-      background: var(--primary-dark);
-      color: #fff;
+      background: var(--text);
+      color: #ffffff;
       padding: 10px 16px;
       border-radius: 999px;
       font-size: 13px;
       font-weight: 600;
       z-index: 50;
-      box-shadow: 0 8px 20px rgba(4, 56, 35, 0.25);
       max-width: 90vw;
       text-align: center;
     }
@@ -332,12 +780,11 @@
       bottom: 0;
       left: 0;
       right: 0;
-      background: rgba(255, 255, 255, 0.97);
-      backdrop-filter: blur(12px);
-      border-top: 1px solid var(--sage-border);
+      background: var(--bg);
+      border-top: 1px solid var(--border);
       display: flex;
       justify-content: space-around;
-      padding: 7px 4px 10px;
+      padding: 7px 6px calc(10px + env(safe-area-inset-bottom, 0px));
       z-index: 30;
     }
     .nav-btn {
@@ -349,18 +796,25 @@
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: center;
       gap: 3px;
+      min-height: 44px;
       cursor: pointer;
-      padding: 5px 10px;
-      border-radius: 12px;
-      transition: color 0.15s ease, background-color 0.15s ease;
+      padding: 5px 12px;
+      border-radius: 999px;
+      touch-action: manipulation;
+      transition: color 0.15s ease, background-color 0.15s ease, transform 0.1s ease;
     }
+    .nav-btn:active { transform: scale(0.96); }
     .nav-btn svg { width: 20px; height: 20px; stroke-width: 1.9; }
-    .nav-btn.active { color: var(--primary-dark); background: var(--sage-tint); font-weight: 700; }
+    .nav-btn.active {
+      color: var(--primary);
+      background: var(--hero-tint);
+    }
 
     /* Auth Screen */
     .auth-wrap { max-width: 400px; margin: 40px auto; padding: 16px; }
-  </style>
+      </style>
 </head>
 <body>
   <!-- Keep your existing body & script unchanged -->
