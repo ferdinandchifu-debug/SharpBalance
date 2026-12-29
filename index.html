@@ -623,8 +623,8 @@
     }
 
     async function pushDayToCloud(dayObj) {
-      if (!sb || !currentUser) return;
-      await sb.from("daily_records").upsert({
+      if (!sb || !currentUser) return { ok: false, reason: "Not signed in" };
+      const { error } = await sb.from("daily_records").upsert({
         user_id: currentUser.id,
         record_date: dayObj.record_date,
         opening_cash: dayObj.opening_cash,
@@ -636,6 +636,12 @@
         transactions: dayObj.transactions,
         updated_at: new Date().toISOString()
       }, { onConflict: "user_id,record_date" });
+
+      if (error) {
+        console.error("Supabase upsert error:", error);
+        return { ok: false, reason: error.message };
+      }
+      return { ok: true };
     }
 
     // === 4. NAVIGATION ===
@@ -834,8 +840,8 @@
       const day = getDay(activeDate);
       saveLocal();
       if (currentUser && sb) {
-        await pushDayToCloud(day);
-        alert("Saved to your phone & synced to cloud.");
+        const res = await pushDayToCloud(day);
+        alert(res.ok ? "Saved to your phone & synced to cloud." : "Cloud sync failed: " + res.reason);
       } else {
         alert("Saved offline on your phone.");
       }
