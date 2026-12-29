@@ -9,40 +9,44 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
-      --bg: #f4f7f5;
+      --bg: #f6f8f7;
       --card: #ffffff;
       --primary: #0f764a;
       --primary-dark: #0a5837;
-      --primary-light: #e6f4ee;
-      --text: #111827;
-      --muted: #6b7280;
-      --border: #e5e7eb;
+      --primary-light: #e8f5ee;
+      --primary-border: #b7e0cb;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
       --danger: #dc2626;
-      --danger-bg: #fee2e2;
-      --warn: #d97706;
-      --warn-amber: #b45309;
-      --warn-bg: #fef3c7;
-      --removed: #7c3aed;
-      --removed-dark: #6d28d9;
-      --removed-bg: #ede9fe;
-      --removed-border: #c4b5fd;
+      --danger-dark: #b91c1c;
+      --danger-bg: #fef2f2;
+      --danger-border: #fecaca;
+      --warn: #b45309;
+      --warn-bg: #fffbeb;
+      --warn-border: #fde68a;
+      --removed: #6d28d9;
+      --removed-bg: #f5f3ff;
+      --removed-border: #ddd6fe;
       --amt-blue: #1d4ed8;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", sans-serif;
       background: var(--bg);
       color: var(--text);
       padding-bottom: 76px;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
     }
     .hidden { display: none !important; }
     .container { max-width: 480px; margin: 0 auto; padding: 14px; }
 
     /* Header */
     .topbar {
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(10px);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
       padding: 12px 14px;
       position: sticky;
@@ -57,15 +61,15 @@
       justify-content: space-between;
       gap: 8px;
     }
-    .brand { font-size: 18px; font-weight: 800; color: var(--primary); letter-spacing: -0.02em; }
+    .brand { font-size: 18px; font-weight: 800; color: var(--primary); letter-spacing: -0.03em; }
     .status-pill {
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 600;
       padding: 4px 10px;
       border-radius: 999px;
       background: var(--primary-light);
       color: var(--primary-dark);
-      border: 1px solid rgba(15, 118, 74, 0.16);
+      border: 1px solid var(--primary-border);
     }
 
     /* Sticky Terminal Transactions header */
@@ -74,8 +78,8 @@
       top: 52px;
       z-index: 15;
       background: var(--card);
-      padding: 10px 0 8px;
-      margin: -4px 0 10px;
+      padding: 6px 0 10px;
+      margin: -2px 0 10px;
       border-bottom: 1px solid var(--border);
     }
 
@@ -101,6 +105,7 @@
       font-size: 15px;
       margin-top: 1px;
       color: var(--text);
+      font-variant-numeric: tabular-nums;
     }
     .count-chip.send strong { color: var(--primary-dark); }
     .count-chip.withdraw strong { color: var(--danger); }
@@ -112,23 +117,22 @@
       border-radius: 16px;
       padding: 14px;
       margin-bottom: 12px;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
     }
     .hero-card {
-      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      background: var(--primary);
       color: #fff;
       border: none;
-      box-shadow: 0 10px 24px rgba(15, 118, 74, 0.22);
     }
-    .hero-label { font-size: 13px; opacity: 0.92; font-weight: 600; }
-    .hero-amount { font-size: 30px; font-weight: 800; margin: 4px 0; letter-spacing: -0.02em; }
-    .hero-sub { font-size: 12px; opacity: 0.85; }
+    .hero-label { font-size: 13px; opacity: 0.9; font-weight: 500; }
+    .hero-amount { font-size: 32px; font-weight: 800; margin: 4px 0; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+    .hero-sub { font-size: 12px; opacity: 0.82; }
     .badge-light {
       display: inline-block;
-      margin-top: 8px;
+      margin-top: 10px;
       padding: 4px 10px;
       border-radius: 999px;
-      background: rgba(255,255,255,0.18);
+      background: rgba(255,255,255,0.16);
       font-size: 12px;
       font-weight: 600;
     }
@@ -137,6 +141,7 @@
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .grid-4 { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+    .grid-tier { display: grid; grid-template-columns: 1.45fr 1fr 1fr; gap: 6px; }
     .pill-row { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 10px; }
     .pill {
       border: 1px solid var(--border);
@@ -148,21 +153,21 @@
       font-weight: 600;
       white-space: nowrap;
       cursor: pointer;
-      transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
     }
-    .pill:active { transform: scale(0.97); }
     .pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
     /* Inputs & Buttons */
     label { display: block; font-size: 11px; font-weight: 600; color: var(--muted); margin-bottom: 3px; }
     input[type="number"], input[type="text"], input[type="email"], input[type="password"], input[type="date"], select {
       width: 100%;
-      padding: 9px 11px;
+      padding: 8px 10px;
       border: 1px solid var(--border);
       border-radius: 10px;
-      font-size: 15px;
+      font-size: 14px;
       background: #fff;
       color: var(--text);
+      font-variant-numeric: tabular-nums;
       transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
     input:focus, select:focus {
@@ -172,110 +177,89 @@
     }
     input.amt-input { color: var(--amt-blue); font-weight: 700; }
     input.amt-send { color: var(--primary-dark); font-weight: 700; }
-    input.amt-withdrawal { color: var(--danger); font-weight: 700; }
-    input.amt-added { color: var(--warn-amber); font-weight: 700; }
-    input.amt-removed { color: var(--removed-dark); font-weight: 700; }
-
-    input:disabled {
-      background: #f3f4f6;
-      opacity: 0.85;
-      box-shadow: none;
-    }
+    input.amt-withdrawal { color: var(--danger-dark); font-weight: 700; }
+    input.amt-added { color: var(--warn); font-weight: 700; }
+    input.amt-removed { color: var(--removed); font-weight: 700; }
+    input:disabled { background: #f1f5f9; opacity: 0.85; box-shadow: none; }
     .field { margin-bottom: 10px; }
 
     .btn {
       width: 100%;
       padding: 11px 14px;
-      border: none;
-      border-radius: 12px;
+      border: 1px solid transparent;
+      border-radius: 11px;
       font-size: 14px;
-      font-weight: 700;
+      font-weight: 600;
       cursor: pointer;
       letter-spacing: -0.01em;
-      transition: transform 0.12s ease, box-shadow 0.15s ease, filter 0.15s ease;
+      transition: transform 0.1s ease, background-color 0.15s ease;
     }
-    .btn:active { transform: scale(0.97); }
-    .btn:disabled { opacity: 0.55; cursor: not-allowed; box-shadow: none; transform: none; }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
 
-    .btn-primary {
-      background: linear-gradient(180deg, #158a58, var(--primary-dark));
-      color: #fff;
-      box-shadow: 0 4px 12px rgba(15, 118, 74, 0.22);
-    }
-    .btn-outline {
-      background: #fff;
-      color: var(--primary);
-      border: 1px solid rgba(15, 118, 74, 0.35);
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
-    }
-    .btn-danger {
-      background: linear-gradient(180deg, #fef2f2, var(--danger-bg));
-      color: var(--danger);
-      border: 1px solid #fca5a5;
-    }
-    .btn-withdraw {
-      background: linear-gradient(180deg, #ef4444, #b91c1c);
-      color: #fff;
-      box-shadow: 0 4px 10px rgba(220, 38, 38, 0.2);
-    }
-    .btn-amber {
-      background: linear-gradient(180deg, #f59e0b, #b45309);
-      color: #fff;
-      box-shadow: 0 4px 10px rgba(217, 119, 6, 0.2);
-    }
-    .btn-removed {
-      background: linear-gradient(180deg, #8b5cf6, #6d28d9);
-      color: #fff;
-      box-shadow: 0 4px 10px rgba(124, 58, 237, 0.22);
-    }
-    .btn-sm { padding: 8px 10px; font-size: 12px; width: 100%; border-radius: 10px; }
-    .btn-xs { padding: 5px 10px; font-size: 12px; width: auto; border-radius: 9px; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-outline { background: #fff; color: var(--primary); border-color: var(--primary-border); }
+    .btn-danger { background: var(--danger-bg); color: var(--danger); border-color: var(--danger-border); }
+
+    /* Soft tonal action buttons for entry types */
+    .btn-send-tonal { background: var(--primary-light); color: var(--primary-dark); border-color: var(--primary-border); }
+    .btn-withdraw-tonal { background: var(--danger-bg); color: var(--danger-dark); border-color: var(--danger-border); }
+    .btn-amber-tonal { background: var(--warn-bg); color: var(--warn); border-color: var(--warn-border); }
+    .btn-removed-tonal { background: var(--removed-bg); color: var(--removed); border-color: var(--removed-border); }
+
+    .btn-sm { padding: 8px 10px; font-size: 12.5px; width: 100%; border-radius: 10px; font-weight: 700; }
+    .btn-xs { padding: 5px 10px; font-size: 12px; width: auto; border-radius: 8px; }
 
     .quick-btn {
-      background: linear-gradient(180deg, #ffffff, #f8fafc);
+      background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 11px 6px;
+      padding: 12px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
       text-align: center;
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 600;
       color: var(--text);
       cursor: pointer;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
-      transition: transform 0.12s ease, border-color 0.15s ease;
+      transition: transform 0.1s ease, border-color 0.15s ease;
     }
+    .quick-btn svg { width: 20px; height: 20px; color: var(--primary); }
     .quick-btn:active { transform: scale(0.97); border-color: var(--primary); }
 
-    /* Transaction rows */
+    /* Compact Transaction Rows */
     .tx-row {
       border: 1px solid var(--border);
-      border-left-width: 4px;
-      border-radius: 12px;
-      padding: 9px 10px;
-      margin-bottom: 8px;
+      border-left-width: 3px;
+      border-radius: 10px;
+      padding: 7px 9px;
+      margin-bottom: 6px;
       background: #fff;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
     }
     .tx-row.is-send { border-left-color: var(--primary); }
     .tx-row.is-withdrawal { border-left-color: var(--danger); }
-    .tx-row.is-added { border-left-color: #d97706; background: #fffbeb; }
-    .tx-row.is-removed { border-left-color: var(--removed); background: #faf5ff; border-color: var(--removed-border); }
+    .tx-row.is-added { border-left-color: #d97706; background: #fffdf5; }
+    .tx-row.is-removed { border-left-color: var(--removed); background: #fcfaff; border-color: var(--removed-border); }
 
-    .tx-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; gap: 8px; }
+    .tx-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; gap: 8px; }
     .tx-type { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
     .tx-send { background: var(--primary-light); color: var(--primary-dark); }
-    .tx-withdrawal { background: var(--danger-bg); color: #b91c1c; }
-    .tx-added { background: var(--warn-bg); color: #92400e; }
+    .tx-withdrawal { background: var(--danger-bg); color: var(--danger-dark); }
+    .tx-added { background: var(--warn-bg); color: var(--warn); }
     .tx-removed { background: var(--removed-bg); color: var(--removed); }
 
-    .tx-meta { display: flex; justify-content: space-between; align-items: center; font-size: 12px; margin-top: 6px; color: var(--muted); }
-    .switch-label { display: flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 600; color: var(--text); margin: 0; }
+    .tx-meta { display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; margin-top: 5px; color: var(--muted); }
+    .switch-label { display: flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 600; color: var(--text); margin: 0; }
 
-    .amt-text { color: var(--amt-blue); font-weight: 700; }
-    .amt-send { color: var(--primary-dark); font-weight: 700; }
-    .amt-withdrawal { color: var(--danger); font-weight: 700; }
-    .amt-added { color: var(--warn-amber); font-weight: 700; }
-    .amt-removed { color: var(--removed-dark); font-weight: 700; }
+    .amt-text { color: var(--amt-blue); font-weight: 700; font-variant-numeric: tabular-nums; }
+    .amt-send { color: var(--primary-dark); font-weight: 700; font-variant-numeric: tabular-nums; }
+    .amt-withdrawal { color: var(--danger-dark); font-weight: 700; font-variant-numeric: tabular-nums; }
+    .amt-added { color: var(--warn); font-weight: 700; font-variant-numeric: tabular-nums; }
+    .amt-removed { color: var(--removed); font-weight: 700; font-variant-numeric: tabular-nums; }
 
     /* Mode Banner */
     .mode-bar {
@@ -287,17 +271,17 @@
       border-radius: 12px;
       margin-bottom: 10px;
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 600;
       background: #eff6ff;
       color: #1e40af;
       border: 1px solid #bfdbfe;
     }
 
     /* Variance banners */
-    .banner { padding: 12px; border-radius: 12px; font-weight: 700; font-size: 14px; text-align: center; margin-top: 10px; }
-    .banner-ok { background: var(--primary-light); color: var(--primary-dark); }
-    .banner-bad { background: var(--danger-bg); color: var(--danger); }
-    .banner-warn { background: var(--warn-bg); color: var(--warn); }
+    .banner { padding: 11px; border-radius: 10px; font-weight: 600; font-size: 13px; text-align: center; margin-top: 10px; border: 1px solid transparent; }
+    .banner-ok { background: var(--primary-light); color: var(--primary-dark); border-color: var(--primary-border); }
+    .banner-bad { background: var(--danger-bg); color: var(--danger-dark); border-color: var(--danger-border); }
+    .banner-warn { background: var(--warn-bg); color: var(--warn); border-color: var(--warn-border); }
 
     /* Rows */
     .stat-row {
@@ -306,12 +290,13 @@
       align-items: center;
       padding: 8px 0;
       border-bottom: 1px solid var(--border);
-      font-size: 14px;
+      font-size: 13.5px;
       gap: 8px;
     }
     .stat-row:last-child { border-bottom: none; }
+    .history-meta { font-size: 11.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .muted { color: var(--muted); font-size: 12px; }
-    .bold { font-weight: 800; }
+    .bold { font-weight: 700; }
 
     /* Toast */
     .toast {
@@ -319,7 +304,7 @@
       left: 50%;
       bottom: 84px;
       transform: translateX(-50%);
-      background: #111827;
+      background: #0f172a;
       color: #fff;
       padding: 10px 16px;
       border-radius: 999px;
@@ -338,11 +323,11 @@
       left: 0;
       right: 0;
       background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(10px);
+      backdrop-filter: blur(12px);
       border-top: 1px solid var(--border);
       display: flex;
       justify-content: space-around;
-      padding: 8px 4px 10px;
+      padding: 7px 4px 10px;
       z-index: 30;
     }
     .nav-btn {
@@ -354,14 +339,14 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 2px;
+      gap: 3px;
       cursor: pointer;
-      padding: 4px 8px;
+      padding: 5px 10px;
       border-radius: 10px;
       transition: color 0.15s ease, background-color 0.15s ease;
     }
+    .nav-btn svg { width: 20px; height: 20px; stroke-width: 1.9; }
     .nav-btn.active { color: var(--primary); background: var(--primary-light); }
-    .nav-icon { font-size: 18px; }
 
     /* Auth Screen */
     .auth-wrap { max-width: 400px; margin: 40px auto; padding: 16px; }
@@ -385,7 +370,7 @@
       <div id="authMsg" class="muted" style="color:var(--danger); margin-bottom:10px;"></div>
       <button class="btn btn-primary" onclick="handleLogin()">Sign In</button>
       <button class="btn btn-outline" style="margin-top:8px;" onclick="handleSignup()">Create Account</button>
-      <button class="btn" style="margin-top:8px; background:#f3f4f6; color:#374151;" onclick="continueOffline()">Continue Offline (Guest Mode)</button>
+      <button class="btn" style="margin-top:8px; background:#f1f5f9; color:#334155;" onclick="continueOffline()">Continue Offline (Guest Mode)</button>
     </div>
   </div>
 
@@ -413,7 +398,7 @@
           <div class="hero-label">Total business money</div>
           <div class="hero-amount" id="homeTotalMoney">₦0</div>
           <div class="hero-sub">money in cash + money in machine</div>
-          <div class="badge-light" id="homeProfitBadge">Today profit: ₦0</div>
+          <div class="badge-light" id="homeProfitBadge">Today profit: Pending close</div>
         </div>
 
         <div class="grid-2" style="margin-bottom:12px;">
@@ -428,9 +413,18 @@
         </div>
 
         <div class="grid-3" style="margin-bottom:12px;">
-          <button class="quick-btn" onclick="goTab('balance')">⚖️<br>Balance Cash</button>
-          <button class="quick-btn" onclick="goTab('profit')">📈<br>Daily profit calculation</button>
-          <button class="quick-btn" onclick="goTab('analysis')">📅<br>Period Analysis</button>
+          <button class="quick-btn" onclick="goTab('balance')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg>
+            Balance Cash
+          </button>
+          <button class="quick-btn" onclick="goTab('profit')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+            Profit Calc
+          </button>
+          <button class="quick-btn" onclick="goTab('analysis')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+            Analysis
+          </button>
         </div>
 
         <div class="card">
@@ -447,7 +441,7 @@
         </div>
 
         <div class="card">
-          <div class="bold" style="font-size:16px; margin-bottom:8px;">Balance Cash</div>
+          <div class="bold" style="font-size:15px; margin-bottom:8px;">Balance Cash</div>
           <div class="grid-2">
             <div class="field" style="margin:0;">
               <label>Date</label>
@@ -463,10 +457,10 @@
         <div class="card">
           <div class="tx-header-sticky">
             <div class="grid-4">
-              <button class="btn btn-primary btn-sm" id="btnAddSend" onclick="addTx('deposit')">+ Send/Bills</button>
-              <button class="btn btn-withdraw btn-sm" id="btnAddWithdraw" onclick="addTx('withdrawal')">+ Withdrawal</button>
-              <button class="btn btn-amber btn-sm" id="btnAddCash" onclick="addTx('cash_added')">+ Added cash</button>
-              <button class="btn btn-removed btn-sm" id="btnAddRemoved" onclick="addTx('cash_removed')">+ Money removed</button>
+              <button class="btn btn-send-tonal btn-sm" id="btnAddSend" onclick="addTx('deposit')">+ Send/Bills</button>
+              <button class="btn btn-withdraw-tonal btn-sm" id="btnAddWithdraw" onclick="addTx('withdrawal')">+ Withdrawal</button>
+              <button class="btn btn-amber-tonal btn-sm" id="btnAddCash" onclick="addTx('cash_added')">+ Added cash</button>
+              <button class="btn btn-removed-tonal btn-sm" id="btnAddRemoved" onclick="addTx('cash_removed')">+ Money removed</button>
             </div>
             <div class="count-strip">
               <div class="count-chip">Transactions<strong id="cntTotal">0</strong></div>
@@ -486,7 +480,7 @@
             <label>Actual Counted Cash (₦)</label>
             <input type="number" inputmode="decimal" id="c1ActualCash" class="amt-input" placeholder="Enter counted cash" oninput="renderCalc1()" />
           </div>
-          <div id="c1VarianceBanner" class="banner banner-ok">Balanced — ₦0 variance</div>
+          <div id="c1VarianceBanner" class="banner banner-warn">Enter actual counted cash to balance</div>
           <button class="btn btn-primary" id="btnSaveBalance" style="margin-top:10px;" onclick="saveCurrentDay()">Save Day</button>
         </div>
       </section>
@@ -495,8 +489,8 @@
       <section id="tab-profit" class="hidden">
         <div class="card hero-card">
           <div class="hero-label">Daily profit calculation</div>
-          <div class="hero-amount" id="c2NetProfit">₦0</div>
-          <div class="hero-sub" id="c2StatusText">Enter your start and end amounts</div>
+          <div class="hero-amount" id="c2NetProfit">—</div>
+          <div class="hero-sub" id="c2StatusText">Enter closing cash or terminal balance</div>
         </div>
 
         <div class="card">
@@ -531,11 +525,11 @@
           </div>
           <div class="stat-row">
             <span>Net Stand Growth</span>
-            <span class="amt-text" id="c2NetChange">₦0</span>
+            <span class="amt-text" id="c2NetChange">—</span>
           </div>
           <div class="stat-row">
             <span>Business Profit (adjusted)</span>
-            <span class="amt-text" id="c2AdjustedProfit">₦0</span>
+            <span class="amt-text" id="c2AdjustedProfit">—</span>
           </div>
           <button class="btn btn-primary" style="margin-top:10px;" onclick="saveCurrentDay()">Save Day</button>
         </div>
@@ -544,7 +538,7 @@
       <!-- MULTI-PERIOD ANALYSIS -->
       <section id="tab-analysis" class="hidden">
         <div class="card">
-          <div class="bold" style="font-size:16px; margin-bottom:8px;">Select Summary Period</div>
+          <div class="bold" style="font-size:15px; margin-bottom:8px;">Select Summary Period</div>
           <div class="pill-row">
             <button class="pill" onclick="openAnalysisPreset(1)">Today</button>
             <button class="pill" onclick="openAnalysisPreset(30)">1 Month</button>
@@ -567,14 +561,14 @@
           <div class="stat-row">
             <div>
               <div class="bold">Initial business money</div>
-              <div class="muted">money in cash + money in machine (start)</div>
+              <div class="muted">cash + machine (start)</div>
             </div>
             <div class="amt-text" id="anInitial">₦0</div>
           </div>
           <div class="stat-row">
             <div>
               <div class="bold">Final business money</div>
-              <div class="muted">money in cash + money in machine (end)</div>
+              <div class="muted">latest closed day</div>
             </div>
             <div class="amt-text" id="anFinal">₦0</div>
           </div>
@@ -594,7 +588,7 @@
       <!-- SETTINGS & CHARGE TIERS -->
       <section id="tab-settings" class="hidden">
         <div class="card">
-          <div class="bold" style="margin-bottom:8px;">Account</div>
+          <div class="bold" style="margin-bottom:6px;">Account</div>
           <div class="muted" id="accountEmailText" style="margin-bottom:10px;">Not signed in (local mode)</div>
           <button class="btn btn-outline" id="authActionBtn" onclick="signOutOrLogin()">Sign In / Create Account</button>
         </div>
@@ -602,7 +596,7 @@
         <div class="card">
           <div class="bold" style="margin-bottom:8px;">Preset Charge Tiers</div>
           <div id="tierList"></div>
-          <div class="grid-3" style="margin-top:8px;">
+          <div class="grid-tier" style="margin-top:10px;">
             <select id="newTierSide">
               <option value="deposit">Send/Bills</option>
               <option value="withdrawal">Withdrawal</option>
@@ -621,11 +615,26 @@
 
     <!-- BOTTOM NAV -->
     <nav class="bottom-nav">
-      <button class="nav-btn active" data-tab="home" onclick="goTab('home')"><span class="nav-icon">🏠</span>Home</button>
-      <button class="nav-btn" data-tab="balance" onclick="goTab('balance')"><span class="nav-icon">⚖️</span>Balance</button>
-      <button class="nav-btn" data-tab="profit" onclick="goTab('profit')"><span class="nav-icon">📈</span>Profit Calc</button>
-      <button class="nav-btn" data-tab="analysis" onclick="goTab('analysis')"><span class="nav-icon">📅</span>Analysis</button>
-      <button class="nav-btn" data-tab="settings" onclick="goTab('settings')"><span class="nav-icon">⚙️</span>Settings</button>
+      <button class="nav-btn active" data-tab="home" onclick="goTab('home')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        Home
+      </button>
+      <button class="nav-btn" data-tab="balance" onclick="goTab('balance')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg>
+        Balance
+      </button>
+      <button class="nav-btn" data-tab="profit" onclick="goTab('profit')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+        Profit
+      </button>
+      <button class="nav-btn" data-tab="analysis" onclick="goTab('analysis')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+        Analysis
+      </button>
+      <button class="nav-btn" data-tab="settings" onclick="goTab('settings')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        Settings
+      </button>
     </nav>
   </div>
 
@@ -674,14 +683,16 @@
     }
 
     function getWorkingDay(date) {
-      if (!drafts[date]) {
-        drafts[date] = emptyDay(date);
-      }
+      if (!drafts[date]) drafts[date] = emptyDay(date);
       return drafts[date];
     }
 
     function isCustomerTx(side) {
       return side === "deposit" || side === "withdrawal";
+    }
+
+    function isDayClosed(d) {
+      return d && ((Number(d.closing_cash) || 0) > 0 || (Number(d.closing_terminal) || 0) > 0);
     }
 
     function fmt(n) {
@@ -754,7 +765,7 @@
       if (!sb) return showToast("Supabase key missing.");
       const email = document.getElementById("authEmail").value.trim();
       const password = document.getElementById("authPassword").value;
-      const { data, error } = await sb.auth.signUp({ email, password });
+      const { error } = await sb.auth.signUp({ email, password });
       if (error) return document.getElementById("authMsg").textContent = error.message;
       document.getElementById("authMsg").style.color = "var(--primary)";
       document.getElementById("authMsg").textContent = "Account created! Check email if confirmation is enabled, or Sign In.";
@@ -1153,6 +1164,15 @@
         saveLocal();
       }
 
+      if (!isDayClosed(day)) {
+        document.getElementById("c2NetChange").textContent = "Pending close";
+        document.getElementById("c2AdjustedProfit").textContent = "Pending close";
+        document.getElementById("c2NetProfit").textContent = "—";
+        document.getElementById("c2StatusText").textContent = "Enter closing cash or terminal balance";
+        renderHome();
+        return;
+      }
+
       const startVal = (day.opening_cash || 0) + (day.opening_terminal || 0) + (day.cash_added || 0);
       const endVal = (day.closing_cash || 0) + (day.closing_terminal || 0);
       const netChange = endVal - startVal;
@@ -1216,13 +1236,18 @@
       const cash = d.closing_cash || getExpectedCash(d);
       const machine = d.closing_terminal || d.opening_terminal || 0;
       const totalMoney = cash + machine;
-      const startVal = (d.opening_cash || 0) + (d.opening_terminal || 0) + (d.cash_added || 0);
-      const profit = totalMoney - startVal + (d.personal_drawings || 0);
 
       document.getElementById("homeCash").textContent = fmt(cash);
       document.getElementById("homeMachine").textContent = fmt(machine);
       document.getElementById("homeTotalMoney").textContent = fmt(totalMoney);
-      document.getElementById("homeProfitBadge").textContent = "Today profit: " + fmt(profit);
+
+      if (isDayClosed(d)) {
+        const startVal = (d.opening_cash || 0) + (d.opening_terminal || 0) + (d.cash_added || 0);
+        const profit = (d.closing_cash + d.closing_terminal) - startVal + (d.personal_drawings || 0);
+        document.getElementById("homeProfitBadge").textContent = "Today profit: " + fmt(profit);
+      } else {
+        document.getElementById("homeProfitBadge").textContent = "Today profit: Pending close";
+      }
 
       const list = document.getElementById("homeRecentList");
       if (!d.transactions.length) {
@@ -1261,7 +1286,9 @@
       const s = document.getElementById("rangeStart").value;
       const e = document.getElementById("rangeEnd").value;
       const keys = Object.keys(records).filter(d => d >= s && d <= e).sort();
-      document.getElementById("anDaysCount").textContent = `${keys.length} saved day(s) in range`;
+      const closedKeys = keys.filter(k => isDayClosed(records[k]));
+
+      document.getElementById("anDaysCount").textContent = `${keys.length} saved day(s) in range (${closedKeys.length} closed)`;
       if (!keys.length) {
         document.getElementById("anInitial").textContent = "₦0";
         document.getElementById("anFinal").textContent = "₦0";
@@ -1269,14 +1296,22 @@
         renderHistoryList(keys);
         return;
       }
+
       const first = records[keys[0]];
-      const last = records[keys[keys.length - 1]];
       const initialMoney = (first.opening_cash || 0) + (first.opening_terminal || 0);
-      const finalMoney = (last.closing_cash || 0) + (last.closing_terminal || 0);
-      const change = finalMoney - initialMoney;
       document.getElementById("anInitial").textContent = fmt(initialMoney);
-      document.getElementById("anFinal").textContent = fmt(finalMoney);
-      document.getElementById("anChange").textContent = (change >= 0 ? "+" : "") + fmt(change);
+
+      if (!closedKeys.length) {
+        document.getElementById("anFinal").textContent = "Pending close";
+        document.getElementById("anChange").textContent = "Pending close";
+      } else {
+        const lastClosed = records[closedKeys[closedKeys.length - 1]];
+        const finalMoney = (lastClosed.closing_cash || 0) + (lastClosed.closing_terminal || 0);
+        const change = finalMoney - initialMoney;
+        document.getElementById("anFinal").textContent = fmt(finalMoney);
+        document.getElementById("anChange").textContent = (change >= 0 ? "+" : "") + fmt(change);
+      }
+
       renderHistoryList(keys);
     }
 
@@ -1289,15 +1324,20 @@
       }
       list.innerHTML = [...keys].reverse().map(date => {
         const d = records[date];
-        const endMoney = (d.closing_cash || 0) + (d.closing_terminal || 0);
-        const startMoney = (d.opening_cash || 0) + (d.opening_terminal || 0) + (d.cash_added || 0);
-        const profit = endMoney - startMoney + (d.personal_drawings || 0);
         const txCount = (d.transactions || []).filter(t => isCustomerTx(t.side)).length;
+        const closed = isDayClosed(d);
+        let summary = `${txCount} tx • Unclosed`;
+        if (closed) {
+          const endMoney = (d.closing_cash || 0) + (d.closing_terminal || 0);
+          const startMoney = (d.opening_cash || 0) + (d.opening_terminal || 0) + (d.cash_added || 0);
+          const profit = endMoney - startMoney + (d.personal_drawings || 0);
+          summary = `${txCount} tx • Profit ${fmt(profit)} • Total ${fmt(endMoney)}`;
+        }
         return `
           <div class="stat-row">
-            <div>
+            <div style="min-width:0;">
               <div class="bold">${date}</div>
-              <div class="muted">${txCount} tx • Profit: ${fmt(profit)} • Total: ${fmt(endMoney)}</div>
+              <div class="history-meta">${summary}</div>
             </div>
             <button class="btn btn-outline btn-xs" onclick="openSavedDay('${date}')">Open</button>
           </div>`;
