@@ -11,31 +11,31 @@
     :root {
       --bg: #ffffff;
       --card: #ffffff;
-      --surface-subtle: #f4f9f6;
+      --surface-subtle: #f3f6f4;
       --hero-tint: #d8ece0;
       --hero-border: #b6d8c3;
       --primary: #064e31;
-      --primary-dark: #043823;
+      --primary-dark: #033520;
       --primary-light: #d8ece0;
       --primary-border: #b6d8c3;
-      --text: #0f172a;
-      --muted: #5b6e64;
-      --border: #e3ece7;
+      --text: #0b1220;
+      --muted: #52645a;
+      --border: #dfe8e3;
 
-      /* Semantic entry coding: Send/Bills = green, Withdrawal = black, Added cash = amber, Money removed = purple */
-      --send: #064e31;
-      --send-bg: #d8ece0;
-      --send-border: #b6d8c3;
-      --withdraw: #0f172a;
-      --withdraw-bg: #eef2f0;
-      --withdraw-border: #cbd5d0;
-      --warn: #b45309;
-      --warn-bg: #fef3c7;
-      --warn-border: #fde68a;
-      --removed: #6d28d9;
-      --removed-bg: #ede9fe;
-      --removed-border: #ddd6fe;
-      --danger: #b91c1c;
+      /* Deepened semantic inks & circular badge tints */
+      --send: #04472c;
+      --send-bg: #d4ecde;
+      --send-border: #a8d2b9;
+      --withdraw: #0b1220;
+      --withdraw-bg: #e6eaeb;
+      --withdraw-border: #c5ced1;
+      --warn: #9a4504;
+      --warn-bg: #fdecc8;
+      --warn-border: #f3cf87;
+      --removed: #551bb8;
+      --removed-bg: #e8e0fa;
+      --removed-border: #c8b8f3;
+      --danger: #a81616;
       --danger-bg: #fee2e2;
       --danger-border: #fecaca;
       --amt-blue: #1d4ed8;
@@ -115,33 +115,37 @@
       z-index: 15;
       background: var(--card);
       padding: 8px 0 10px;
-      margin: -2px 0 8px;
+      margin: -2px 0 6px;
       border-bottom: 1px solid var(--border);
       scroll-margin-top: 72px;
     }
 
-    /* Count Summary Strip */
+    /* Quiet reference-style 3-column summary tray with vertical dividers */
     .count-strip {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      margin-top: 8px;
-    }
-    .count-chip {
       background: var(--surface-subtle);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 7px 6px;
+      padding: 8px 0;
+      margin-top: 8px;
+    }
+    .count-chip {
       text-align: center;
       font-size: 11px;
       color: var(--muted);
       font-weight: 600;
+      padding: 0 6px;
+      border-right: 1px solid var(--border);
     }
+    .count-chip:last-child { border-right: none; }
     .count-chip strong {
       display: block;
-      font-size: 16px;
+      font-size: 17px;
+      font-weight: 900;
       margin-top: 2px;
       color: var(--text);
+      letter-spacing: -0.02em;
     }
     .count-chip.send strong { color: var(--send); }
     .count-chip.withdraw strong { color: var(--withdraw); }
@@ -163,7 +167,7 @@
     .hero-label { font-size: 13px; color: var(--muted); font-weight: 600; }
     .hero-amount {
       font-size: 32px;
-      font-weight: 800;
+      font-weight: 900;
       margin: 4px 0;
       letter-spacing: -0.03em;
       color: var(--primary-dark);
@@ -177,7 +181,7 @@
       background: var(--primary);
       color: #ffffff;
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
     }
 
     /* Grids & Pills */
@@ -202,13 +206,11 @@
       padding: 6px 14px;
       border-radius: 999px;
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
       white-space: nowrap;
       cursor: pointer;
       touch-action: manipulation;
-      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
     }
-    .pill:active { transform: scale(0.97); }
     .pill.active { background: var(--primary); color: #ffffff; border-color: var(--primary); }
 
     /* Inputs & Buttons */
@@ -223,18 +225,17 @@
       background: var(--card);
       color: var(--text);
       font-variant-numeric: tabular-nums;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
     input:focus, select:focus {
       outline: none;
       border-color: var(--primary);
       box-shadow: 0 0 0 3px rgba(6, 78, 49, 0.14);
     }
-    input.amt-input { color: var(--amt-blue); font-weight: 700; }
-    input.amt-send { color: var(--send); font-weight: 700; }
-    input.amt-withdrawal { color: var(--withdraw); font-weight: 700; }
-    input.amt-added { color: var(--warn); font-weight: 700; }
-    input.amt-removed { color: var(--removed); font-weight: 700; }
+    input.amt-input { color: var(--amt-blue); font-weight: 800; }
+    input.amt-send { color: var(--send); font-weight: 800; }
+    input.amt-withdrawal { color: var(--withdraw); font-weight: 800; }
+    input.amt-added { color: var(--warn); font-weight: 800; }
+    input.amt-removed { color: var(--removed); font-weight: 800; }
     input:disabled { background: var(--surface-subtle); color: var(--muted); box-shadow: none; }
     .field { margin-bottom: 10px; }
 
@@ -249,7 +250,6 @@
       cursor: pointer;
       letter-spacing: -0.01em;
       touch-action: manipulation;
-      transition: transform 0.1s ease, background-color 0.15s ease, border-color 0.15s ease;
     }
     .btn:active { transform: scale(0.98); }
     .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
@@ -259,7 +259,6 @@
     .btn-outline { background: var(--card); color: var(--primary); border-color: var(--hero-border); }
     .btn-danger { background: var(--danger-bg); color: var(--danger); border-color: var(--danger-border); }
 
-    /* Soft tonal action buttons for entry types */
     .btn-send-tonal { background: var(--send-bg); color: var(--send); border-color: var(--send-border); }
     .btn-withdraw-tonal { background: var(--withdraw-bg); color: var(--withdraw); border-color: var(--withdraw-border); }
     .btn-amber-tonal { background: var(--warn-bg); color: var(--warn); border-color: var(--warn-border); }
@@ -281,87 +280,180 @@
       gap: 6px;
       text-align: center;
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--text);
       cursor: pointer;
-      touch-action: manipulation;
-      transition: transform 0.1s ease, border-color 0.15s ease, background-color 0.15s ease;
     }
     .quick-btn svg { width: 20px; height: 20px; color: var(--primary); }
-    .quick-btn:active { transform: scale(0.97); background: var(--hero-tint); border-color: var(--hero-border); }
 
-    /* Calm Ledger-Style Transaction Rows */
+    /* Sharp Compact Ledger Rows (Space-Saving + Inline Editable) */
     .tx-row {
-      padding: 14px 4px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 2px;
       border-bottom: 1px solid var(--border);
       background: transparent;
     }
     .tx-row:last-child { border-bottom: none; }
-    .tx-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
-    .tx-left {
-      display: flex;
+
+    .tx-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      display: inline-flex;
       align-items: center;
-      gap: 10px;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .tx-badge svg { width: 18px; height: 18px; stroke-width: 2.3; }
+    .tx-row.is-send .tx-badge { background: var(--send-bg); color: var(--send); }
+    .tx-row.is-withdrawal .tx-badge { background: var(--withdraw-bg); color: var(--withdraw); }
+    .tx-row.is-added .tx-badge { background: var(--warn-bg); color: var(--warn); }
+    .tx-row.is-removed .tx-badge { background: var(--removed-bg); color: var(--removed); }
+
+    .tx-main {
+      flex: 1;
       min-width: 0;
     }
-    .tx-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 999px;
-      flex-shrink: 0;
-    }
-    .tx-row.is-send .tx-dot { background: var(--send); }
-    .tx-row.is-withdrawal .tx-dot { background: var(--withdraw); }
-    .tx-row.is-added .tx-dot { background: var(--warn); }
-    .tx-row.is-removed .tx-dot { background: var(--removed); }
-
-    .tx-title { font-size: 13.5px; font-weight: 700; color: var(--text); line-height: 1.25; }
-    .tx-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
-
-    .tx-right {
+    .tx-top-line {
       display: flex;
-      align-items: flex-start;
-      gap: 8px;
-      text-align: right;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+    .tx-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.015em;
+      white-space: nowrap;
+      line-height: 1.2;
+    }
+
+    /* Inline charge override box along the same line as title */
+    .tx-fee-box {
+      width: 68px;
+      min-width: 68px;
+      min-height: 30px;
+      height: 30px;
+      padding: 2px 7px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      font-size: 12.5px;
+      font-weight: 800;
+      text-align: center;
+      color: var(--text);
+    }
+    .tx-fee-box.is-send { color: var(--send); border-color: var(--send-border); }
+    .tx-fee-box.is-withdrawal { color: var(--withdraw); border-color: var(--withdraw-border); }
+    .tx-fee-box:focus { background: var(--card); border-color: var(--primary); }
+
+    .tx-note-box {
+      flex: 1;
+      min-width: 72px;
+      min-height: 30px;
+      height: 30px;
+      padding: 2px 8px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .tx-note-box:focus { background: var(--card); border-color: var(--primary); }
+
+    .tx-sub-line {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 3px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+      line-height: 1.25;
+    }
+    .skip-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin: 0;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .skip-inline input[type="checkbox"] {
+      width: 15px;
+      height: 15px;
+      min-height: 15px;
+      margin: 0;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .tx-right-col {
+      display: flex;
+      align-items: center;
+      gap: 4px;
       flex-shrink: 0;
     }
-    .tx-amount-big {
-      font-size: 18px;
+    .tx-amount-slot {
+      text-align: right;
+      min-width: 96px;
+    }
+    .tx-amt-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      margin: 0;
+      text-align: right;
+      font-size: 18.5px;
+      font-weight: 900;
+      letter-spacing: -0.025em;
+      line-height: 1.12;
+      cursor: pointer;
+      display: block;
+      width: 100%;
+      touch-action: manipulation;
+    }
+    .tx-amt-input {
+      width: 104px;
+      min-height: 36px;
+      height: 36px;
+      padding: 3px 8px;
+      border-radius: 10px;
+      border: 1.5px solid var(--primary);
+      background: var(--card);
+      font-size: 15px;
       font-weight: 800;
-      letter-spacing: -0.02em;
+      text-align: right;
+    }
+    .tx-cash-sub {
+      font-size: 11.5px;
+      font-weight: 800;
+      margin-top: 2px;
       line-height: 1.15;
     }
-    .tx-effect-sub { font-size: 11.5px; font-weight: 600; margin-top: 2px; }
 
     .tx-remove {
       background: none;
       border: none;
       color: var(--muted);
-      font-size: 15px;
+      font-size: 16px;
+      font-weight: 700;
       line-height: 1;
-      min-width: 28px;
-      min-height: 28px;
+      min-width: 26px;
+      min-height: 36px;
       border-radius: 999px;
       cursor: pointer;
       touch-action: manipulation;
     }
     .tx-remove:active { background: var(--danger-bg); color: var(--danger); }
-
-    .tx-inputs input[type="number"],
-    .tx-inputs input[type="text"] {
-      min-height: 40px;
-      padding: 7px 10px;
-      font-size: 15px;
-      border-radius: 12px;
-      background: var(--surface-subtle);
-    }
-    .tx-inputs input:focus { background: var(--card); }
 
     .tx-type { font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 999px; }
     .tx-send { background: var(--send-bg); color: var(--send); }
@@ -369,37 +461,11 @@
     .tx-added { background: var(--warn-bg); color: var(--warn); }
     .tx-removed { background: var(--removed-bg); color: var(--removed); }
 
-    .tx-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 11.5px;
-      margin-top: 8px;
-      color: var(--muted);
-    }
-    .switch-label {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      min-height: 32px;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text);
-      margin: 0;
-      touch-action: manipulation;
-    }
-    .switch-label input[type="checkbox"] {
-      width: 18px;
-      height: 18px;
-      accent-color: var(--primary);
-      margin: 0;
-    }
-
-    .amt-text { color: var(--amt-blue); font-weight: 700; }
-    .amt-send { color: var(--send); font-weight: 700; }
-    .amt-withdrawal { color: var(--withdraw); font-weight: 700; }
-    .amt-added { color: var(--warn); font-weight: 700; }
-    .amt-removed { color: var(--removed); font-weight: 700; }
+    .amt-text { color: var(--amt-blue); font-weight: 800; }
+    .amt-send { color: var(--send); font-weight: 900; }
+    .amt-withdrawal { color: var(--withdraw); font-weight: 900; }
+    .amt-added { color: var(--warn); font-weight: 900; }
+    .amt-removed { color: var(--removed); font-weight: 900; }
 
     /* Mode Banner */
     .mode-bar {
@@ -411,7 +477,7 @@
       border-radius: 16px;
       margin-bottom: 10px;
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
       background: var(--hero-tint);
       color: var(--primary-dark);
       border: 1px solid var(--hero-border);
@@ -421,7 +487,7 @@
     .banner {
       padding: 11px 14px;
       border-radius: 14px;
-      font-weight: 600;
+      font-weight: 700;
       font-size: 13px;
       text-align: center;
       margin-top: 10px;
@@ -481,7 +547,7 @@
       border: none;
       color: var(--muted);
       font-size: 11px;
-      font-weight: 600;
+      font-weight: 700;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -492,10 +558,8 @@
       padding: 5px 12px;
       border-radius: 999px;
       touch-action: manipulation;
-      transition: color 0.15s ease, background-color 0.15s ease, transform 0.1s ease;
     }
-    .nav-btn:active { transform: scale(0.96); }
-    .nav-btn svg { width: 20px; height: 20px; stroke-width: 1.9; }
+    .nav-btn svg { width: 20px; height: 20px; stroke-width: 2; }
     .nav-btn.active { color: var(--primary); background: var(--hero-tint); }
 
     /* Auth Screen */
@@ -814,7 +878,7 @@
     const todayStr = () => new Date().toISOString().slice(0, 10);
     let activeDate = todayStr();
     let viewMode = false;
-    let lastAddedTxId = null;
+    let editingAmtTxId = null;
 
     const defaultTiers = [
       { side: "deposit", max: 5000, fee: 100 },
@@ -1042,6 +1106,7 @@
 
     async function changeActiveDate(date) {
       activeDate = date;
+      editingAmtTxId = null;
       if (drafts[date] && hasContent(drafts[date])) {
         viewMode = false;
         loadDayIntoUI(date);
@@ -1113,13 +1178,36 @@
         skipCharge: false,
         note: ""
       });
-      lastAddedTxId = id;
+      editingAmtTxId = id;
       saveLocal();
       renderCalc1();
     }
 
+    function startEditAmt(id) {
+      if (viewMode) return;
+      editingAmtTxId = id;
+      renderCalc1();
+    }
+
+    function commitAmt(id, rawVal) {
+      if (viewMode) return;
+      const day = getWorkingDay(activeDate);
+      const tx = day.transactions.find(t => t.id === id);
+      if (tx) {
+        tx.terminalAmount = rawVal === "" ? "" : rawVal;
+        if (tx.side === "cash_added" || tx.side === "cash_removed") {
+          syncCashFlowsFromTransactions(day);
+        }
+      }
+      editingAmtTxId = null;
+      saveLocal();
+      renderCalc1();
+      renderCalc2(false);
+    }
+
     function removeTx(id) {
       if (viewMode) return;
+      if (editingAmtTxId === id) editingAmtTxId = null;
       const day = getWorkingDay(activeDate);
       day.transactions = day.transactions.filter(t => t.id !== id);
       syncCashFlowsFromTransactions(day);
@@ -1179,11 +1267,41 @@
       renderCalc2(false);
     }
 
-    function txMetaLabel(side) {
-      if (side === "deposit") return { text: "Send/Bills", badge: "tx-send", row: "is-send", amtClass: "amt-send" };
-      if (side === "withdrawal") return { text: "Withdrawal", badge: "tx-withdrawal", row: "is-withdrawal", amtClass: "amt-withdrawal" };
-      if (side === "cash_added") return { text: "Added cash", badge: "tx-added", row: "is-added", amtClass: "amt-added" };
-      return { text: "Money removed", badge: "tx-removed", row: "is-removed", amtClass: "amt-removed" };
+    function txMeta(side) {
+      if (side === "deposit") {
+        return {
+          text: "Send/Bills",
+          badge: "tx-send",
+          row: "is-send",
+          amtClass: "amt-send",
+          icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>`
+        };
+      }
+      if (side === "withdrawal") {
+        return {
+          text: "Withdrawal",
+          badge: "tx-withdrawal",
+          row: "is-withdrawal",
+          amtClass: "amt-withdrawal",
+          icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>`
+        };
+      }
+      if (side === "cash_added") {
+        return {
+          text: "Added cash",
+          badge: "tx-added",
+          row: "is-added",
+          amtClass: "amt-added",
+          icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><line x1="12" x2="12" y1="5" y2="19"/><line x1="5" x2="19" y1="12" y2="12"/></svg>`
+        };
+      }
+      return {
+        text: "Money removed",
+        badge: "tx-removed",
+        row: "is-removed",
+        amtClass: "amt-removed",
+        icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><line x1="5" x2="19" y1="12" y2="12"/></svg>`
+      };
     }
 
     function renderCalc1() {
@@ -1207,45 +1325,44 @@
         list.innerHTML = `<div class="muted" style="padding:12px 4px;">${viewMode ? "No entries in this saved record." : "Tap a button above to add an entry."}</div>`;
       } else {
         list.innerHTML = day.transactions.map(tx => {
-          const meta = txMetaLabel(tx.side);
+          const meta = txMeta(tx.side);
+          const hasAmt = tx.terminalAmount !== "" && tx.terminalAmount !== null && tx.terminalAmount !== undefined;
           const amt = Number(tx.terminalAmount) || 0;
+          const showInput = !viewMode && (!hasAmt || editingAmtTxId === tx.id);
           const removeBtn = viewMode
             ? ""
             : `<button class="tx-remove" aria-label="Remove entry" onclick="removeTx(${tx.id})">✕</button>`;
 
+          const amtSlot = showInput
+            ? `<input type="number" inputmode="decimal" id="tx-amt-${tx.id}" class="tx-amt-input ${meta.amtClass}"
+                value="${hasAmt ? tx.terminalAmount : ""}" placeholder="₦ Amount"
+                onblur="commitAmt(${tx.id}, this.value)"
+                onkeydown="if(event.key==='Enter'){this.blur();}" />`
+            : `<button type="button" class="tx-amt-btn ${meta.amtClass}" ${disabledAttr} onclick="startEditAmt(${tx.id})" title="Tap to edit amount">${fmt(amt)}</button>`;
+
           if (tx.side === "cash_added" || tx.side === "cash_removed") {
             const effect = tx.side === "cash_added" ? amt : -amt;
-            const subLine = tx.note ? `Note: ${tx.note}` : "Not counted as transaction";
+            const cashLine = hasAmt ? `${effect >= 0 ? "+" : ""}${fmt(effect)}` : "Cash top-up";
             return `
               <div class="tx-row ${meta.row}">
-                <div class="tx-head">
-                  <div class="tx-left">
-                    <span class="tx-dot"></span>
-                    <div>
-                      <div class="tx-title">${meta.text}</div>
-                      <div class="tx-sub">${subLine}</div>
-                    </div>
-                  </div>
-                  <div class="tx-right">
-                    <div>
-                      <div class="tx-amount-big ${meta.amtClass}">${fmt(amt)}</div>
-                      <div class="tx-effect-sub ${meta.amtClass}">${effect >= 0 ? "+" : ""}${fmt(effect)}</div>
-                    </div>
-                    ${removeBtn}
-                  </div>
-                </div>
-                <div class="grid-2 tx-inputs">
-                  <div>
-                    <label>Amount (₦)</label>
-                    <input type="number" inputmode="decimal" id="tx-amt-${tx.id}" class="${meta.amtClass}" ${disabledAttr}
-                      value="${tx.terminalAmount !== "" ? tx.terminalAmount : ""}" placeholder="0"
-                      onchange="updateTx(${tx.id}, 'terminalAmount', this.value)" />
-                  </div>
-                  <div>
-                    <label>Note (optional)</label>
-                    <input type="text" ${disabledAttr} value="${tx.note || ""}" placeholder="${tx.side === "cash_added" ? "Source" : "Food, fuel..."}"
+                <div class="tx-badge" aria-hidden="true">${meta.icon}</div>
+                <div class="tx-main">
+                  <div class="tx-top-line">
+                    <span class="tx-title">${meta.text}</span>
+                    <input type="text" class="tx-note-box" ${disabledAttr}
+                      value="${tx.note || ""}" placeholder="${tx.side === "cash_added" ? "Source..." : "Note..."}"
                       onchange="updateTx(${tx.id}, 'note', this.value)" />
                   </div>
+                  <div class="tx-sub-line">
+                    <span>${tx.side === "cash_added" ? "Cash in" : "Cash out"} · Not counted as tx</span>
+                  </div>
+                </div>
+                <div class="tx-right-col">
+                  <div class="tx-amount-slot">
+                    ${amtSlot}
+                    <div class="tx-cash-sub ${meta.amtClass}">${cashLine}</div>
+                  </div>
+                  ${removeBtn}
                 </div>
               </div>`;
           }
@@ -1257,56 +1374,44 @@
                 ? Number(tx.overrideCharge)
                 : preset);
           const effect = tx.side === "deposit" ? (amt + eff) : -(amt - eff);
-          const subLine = tx.skipCharge ? `Auto ₦${preset} · Skip charge` : `Auto ₦${preset} · Fee ₦${eff}`;
+          const cashLine = hasAmt ? `Cash: ${effect >= 0 ? "+" : ""}${fmt(effect)}` : `Auto ₦${preset}`;
 
           return `
             <div class="tx-row ${meta.row}">
-              <div class="tx-head">
-                <div class="tx-left">
-                  <span class="tx-dot"></span>
-                  <div>
-                    <div class="tx-title">${meta.text}</div>
-                    <div class="tx-sub">${subLine}</div>
-                  </div>
-                </div>
-                <div class="tx-right">
-                  <div>
-                    <div class="tx-amount-big ${meta.amtClass}">${fmt(amt)}</div>
-                    <div class="tx-effect-sub ${meta.amtClass}">Cash: ${effect >= 0 ? "+" : ""}${fmt(effect)}</div>
-                  </div>
-                  ${removeBtn}
-                </div>
-              </div>
-              <div class="grid-2 tx-inputs">
-                <div>
-                  <label>Amount (₦)</label>
-                  <input type="number" inputmode="decimal" id="tx-amt-${tx.id}" class="${meta.amtClass}" ${disabledAttr}
-                    value="${tx.terminalAmount !== "" ? tx.terminalAmount : ""}" placeholder="0"
-                    onchange="updateTx(${tx.id}, 'terminalAmount', this.value)" />
-                </div>
-                <div>
-                  <label>Charge (Auto ₦${preset})</label>
-                  <input type="number" inputmode="decimal" class="${meta.amtClass}" ${tx.skipCharge || viewMode ? "disabled" : ""}
-                    value="${tx.overrideCharge}" placeholder="Auto"
+              <div class="tx-badge" aria-hidden="true">${meta.icon}</div>
+              <div class="tx-main">
+                <div class="tx-top-line">
+                  <span class="tx-title">${meta.text}</span>
+                  <input type="number" inputmode="decimal" class="tx-fee-box ${meta.row}"
+                    ${tx.skipCharge || viewMode ? "disabled" : ""}
+                    value="${tx.overrideCharge}" placeholder="Fee ${preset}"
+                    title="Override charge (Auto ₦${preset})"
                     onchange="updateTx(${tx.id}, 'overrideCharge', this.value)" />
                 </div>
+                <div class="tx-sub-line">
+                  <span>Auto ₦${preset}</span>
+                  <span>·</span>
+                  <label class="skip-inline">
+                    <input type="checkbox" ${tx.skipCharge ? "checked" : ""} ${disabledAttr}
+                      onchange="updateTx(${tx.id}, 'skipCharge', this.checked)" />
+                    Skip charge
+                  </label>
+                </div>
               </div>
-              <div class="tx-meta">
-                <label class="switch-label">
-                  <input type="checkbox" ${tx.skipCharge ? "checked" : ""} ${disabledAttr}
-                    onchange="updateTx(${tx.id}, 'skipCharge', this.checked)" />
-                  Skip charge
-                </label>
-                <span>${tx.side === "deposit" ? "Adds charge to cash" : "Deducts net from cash"}</span>
+              <div class="tx-right-col">
+                <div class="tx-amount-slot">
+                  ${amtSlot}
+                  <div class="tx-cash-sub ${meta.amtClass}">${cashLine}</div>
+                </div>
+                ${removeBtn}
               </div>
             </div>`;
         }).join("");
       }
 
-      if (lastAddedTxId) {
-        const el = document.getElementById("tx-amt-" + lastAddedTxId);
-        if (el) el.focus();
-        lastAddedTxId = null;
+      if (editingAmtTxId) {
+        const el = document.getElementById("tx-amt-" + editingAmtTxId);
+        if (el && document.activeElement !== el) el.focus();
       }
 
       const expected = getExpectedCash(day);
@@ -1405,6 +1510,7 @@
       }
 
       delete drafts[activeDate];
+      editingAmtTxId = null;
       viewMode = false;
       saveLocal();
       loadDayIntoUI(activeDate);
@@ -1439,7 +1545,7 @@
         list.innerHTML = `<div class="muted">No entries recorded for ${activeDate}.</div>`;
       } else {
         list.innerHTML = d.transactions.slice(-5).reverse().map(tx => {
-          const meta = txMetaLabel(tx.side);
+          const meta = txMeta(tx.side);
           const amt = Number(tx.terminalAmount) || 0;
           let effect = 0;
           if (tx.side === "cash_added") effect = amt;
@@ -1531,6 +1637,7 @@
 
     async function openSavedDay(date) {
       activeDate = date;
+      editingAmtTxId = null;
       document.getElementById("activeDate").value = date;
       if (currentUser && sb) await fetchDayFromCloud(date);
       viewMode = Boolean(records[date]);
@@ -1572,6 +1679,7 @@
     function clearCurrentDraft() {
       if (!confirm("Clear unsaved entries currently on screen?")) return;
       delete drafts[activeDate];
+      editingAmtTxId = null;
       viewMode = false;
       saveLocal();
       loadDayIntoUI(activeDate);
