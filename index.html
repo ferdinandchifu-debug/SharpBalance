@@ -3,31 +3,41 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0f764a" />
+  <meta name="theme-color" content="#064e31" />
   <link rel="manifest" href="manifest.json" />
   <title>SharpBalance — POS Accounting</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
-      --bg: #f6f8f7;
+      --bg: #ffffff;
+      --sage-tint: #d8ece0;
+      --sage-soft: #eaf5ee;
+      --sage-border: #a9cfb8;
       --card: #ffffff;
-      --primary: #0f764a;
-      --primary-dark: #0a5837;
-      --primary-light: #e8f5ee;
-      --primary-border: #b7e0cb;
+      --primary: #064e31;
+      --primary-dark: #043823;
+      --primary-light: #d8ece0;
+      --primary-border: #9bc6ac;
       --text: #0f172a;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --danger: #dc2626;
-      --danger-dark: #b91c1c;
-      --danger-bg: #fef2f2;
-      --danger-border: #fecaca;
+      --muted: #4b6155;
+      --border: #c9e0d2;
+
+      /* Semantic entry palette (Withdrawals = black, Money removed = purple, Added cash = amber) */
+      --withdraw: #0f172a;
+      --withdraw-bg: #e7ece9;
+      --withdraw-border: #bcc7c1;
+
       --warn: #b45309;
-      --warn-bg: #fffbeb;
-      --warn-border: #fde68a;
+      --warn-bg: #fef3c7;
+      --warn-border: #f0c975;
+
       --removed: #6d28d9;
-      --removed-bg: #f5f3ff;
-      --removed-border: #ddd6fe;
+      --removed-bg: #ede6ff;
+      --removed-border: #c7b4fa;
+
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --danger-border: #f8b4b4;
       --amt-blue: #1d4ed8;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -45,9 +55,9 @@
 
     /* Header */
     .topbar {
-      background: rgba(255, 255, 255, 0.96);
+      background: rgba(255, 255, 255, 0.97);
       backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--sage-border);
       padding: 12px 14px;
       position: sticky;
       top: 0;
@@ -64,12 +74,12 @@
     .brand { font-size: 18px; font-weight: 800; color: var(--primary); letter-spacing: -0.03em; }
     .status-pill {
       font-size: 11px;
-      font-weight: 600;
+      font-weight: 700;
       padding: 4px 10px;
       border-radius: 999px;
-      background: var(--primary-light);
+      background: var(--sage-tint);
       color: var(--primary-dark);
-      border: 1px solid var(--primary-border);
+      border: 1px solid var(--sage-border);
     }
 
     /* Sticky Terminal Transactions header */
@@ -77,10 +87,11 @@
       position: sticky;
       top: 52px;
       z-index: 15;
-      background: var(--card);
-      padding: 6px 0 10px;
+      background: var(--sage-soft);
+      padding: 8px 8px 10px;
       margin: -2px 0 10px;
-      border-bottom: 1px solid var(--border);
+      border-radius: 14px;
+      border: 1px solid var(--sage-border);
     }
 
     /* Count Summary Strip */
@@ -91,48 +102,48 @@
       margin-top: 8px;
     }
     .count-chip {
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 10px;
+      background: var(--sage-tint);
+      border: 1px solid var(--sage-border);
+      border-radius: 12px;
       padding: 6px 4px;
       text-align: center;
       font-size: 11px;
       color: var(--muted);
-      font-weight: 600;
+      font-weight: 700;
     }
     .count-chip strong {
       display: block;
       font-size: 15px;
       margin-top: 1px;
       color: var(--text);
-      font-variant-numeric: tabular-nums;
     }
     .count-chip.send strong { color: var(--primary-dark); }
-    .count-chip.withdraw strong { color: var(--danger); }
+    .count-chip.withdraw strong { color: var(--withdraw); }
 
     /* Cards */
     .card {
       background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
+      border: 1px solid var(--sage-border);
+      border-radius: 18px;
       padding: 14px;
       margin-bottom: 12px;
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+      box-shadow: 0 1px 2px rgba(6, 78, 49, 0.05);
     }
     .hero-card {
-      background: var(--primary);
-      color: #fff;
-      border: none;
+      background: var(--sage-tint);
+      color: var(--text);
+      border: 1px solid var(--sage-border);
     }
-    .hero-label { font-size: 13px; opacity: 0.9; font-weight: 500; }
-    .hero-amount { font-size: 32px; font-weight: 800; margin: 4px 0; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
-    .hero-sub { font-size: 12px; opacity: 0.82; }
+    .hero-label { font-size: 13px; color: var(--muted); font-weight: 700; }
+    .hero-amount { font-size: 32px; font-weight: 800; margin: 4px 0; letter-spacing: -0.03em; color: var(--primary-dark); }
+    .hero-sub { font-size: 12px; color: var(--muted); }
     .badge-light {
       display: inline-block;
       margin-top: 10px;
-      padding: 4px 10px;
+      padding: 4px 11px;
       border-radius: 999px;
-      background: rgba(255,255,255,0.16);
+      background: var(--primary);
+      color: #fff;
       font-size: 12px;
       font-weight: 600;
     }
@@ -144,13 +155,13 @@
     .grid-tier { display: grid; grid-template-columns: 1.45fr 1fr 1fr; gap: 6px; }
     .pill-row { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 10px; }
     .pill {
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--text);
+      border: 1px solid var(--sage-border);
+      background: var(--sage-soft);
+      color: var(--primary-dark);
       padding: 6px 12px;
       border-radius: 999px;
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
       white-space: nowrap;
       cursor: pointer;
       transition: background-color 0.15s ease, border-color 0.15s ease;
@@ -158,38 +169,37 @@
     .pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
     /* Inputs & Buttons */
-    label { display: block; font-size: 11px; font-weight: 600; color: var(--muted); margin-bottom: 3px; }
+    label { display: block; font-size: 11px; font-weight: 700; color: var(--muted); margin-bottom: 3px; }
     input[type="number"], input[type="text"], input[type="email"], input[type="password"], input[type="date"], select {
       width: 100%;
       padding: 8px 10px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
+      border: 1px solid var(--sage-border);
+      border-radius: 12px;
       font-size: 14px;
       background: #fff;
       color: var(--text);
-      font-variant-numeric: tabular-nums;
       transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
     input:focus, select:focus {
       outline: none;
       border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(15, 118, 74, 0.12);
+      box-shadow: 0 0 0 3px rgba(6, 78, 49, 0.16);
     }
     input.amt-input { color: var(--amt-blue); font-weight: 700; }
     input.amt-send { color: var(--primary-dark); font-weight: 700; }
-    input.amt-withdrawal { color: var(--danger-dark); font-weight: 700; }
+    input.amt-withdrawal { color: var(--withdraw); font-weight: 700; }
     input.amt-added { color: var(--warn); font-weight: 700; }
     input.amt-removed { color: var(--removed); font-weight: 700; }
-    input:disabled { background: #f1f5f9; opacity: 0.85; box-shadow: none; }
+    input:disabled { background: var(--sage-soft); opacity: 0.85; box-shadow: none; }
     .field { margin-bottom: 10px; }
 
     .btn {
       width: 100%;
       padding: 11px 14px;
       border: 1px solid transparent;
-      border-radius: 11px;
-      font-size: 14px;
-      font-weight: 600;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 700;
       cursor: pointer;
       letter-spacing: -0.01em;
       transition: transform 0.1s ease, background-color 0.15s ease;
@@ -199,22 +209,22 @@
 
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-primary:hover { background: var(--primary-dark); }
-    .btn-outline { background: #fff; color: var(--primary); border-color: var(--primary-border); }
+    .btn-outline { background: var(--sage-soft); color: var(--primary-dark); border-color: var(--sage-border); }
     .btn-danger { background: var(--danger-bg); color: var(--danger); border-color: var(--danger-border); }
 
-    /* Soft tonal action buttons for entry types */
+    /* Tonal pills matching the sage/mint mockup */
     .btn-send-tonal { background: var(--primary-light); color: var(--primary-dark); border-color: var(--primary-border); }
-    .btn-withdraw-tonal { background: var(--danger-bg); color: var(--danger-dark); border-color: var(--danger-border); }
+    .btn-withdraw-tonal { background: var(--withdraw-bg); color: var(--withdraw); border-color: var(--withdraw-border); }
     .btn-amber-tonal { background: var(--warn-bg); color: var(--warn); border-color: var(--warn-border); }
     .btn-removed-tonal { background: var(--removed-bg); color: var(--removed); border-color: var(--removed-border); }
 
-    .btn-sm { padding: 8px 10px; font-size: 12.5px; width: 100%; border-radius: 10px; font-weight: 700; }
-    .btn-xs { padding: 5px 10px; font-size: 12px; width: auto; border-radius: 8px; }
+    .btn-sm { padding: 8px 10px; font-size: 12px; width: 100%; border-radius: 999px; }
+    .btn-xs { padding: 5px 12px; font-size: 12px; width: auto; border-radius: 999px; }
 
     .quick-btn {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
+      background: var(--sage-soft);
+      border: 1px solid var(--sage-border);
+      border-radius: 16px;
       padding: 12px 6px;
       display: flex;
       flex-direction: column;
@@ -223,43 +233,43 @@
       gap: 6px;
       text-align: center;
       font-size: 12px;
-      font-weight: 600;
-      color: var(--text);
+      font-weight: 700;
+      color: var(--primary-dark);
       cursor: pointer;
-      transition: transform 0.1s ease, border-color 0.15s ease;
+      transition: transform 0.1s ease, border-color 0.15s ease, background-color 0.15s ease;
     }
     .quick-btn svg { width: 20px; height: 20px; color: var(--primary); }
-    .quick-btn:active { transform: scale(0.97); border-color: var(--primary); }
+    .quick-btn:active { transform: scale(0.97); background: var(--sage-tint); border-color: var(--primary); }
 
     /* Compact Transaction Rows */
     .tx-row {
       border: 1px solid var(--border);
-      border-left-width: 3px;
-      border-radius: 10px;
-      padding: 7px 9px;
+      border-left-width: 4px;
+      border-radius: 14px;
+      padding: 8px 10px;
       margin-bottom: 6px;
       background: #fff;
     }
-    .tx-row.is-send { border-left-color: var(--primary); }
-    .tx-row.is-withdrawal { border-left-color: var(--danger); }
-    .tx-row.is-added { border-left-color: #d97706; background: #fffdf5; }
-    .tx-row.is-removed { border-left-color: var(--removed); background: #fcfaff; border-color: var(--removed-border); }
+    .tx-row.is-send { border-left-color: var(--primary); background: var(--sage-soft); }
+    .tx-row.is-withdrawal { border-left-color: var(--withdraw); }
+    .tx-row.is-added { border-left-color: var(--warn); background: #fffbf0; border-color: var(--warn-border); }
+    .tx-row.is-removed { border-left-color: var(--removed); background: #faf7ff; border-color: var(--removed-border); }
 
     .tx-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; gap: 8px; }
-    .tx-type { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+    .tx-type { font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 999px; }
     .tx-send { background: var(--primary-light); color: var(--primary-dark); }
-    .tx-withdrawal { background: var(--danger-bg); color: var(--danger-dark); }
+    .tx-withdrawal { background: var(--withdraw-bg); color: var(--withdraw); }
     .tx-added { background: var(--warn-bg); color: var(--warn); }
     .tx-removed { background: var(--removed-bg); color: var(--removed); }
 
     .tx-meta { display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; margin-top: 5px; color: var(--muted); }
     .switch-label { display: flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 600; color: var(--text); margin: 0; }
 
-    .amt-text { color: var(--amt-blue); font-weight: 700; font-variant-numeric: tabular-nums; }
-    .amt-send { color: var(--primary-dark); font-weight: 700; font-variant-numeric: tabular-nums; }
-    .amt-withdrawal { color: var(--danger-dark); font-weight: 700; font-variant-numeric: tabular-nums; }
-    .amt-added { color: var(--warn); font-weight: 700; font-variant-numeric: tabular-nums; }
-    .amt-removed { color: var(--removed); font-weight: 700; font-variant-numeric: tabular-nums; }
+    .amt-text { color: var(--amt-blue); font-weight: 700; }
+    .amt-send { color: var(--primary-dark); font-weight: 700; }
+    .amt-withdrawal { color: var(--withdraw); font-weight: 700; }
+    .amt-added { color: var(--warn); font-weight: 700; }
+    .amt-removed { color: var(--removed); font-weight: 700; }
 
     /* Mode Banner */
     .mode-bar {
@@ -268,19 +278,19 @@
       justify-content: space-between;
       gap: 8px;
       padding: 10px 12px;
-      border-radius: 12px;
+      border-radius: 14px;
       margin-bottom: 10px;
       font-size: 12px;
-      font-weight: 600;
-      background: #eff6ff;
-      color: #1e40af;
-      border: 1px solid #bfdbfe;
+      font-weight: 700;
+      background: var(--sage-tint);
+      color: var(--primary-dark);
+      border: 1px solid var(--sage-border);
     }
 
     /* Variance banners */
-    .banner { padding: 11px; border-radius: 10px; font-weight: 600; font-size: 13px; text-align: center; margin-top: 10px; border: 1px solid transparent; }
+    .banner { padding: 11px; border-radius: 12px; font-weight: 700; font-size: 13px; text-align: center; margin-top: 10px; border: 1px solid transparent; }
     .banner-ok { background: var(--primary-light); color: var(--primary-dark); border-color: var(--primary-border); }
-    .banner-bad { background: var(--danger-bg); color: var(--danger-dark); border-color: var(--danger-border); }
+    .banner-bad { background: var(--danger-bg); color: var(--danger); border-color: var(--danger-border); }
     .banner-warn { background: var(--warn-bg); color: var(--warn); border-color: var(--warn-border); }
 
     /* Rows */
@@ -304,14 +314,14 @@
       left: 50%;
       bottom: 84px;
       transform: translateX(-50%);
-      background: #0f172a;
+      background: var(--primary-dark);
       color: #fff;
       padding: 10px 16px;
       border-radius: 999px;
       font-size: 13px;
       font-weight: 600;
       z-index: 50;
-      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.25);
+      box-shadow: 0 8px 20px rgba(4, 56, 35, 0.25);
       max-width: 90vw;
       text-align: center;
     }
@@ -322,9 +332,9 @@
       bottom: 0;
       left: 0;
       right: 0;
-      background: rgba(255, 255, 255, 0.96);
+      background: rgba(255, 255, 255, 0.97);
       backdrop-filter: blur(12px);
-      border-top: 1px solid var(--border);
+      border-top: 1px solid var(--sage-border);
       display: flex;
       justify-content: space-around;
       padding: 7px 4px 10px;
@@ -342,17 +352,18 @@
       gap: 3px;
       cursor: pointer;
       padding: 5px 10px;
-      border-radius: 10px;
+      border-radius: 12px;
       transition: color 0.15s ease, background-color 0.15s ease;
     }
     .nav-btn svg { width: 20px; height: 20px; stroke-width: 1.9; }
-    .nav-btn.active { color: var(--primary); background: var(--primary-light); }
+    .nav-btn.active { color: var(--primary-dark); background: var(--sage-tint); font-weight: 700; }
 
     /* Auth Screen */
     .auth-wrap { max-width: 400px; margin: 40px auto; padding: 16px; }
   </style>
 </head>
 <body>
+  <!-- Keep your existing body & script unchanged -->
 
   <!-- AUTH VIEW -->
   <div id="authView" class="auth-wrap hidden">
