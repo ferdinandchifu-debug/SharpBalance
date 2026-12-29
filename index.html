@@ -22,10 +22,10 @@
       --muted: #52645a;
       --border: #dfe8e3;
 
-      /* Deepened semantic inks & circular badge tints */
-      --send: #04472c;
-      --send-bg: #d4ecde;
-      --send-border: #a8d2b9;
+      /* Distinct semantic inks & circular badge tints */
+      --send: #1d4ed8;
+      --send-bg: #dbeafe;
+      --send-border: #93c5fd;
       --withdraw: #0b1220;
       --withdraw-bg: #e6eaeb;
       --withdraw-border: #c5ced1;
@@ -318,8 +318,8 @@
     }
     .tx-top-line {
       display: flex;
-      align-items: center;
-      gap: 6px;
+      align-items: flex-end;
+      gap: 8px;
       min-width: 0;
     }
     .tx-title {
@@ -328,42 +328,60 @@
       color: var(--text);
       letter-spacing: -0.015em;
       white-space: nowrap;
-      line-height: 1.2;
+      line-height: 30px;
     }
 
-    /* Inline charge override box along the same line as title */
-    .tx-fee-box {
-      width: 68px;
-      min-width: 68px;
-      min-height: 30px;
-      height: 30px;
-      padding: 2px 7px;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      background: var(--surface-subtle);
-      font-size: 12.5px;
-      font-weight: 800;
+    /* Compact stacked captions + inline boxes for all 4 entry types */
+    .tx-inline-wrap {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      margin-left: auto;
+      min-width: 0;
+    }
+    .tx-inline-wrap.is-fee {
+      width: 64px;
+      flex: 0 0 64px;
+    }
+    .tx-inline-wrap.is-note {
+      flex: 1 1 84px;
+      max-width: 108px;
+    }
+    .tx-inline-caption {
+      font-size: 9.5px;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: 0.02em;
+      color: var(--muted);
+      margin-bottom: 2px;
+      width: 100%;
       text-align: center;
-      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
-    .tx-fee-box.is-send { color: var(--send); border-color: var(--send-border); }
-    .tx-fee-box.is-withdrawal { color: var(--withdraw); border-color: var(--withdraw-border); }
-    .tx-fee-box:focus { background: var(--card); border-color: var(--primary); }
-
-    .tx-note-box {
-      flex: 1;
-      min-width: 72px;
-      min-height: 30px;
-      height: 30px;
-      padding: 2px 8px;
-      border-radius: 9px;
+    .tx-row .tx-fee-box,
+    .tx-row .tx-note-box {
+      width: 100% !important;
+      min-width: 0 !important;
+      min-height: 30px !important;
+      height: 30px !important;
+      padding: 2px 6px !important;
+      border-radius: 9px !important;
       border: 1px solid var(--border);
       background: var(--surface-subtle);
-      font-size: 12px;
-      font-weight: 600;
+      font-size: 12px !important;
+      font-weight: 700 !important;
       color: var(--text);
     }
-    .tx-note-box:focus { background: var(--card); border-color: var(--primary); }
+    .tx-row .tx-fee-box {
+      font-weight: 800 !important;
+      text-align: center;
+    }
+    .tx-row .tx-fee-box.is-send { color: var(--send); border-color: var(--send-border); }
+    .tx-row .tx-fee-box.is-withdrawal { color: var(--withdraw); border-color: var(--withdraw-border); }
+    .tx-row .tx-fee-box:focus,
+    .tx-row .tx-note-box:focus { background: var(--card); border-color: var(--primary); }
 
     .tx-sub-line {
       display: flex;
@@ -404,7 +422,7 @@
     }
     .tx-amount-slot {
       text-align: right;
-      min-width: 96px;
+      min-width: 90px;
     }
     .tx-amt-btn {
       background: none;
@@ -412,7 +430,7 @@
       padding: 0;
       margin: 0;
       text-align: right;
-      font-size: 18.5px;
+      font-size: 17.5px;
       font-weight: 900;
       letter-spacing: -0.025em;
       line-height: 1.12;
@@ -422,7 +440,7 @@
       touch-action: manipulation;
     }
     .tx-amt-input {
-      width: 104px;
+      width: 98px;
       min-height: 36px;
       height: 36px;
       padding: 3px 8px;
@@ -447,7 +465,7 @@
       font-size: 16px;
       font-weight: 700;
       line-height: 1;
-      min-width: 26px;
+      min-width: 24px;
       min-height: 36px;
       border-radius: 999px;
       cursor: pointer;
@@ -1349,9 +1367,12 @@
                 <div class="tx-main">
                   <div class="tx-top-line">
                     <span class="tx-title">${meta.text}</span>
-                    <input type="text" class="tx-note-box" ${disabledAttr}
-                      value="${tx.note || ""}" placeholder="${tx.side === "cash_added" ? "Source..." : "Note..."}"
-                      onchange="updateTx(${tx.id}, 'note', this.value)" />
+                    <div class="tx-inline-wrap is-note">
+                      <span class="tx-inline-caption">Note</span>
+                      <input type="text" class="tx-note-box" ${disabledAttr}
+                        value="${tx.note || ""}" placeholder="${tx.side === "cash_added" ? "Source" : "Note"}"
+                        onchange="updateTx(${tx.id}, 'note', this.value)" />
+                    </div>
                   </div>
                   <div class="tx-sub-line">
                     <span>${tx.side === "cash_added" ? "Cash in" : "Cash out"} · Not counted as tx</span>
@@ -1382,11 +1403,14 @@
               <div class="tx-main">
                 <div class="tx-top-line">
                   <span class="tx-title">${meta.text}</span>
-                  <input type="number" inputmode="decimal" class="tx-fee-box ${meta.row}"
-                    ${tx.skipCharge || viewMode ? "disabled" : ""}
-                    value="${tx.overrideCharge}" placeholder="Fee ${preset}"
-                    title="Override charge (Auto ₦${preset})"
-                    onchange="updateTx(${tx.id}, 'overrideCharge', this.value)" />
+                  <div class="tx-inline-wrap is-fee">
+                    <span class="tx-inline-caption">Override</span>
+                    <input type="number" inputmode="decimal" class="tx-fee-box ${meta.row}"
+                      ${tx.skipCharge || viewMode ? "disabled" : ""}
+                      value="${tx.overrideCharge}" placeholder="Auto"
+                      title="Override charge (Auto ₦${preset})"
+                      onchange="updateTx(${tx.id}, 'overrideCharge', this.value)" />
+                  </div>
                 </div>
                 <div class="tx-sub-line">
                   <span>Auto ₦${preset}</span>
