@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#064e31" />
   <link rel="manifest" href="manifest.json" />
   <title>SharpBalance — POS Accounting</title>
@@ -10,332 +10,28 @@
   <style>
     :root {
       --bg: #ffffff;
-      --sage-tint: #d8ece0;
-      --sage-soft: #eaf5ee;
-      --sage-border: #a9cfb8;
       --card: #ffffff;
+      --surface-subtle: #f4f9f6;
+      --hero-tint: #d8ece0;
+      --hero-border: #b6d8c3;
       --primary: #064e31;
       --primary-dark: #043823;
       --primary-light: #d8ece0;
-      --primary-border: #9bc6ac;
+      --primary-border: #b6d8c3;
       --text: #0f172a;
-      --muted: #4b6155;
-      --border: #c9e0d2;
+      --muted: #5b6e64;
+      --border: #e3ece7;
 
-      /* Semantic entry palette (Withdrawals = black, Money removed = purple, Added cash = amber) */
+      /* Semantic entry coding: Send/Bills = green, Withdrawal = black, Added cash = amber, Money removed = purple */
+      --send: #064e31;
+      --send-bg: #d8ece0;
+      --send-border: #b6d8c3;
       --withdraw: #0f172a;
-      --withdraw-bg: #e7ece9;
-      --withdraw-border: #bcc7c1;
-
+      --withdraw-bg: #eef2f0;
+      --withdraw-border: #cbd5d0;
       --warn: #b45309;
       --warn-bg: #fef3c7;
-      --warn-border: #f0c975;
-
-      --removed: #6d28d9;
-      --removed-bg: #ede6ff;
-      --removed-border: #c7b4fa;
-
-      --danger: #b91c1c;
-      --danger-bg: #fee2e2;
-      --danger-border: #f8b4b4;
-      --amt-blue: #1d4ed8;
-    }
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      padding-bottom: 76px;
-      font-variant-numeric: tabular-nums;
-      -webkit-font-smoothing: antialiased;
-    }
-    .hidden { display: none !important; }
-    .container { max-width: 480px; margin: 0 auto; padding: 14px; }
-
-    /* Header */
-    .topbar {
-      background: rgba(255, 255, 255, 0.97);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--sage-border);
-      padding: 12px 14px;
-      position: sticky;
-      top: 0;
-      z-index: 20;
-    }
-    .topbar-inner {
-      max-width: 480px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .brand { font-size: 18px; font-weight: 800; color: var(--primary); letter-spacing: -0.03em; }
-    .status-pill {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--sage-tint);
-      color: var(--primary-dark);
-      border: 1px solid var(--sage-border);
-    }
-
-    /* Sticky Terminal Transactions header */
-    .tx-header-sticky {
-      position: sticky;
-      top: 52px;
-      z-index: 15;
-      background: var(--sage-soft);
-      padding: 8px 8px 10px;
-      margin: -2px 0 10px;
-      border-radius: 14px;
-      border: 1px solid var(--sage-border);
-    }
-
-    /* Count Summary Strip */
-    .count-strip {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      margin-top: 8px;
-    }
-    .count-chip {
-      background: var(--sage-tint);
-      border: 1px solid var(--sage-border);
-      border-radius: 12px;
-      padding: 6px 4px;
-      text-align: center;
-      font-size: 11px;
-      color: var(--muted);
-      font-weight: 700;
-    }
-    .count-chip strong {
-      display: block;
-      font-size: 15px;
-      margin-top: 1px;
-      color: var(--text);
-    }
-    .count-chip.send strong { color: var(--primary-dark); }
-    .count-chip.withdraw strong { color: var(--withdraw); }
-
-    /* Cards */
-    .card {
-      background: var(--card);
-      border: 1px solid var(--sage-border);
-      border-radius: 18px;
-      padding: 14px;
-      margin-bottom: 12px;
-      box-shadow: 0 1px 2px rgba(6, 78, 49, 0.05);
-    }
-    .hero-card {
-      background: var(--sage-tint);
-      color: var(--text);
-      border: 1px solid var(--sage-border);
-    }
-    .hero-label { font-size: 13px; color: var(--muted); font-weight: 700; }
-    .hero-amount { font-size: 32px; font-weight: 800; margin: 4px 0; letter-spacing: -0.03em; color: var(--primary-dark); }
-    .hero-sub { font-size: 12px; color: var(--muted); }
-    .badge-light {
-      display: inline-block;
-      margin-top: 10px;
-      padding: 4px 11px;
-      border-radius: 999px;
-      background: var(--primary);
-      color: #fff;
-      font-size: 12px;
-      font-weight: 600;
-    }
-
-    /* Grids & Pills */
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .grid-4 { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
-    .grid-tier { display: grid; grid-template-columns: 1.45fr 1fr 1fr; gap: 6px; }
-    .pill-row { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 10px; }
-    .pill {
-      border: 1px solid var(--sage-border);
-      background: var(--sage-soft);
-      color: var(--primary-dark);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      white-space: nowrap;
-      cursor: pointer;
-      transition: background-color 0.15s ease, border-color 0.15s ease;
-    }
-    .pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-
-    /* Inputs & Buttons */
-    label { display: block; font-size: 11px; font-weight: 700; color: var(--muted); margin-bottom: 3px; }
-    input[type="number"], input[type="text"], input[type="email"], input[type="password"], input[type="date"], select {
-      width: 100%;
-      padding: 8px 10px;
-      border: 1px solid var(--sage-border);
-      border-radius: 12px;
-      font-size: 14px;
-      background: #fff;
-      color: var(--text);
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
-    }
-    input:focus, select:focus {
-      outline: none;
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(6, 78, 49, 0.16);
-    }
-    input.amt-input { color: var(--amt-blue); font-weight: 700; }
-    input.amt-send { color: var(--primary-dark); font-weight: 700; }
-    input.amt-withdrawal { color: var(--withdraw); font-weight: 700; }
-    input.amt-added { color: var(--warn); font-weight: 700; }
-    input.amt-removed { color: var(--removed); font-weight: 700; }
-    input:disabled { background: var(--sage-soft); opacity: 0.85; box-shadow: none; }
-    .field { margin-bottom: 10px; }
-
-    .btn {
-      width: 100%;
-      padding: 11px 14px;
-      border: 1px solid transparent;
-      border-radius: 999px;
-      font-size: 13.5px;
-      font-weight: 700;
-      cursor: pointer;
-      letter-spacing: -0.01em;
-      transition: transform 0.1s ease, background-color 0.15s ease;
-    }
-    .btn:active { transform: scale(0.98); }
-    .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
-
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-primary:hover { background: var(--primary-dark); }
-    .btn-outline { background: var(--sage-soft); color: var(--primary-dark); border-color: var(--sage-border); }
-    .btn-danger { background: var(--danger-bg); color: var(--danger); border-color: var(--danger-border); }
-
-    /* Tonal pills matching the sage/mint mockup */
-    .btn-send-tonal { background: var(--primary-light); color: var(--primary-dark); border-color: var(--primary-border); }
-    .btn-withdraw-tonal { background: var(--withdraw-bg); color: var(--withdraw); border-color: var(--withdraw-border); }
-    .btn-amber-tonal { background: var(--warn-bg); color: var(--warn); border-color: var(--warn-border); }
-    .btn-removed-tonal { background: var(--removed-bg); color: var(--removed); border-color: var(--removed-border); }
-
-    .btn-sm { padding: 8px 10px; font-size: 12px; width: 100%; border-radius: 999px; }
-    .btn-xs { padding: 5px 12px; font-size: 12px; width: auto; border-radius: 999px; }
-
-    .quick-btn {
-      background: var(--sage-soft);
-      border: 1px solid var(--sage-border);
-      border-radius: 16px;
-      padding: 12px 6px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      text-align: center;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--primary-dark);
-      cursor: pointer;
-      transition: transform 0.1s ease, border-color 0.15s ease, background-color 0.15s ease;
-    }
-    .quick-btn svg { width: 20px; height: 20px; color: var(--primary); }
-    .quick-btn:active { transform: scale(0.97); background: var(--sage-tint); border-color: var(--primary); }
-
-    /* Compact Transaction Rows */
-    .tx-row {
-      border: 1px solid var(--border);
-      border-left-width: 4px;
-      border-radius: 14px;
-      padding: 8px 10px;
-      margin-bottom: 6px;
-      background: #fff;
-    }
-    .tx-row.is-send { border-left-color: var(--primary); background: var(--sage-soft); }
-    .tx-row.is-withdrawal { border-left-color: var(--withdraw); }
-    .tx-row.is-added { border-left-color: var(--warn); background: #fffbf0; border-color: var(--warn-border); }
-    .tx-row.is-removed { border-left-color: var(--removed); background: #faf7ff; border-color: var(--removed-border); }
-
-    .tx-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; gap: 8px; }
-    .tx-type { font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 999px; }
-    .tx-send { background: var(--primary-light); color: var(--primary-dark); }
-    .tx-withdrawal { background: var(--withdraw-bg); color: var(--withdraw); }
-    .tx-added { background: var(--warn-bg); color: var(--warn); }
-    .tx-removed { background: var(--removed-bg); color: var(--removed); }
-
-    .tx-meta { display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; margin-top: 5px; color: var(--muted); }
-    .switch-label { display: flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 600; color: var(--text); margin: 0; }
-
-    .amt-text { color: var(--amt-blue); font-weight: 700; }
-    .amt-send { color: var(--primary-dark); font-weight: 700; }
-    .amt-withdrawal { color: var(--withdraw); font-weight: 700; }
-    .amt-added { color: var(--warn); font-weight: 700; }
-    .amt-removed { color: var(--removed); font-weight: 700; }
-
-    /* Mode Banner */
-    .mode-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 10px 12px;
-      border-radius: 14px;
-      margin-bottom: 10px;
-      font-size: 12px;
-      font-weight: 700;
-      background: var(--sage-tint);
-      color: var(--primary-dark);
-      border: 1px solid var(--sage-border);
-    }
-
-    /* Variance banners */
-    .banner { padding: 11px; border-radius: 12px; font-weight: 700; font-size: 13px; text-align: center; margin-top: 10px; border: 1px solid transparent; }
-    .banner-ok { background: var(--primary-light); color: var(--primary-dark); border-color: var(--primary-border); }
-    .banner-bad { background: var(--danger-bg); color: var(--danger); border-color: var(--danger-border); }
-    .banner-warn { background: var(--warn-bg); color: var(--warn); border-color: var(--warn-border); }
-
-    /* Rows */
-    .stat-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 8px 0;
-      border-bottom: 1px solid var(--border);
-      font-size: 13.5px;
-      gap: 8px;
-    }
-    .stat-row:last-child { border-bottom: none; }
-    .history-meta { font-size: 11.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .muted { color: var(--muted); font-size: 12px; }
-    .bold { font-weight: 700; }
-
-    /* Toast */
-    .toast {
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <style>
-    :root {
-      --bg: #ffffff;
-      --card: #ffffff;
-      --surface-subtle: #f8faf8;
-      --hero-tint: #ecf4e4;
-      --hero-border: #d7e6c8;
-      --primary: #0d4f33;
-      --primary-dark: #083824;
-      --lime-pill: #d9f28b;
-      --lime-ink: #243b08;
-      --text: #111827;
-      --muted: #6b7280;
-      --border: #e5e7eb;
-
-      /* Entry coding (kept restrained so the canvas stays bright) */
-      --send: #0d4f33;
-      --send-bg: #e7f3ec;
-      --send-border: #b7dec7;
-      --withdraw: #111827;
-      --withdraw-bg: #f1f3f2;
-      --withdraw-border: #d1d5db;
-      --added: #b45309;
-      --added-bg: #fef3c7;
-      --added-border: #fde68a;
+      --warn-border: #fde68a;
       --removed: #6d28d9;
       --removed-bg: #ede9fe;
       --removed-border: #ddd6fe;
@@ -345,15 +41,8 @@
       --amt-blue: #1d4ed8;
     }
 
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    html {
-      overscroll-behavior-y: contain;
-    }
-
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html { overscroll-behavior-y: contain; }
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", sans-serif;
@@ -363,7 +52,6 @@
       font-variant-numeric: tabular-nums;
       -webkit-font-smoothing: antialiased;
     }
-
     .hidden { display: none !important; }
     .container { max-width: 480px; margin: 0 auto; padding: 14px; }
 
@@ -384,11 +72,30 @@
       justify-content: space-between;
       gap: 8px;
     }
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .brand-mark {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: var(--hero-tint);
+      border: 1px solid var(--hero-border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
     .brand {
       font-size: 18px;
       font-weight: 800;
       color: var(--primary);
       letter-spacing: -0.03em;
+      line-height: 1.1;
     }
     .status-pill {
       font-size: 11px;
@@ -408,7 +115,7 @@
       z-index: 15;
       background: var(--card);
       padding: 8px 0 10px;
-      margin: -2px 0 10px;
+      margin: -2px 0 8px;
       border-bottom: 1px solid var(--border);
       scroll-margin-top: 72px;
     }
@@ -432,7 +139,7 @@
     }
     .count-chip strong {
       display: block;
-      font-size: 15px;
+      font-size: 16px;
       margin-top: 2px;
       color: var(--text);
     }
@@ -502,26 +209,11 @@
       transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
     }
     .pill:active { transform: scale(0.97); }
-    .pill.active {
-      background: var(--primary);
-      color: #ffffff;
-      border-color: var(--primary);
-    }
+    .pill.active { background: var(--primary); color: #ffffff; border-color: var(--primary); }
 
     /* Inputs & Buttons */
-    label {
-      display: block;
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--muted);
-      margin-bottom: 4px;
-    }
-    input[type="number"],
-    input[type="text"],
-    input[type="email"],
-    input[type="password"],
-    input[type="date"],
-    select {
+    label { display: block; font-size: 11px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+    input[type="number"], input[type="text"], input[type="email"], input[type="password"], input[type="date"], select {
       width: 100%;
       min-height: 44px;
       padding: 9px 12px;
@@ -536,18 +228,14 @@
     input:focus, select:focus {
       outline: none;
       border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(13, 79, 51, 0.14);
+      box-shadow: 0 0 0 3px rgba(6, 78, 49, 0.14);
     }
     input.amt-input { color: var(--amt-blue); font-weight: 700; }
     input.amt-send { color: var(--send); font-weight: 700; }
     input.amt-withdrawal { color: var(--withdraw); font-weight: 700; }
-    input.amt-added { color: var(--added); font-weight: 700; }
+    input.amt-added { color: var(--warn); font-weight: 700; }
     input.amt-removed { color: var(--removed); font-weight: 700; }
-    input:disabled {
-      background: var(--surface-subtle);
-      color: var(--muted);
-      box-shadow: none;
-    }
+    input:disabled { background: var(--surface-subtle); color: var(--muted); box-shadow: none; }
     .field { margin-bottom: 10px; }
 
     .btn {
@@ -568,53 +256,17 @@
 
     .btn-primary { background: var(--primary); color: #ffffff; }
     .btn-primary:hover { background: var(--primary-dark); }
-    .btn-outline {
-      background: var(--card);
-      color: var(--primary);
-      border-color: var(--hero-border);
-    }
-    .btn-danger {
-      background: var(--danger-bg);
-      color: var(--danger);
-      border-color: var(--danger-border);
-    }
+    .btn-outline { background: var(--card); color: var(--primary); border-color: var(--hero-border); }
+    .btn-danger { background: var(--danger-bg); color: var(--danger); border-color: var(--danger-border); }
 
-    /* Tonal pills for the 4 POS entry types */
-    .btn-send-tonal {
-      background: var(--send-bg);
-      color: var(--send);
-      border-color: var(--send-border);
-    }
-    .btn-withdraw-tonal {
-      background: var(--withdraw-bg);
-      color: var(--withdraw);
-      border-color: var(--withdraw-border);
-    }
-    .btn-amber-tonal {
-      background: var(--added-bg);
-      color: var(--added);
-      border-color: var(--added-border);
-    }
-    .btn-removed-tonal {
-      background: var(--removed-bg);
-      color: var(--removed);
-      border-color: var(--removed-border);
-    }
+    /* Soft tonal action buttons for entry types */
+    .btn-send-tonal { background: var(--send-bg); color: var(--send); border-color: var(--send-border); }
+    .btn-withdraw-tonal { background: var(--withdraw-bg); color: var(--withdraw); border-color: var(--withdraw-border); }
+    .btn-amber-tonal { background: var(--warn-bg); color: var(--warn); border-color: var(--warn-border); }
+    .btn-removed-tonal { background: var(--removed-bg); color: var(--removed); border-color: var(--removed-border); }
 
-    .btn-sm {
-      min-height: 40px;
-      padding: 8px 12px;
-      font-size: 12.5px;
-      width: 100%;
-      border-radius: 999px;
-    }
-    .btn-xs {
-      min-height: 32px;
-      padding: 5px 12px;
-      font-size: 12px;
-      width: auto;
-      border-radius: 999px;
-    }
+    .btn-sm { min-height: 42px; padding: 8px 12px; font-size: 12.5px; width: 100%; border-radius: 999px; font-weight: 700; }
+    .btn-xs { min-height: 32px; padding: 5px 12px; font-size: 12px; width: auto; border-radius: 999px; }
 
     .quick-btn {
       background: var(--card);
@@ -636,42 +288,85 @@
       transition: transform 0.1s ease, border-color 0.15s ease, background-color 0.15s ease;
     }
     .quick-btn svg { width: 20px; height: 20px; color: var(--primary); }
-    .quick-btn:active {
-      transform: scale(0.97);
-      background: var(--hero-tint);
-      border-color: var(--hero-border);
-    }
+    .quick-btn:active { transform: scale(0.97); background: var(--hero-tint); border-color: var(--hero-border); }
 
-    /* Compact Transaction Rows */
+    /* Calm Ledger-Style Transaction Rows */
     .tx-row {
-      border: 1px solid var(--border);
-      border-left-width: 3px;
-      border-radius: 16px;
-      padding: 9px 11px;
-      margin-bottom: 8px;
-      background: var(--card);
+      padding: 14px 4px;
+      border-bottom: 1px solid var(--border);
+      background: transparent;
     }
-    .tx-row.is-send { border-left-color: var(--send); }
-    .tx-row.is-withdrawal { border-left-color: var(--withdraw); }
-    .tx-row.is-added { border-left-color: var(--added); }
-    .tx-row.is-removed { border-left-color: var(--removed); }
-
-    .tx-top {
+    .tx-row:last-child { border-bottom: none; }
+    .tx-head {
       display: flex;
       justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .tx-left {
+      display: flex;
       align-items: center;
-      margin-bottom: 6px;
-      gap: 8px;
+      gap: 10px;
+      min-width: 0;
     }
-    .tx-type {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 10px;
+    .tx-dot {
+      width: 10px;
+      height: 10px;
       border-radius: 999px;
+      flex-shrink: 0;
     }
+    .tx-row.is-send .tx-dot { background: var(--send); }
+    .tx-row.is-withdrawal .tx-dot { background: var(--withdraw); }
+    .tx-row.is-added .tx-dot { background: var(--warn); }
+    .tx-row.is-removed .tx-dot { background: var(--removed); }
+
+    .tx-title { font-size: 13.5px; font-weight: 700; color: var(--text); line-height: 1.25; }
+    .tx-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+
+    .tx-right {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      text-align: right;
+      flex-shrink: 0;
+    }
+    .tx-amount-big {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+    .tx-effect-sub { font-size: 11.5px; font-weight: 600; margin-top: 2px; }
+
+    .tx-remove {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1;
+      min-width: 28px;
+      min-height: 28px;
+      border-radius: 999px;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .tx-remove:active { background: var(--danger-bg); color: var(--danger); }
+
+    .tx-inputs input[type="number"],
+    .tx-inputs input[type="text"] {
+      min-height: 40px;
+      padding: 7px 10px;
+      font-size: 15px;
+      border-radius: 12px;
+      background: var(--surface-subtle);
+    }
+    .tx-inputs input:focus { background: var(--card); }
+
+    .tx-type { font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 999px; }
     .tx-send { background: var(--send-bg); color: var(--send); }
     .tx-withdrawal { background: var(--withdraw-bg); color: var(--withdraw); }
-    .tx-added { background: var(--added-bg); color: var(--added); }
+    .tx-added { background: var(--warn-bg); color: var(--warn); }
     .tx-removed { background: var(--removed-bg); color: var(--removed); }
 
     .tx-meta {
@@ -679,7 +374,7 @@
       justify-content: space-between;
       align-items: center;
       font-size: 11.5px;
-      margin-top: 6px;
+      margin-top: 8px;
       color: var(--muted);
     }
     .switch-label {
@@ -703,7 +398,7 @@
     .amt-text { color: var(--amt-blue); font-weight: 700; }
     .amt-send { color: var(--send); font-weight: 700; }
     .amt-withdrawal { color: var(--withdraw); font-weight: 700; }
-    .amt-added { color: var(--added); font-weight: 700; }
+    .amt-added { color: var(--warn); font-weight: 700; }
     .amt-removed { color: var(--removed); font-weight: 700; }
 
     /* Mode Banner */
@@ -734,7 +429,7 @@
     }
     .banner-ok { background: var(--send-bg); color: var(--send); border-color: var(--send-border); }
     .banner-bad { background: var(--danger-bg); color: var(--danger); border-color: var(--danger-border); }
-    .banner-warn { background: var(--added-bg); color: var(--added); border-color: var(--added-border); }
+    .banner-warn { background: var(--warn-bg); color: var(--warn); border-color: var(--warn-border); }
 
     /* Rows */
     .stat-row {
@@ -747,13 +442,7 @@
       gap: 8px;
     }
     .stat-row:last-child { border-bottom: none; }
-    .history-meta {
-      font-size: 11.5px;
-      color: var(--muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
+    .history-meta { font-size: 11.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .muted { color: var(--muted); font-size: 12px; }
     .bold { font-weight: 700; }
 
@@ -807,22 +496,23 @@
     }
     .nav-btn:active { transform: scale(0.96); }
     .nav-btn svg { width: 20px; height: 20px; stroke-width: 1.9; }
-    .nav-btn.active {
-      color: var(--primary);
-      background: var(--hero-tint);
-    }
+    .nav-btn.active { color: var(--primary); background: var(--hero-tint); }
 
     /* Auth Screen */
     .auth-wrap { max-width: 400px; margin: 40px auto; padding: 16px; }
-      </style>
+  </style>
 </head>
 <body>
-  <!-- Keep your existing body & script unchanged -->
 
   <!-- AUTH VIEW -->
   <div id="authView" class="auth-wrap hidden">
     <div class="card">
-      <div class="brand" style="font-size:24px; margin-bottom:4px;">SharpBalance</div>
+      <div class="brand-wrap" style="margin-bottom:4px;">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l6-6 4 4 6-6"/><path d="M16 9h4v4"/></svg>
+        </span>
+        <div class="brand" style="font-size:22px;">SharpBalance</div>
+      </div>
       <div class="muted" style="margin-bottom:16px;">Sign in to sync your POS records across devices.</div>
       <div class="field">
         <label>Email</label>
@@ -835,7 +525,7 @@
       <div id="authMsg" class="muted" style="color:var(--danger); margin-bottom:10px;"></div>
       <button class="btn btn-primary" onclick="handleLogin()">Sign In</button>
       <button class="btn btn-outline" style="margin-top:8px;" onclick="handleSignup()">Create Account</button>
-      <button class="btn" style="margin-top:8px; background:#f1f5f9; color:#334155;" onclick="continueOffline()">Continue Offline (Guest Mode)</button>
+      <button class="btn" style="margin-top:8px; background:var(--surface-subtle); color:var(--text);" onclick="continueOffline()">Continue Offline (Guest Mode)</button>
     </div>
   </div>
 
@@ -843,7 +533,12 @@
   <div id="appShell" class="hidden">
     <div class="topbar">
       <div class="topbar-inner">
-        <div class="brand">SharpBalance</div>
+        <div class="brand-wrap">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l6-6 4 4 6-6"/><path d="M16 9h4v4"/></svg>
+          </span>
+          <div class="brand">SharpBalance</div>
+        </div>
         <div class="status-pill" id="syncBadge">Local Mode</div>
       </div>
     </div>
@@ -1509,21 +1204,37 @@
 
       const list = document.getElementById("txList");
       if (!day.transactions.length) {
-        list.innerHTML = `<div class="muted">${viewMode ? "No entries in this saved record." : "Tap a button above to add an entry."}</div>`;
+        list.innerHTML = `<div class="muted" style="padding:12px 4px;">${viewMode ? "No entries in this saved record." : "Tap a button above to add an entry."}</div>`;
       } else {
         list.innerHTML = day.transactions.map(tx => {
           const meta = txMetaLabel(tx.side);
           const amt = Number(tx.terminalAmount) || 0;
+          const removeBtn = viewMode
+            ? ""
+            : `<button class="tx-remove" aria-label="Remove entry" onclick="removeTx(${tx.id})">✕</button>`;
 
           if (tx.side === "cash_added" || tx.side === "cash_removed") {
             const effect = tx.side === "cash_added" ? amt : -amt;
+            const subLine = tx.note ? `Note: ${tx.note}` : "Not counted as transaction";
             return `
               <div class="tx-row ${meta.row}">
-                <div class="tx-top">
-                  <span class="tx-type ${meta.badge}">${meta.text}</span>
-                  ${viewMode ? "" : `<button class="btn btn-xs" style="background:none;color:var(--danger);padding:0;" onclick="removeTx(${tx.id})">✕</button>`}
+                <div class="tx-head">
+                  <div class="tx-left">
+                    <span class="tx-dot"></span>
+                    <div>
+                      <div class="tx-title">${meta.text}</div>
+                      <div class="tx-sub">${subLine}</div>
+                    </div>
+                  </div>
+                  <div class="tx-right">
+                    <div>
+                      <div class="tx-amount-big ${meta.amtClass}">${fmt(amt)}</div>
+                      <div class="tx-effect-sub ${meta.amtClass}">${effect >= 0 ? "+" : ""}${fmt(effect)}</div>
+                    </div>
+                    ${removeBtn}
+                  </div>
                 </div>
-                <div class="grid-2">
+                <div class="grid-2 tx-inputs">
                   <div>
                     <label>Amount (₦)</label>
                     <input type="number" inputmode="decimal" id="tx-amt-${tx.id}" class="${meta.amtClass}" ${disabledAttr}
@@ -1536,10 +1247,6 @@
                       onchange="updateTx(${tx.id}, 'note', this.value)" />
                   </div>
                 </div>
-                <div class="tx-meta">
-                  <span>Not counted as transaction</span>
-                  <span class="${meta.amtClass}">${effect >= 0 ? "+" : ""}${fmt(effect)}</span>
-                </div>
               </div>`;
           }
 
@@ -1550,14 +1257,27 @@
                 ? Number(tx.overrideCharge)
                 : preset);
           const effect = tx.side === "deposit" ? (amt + eff) : -(amt - eff);
+          const subLine = tx.skipCharge ? `Auto ₦${preset} · Skip charge` : `Auto ₦${preset} · Fee ₦${eff}`;
 
           return `
             <div class="tx-row ${meta.row}">
-              <div class="tx-top">
-                <span class="tx-type ${meta.badge}">${meta.text}</span>
-                ${viewMode ? "" : `<button class="btn btn-xs" style="background:none;color:var(--danger);padding:0;" onclick="removeTx(${tx.id})">✕</button>`}
+              <div class="tx-head">
+                <div class="tx-left">
+                  <span class="tx-dot"></span>
+                  <div>
+                    <div class="tx-title">${meta.text}</div>
+                    <div class="tx-sub">${subLine}</div>
+                  </div>
+                </div>
+                <div class="tx-right">
+                  <div>
+                    <div class="tx-amount-big ${meta.amtClass}">${fmt(amt)}</div>
+                    <div class="tx-effect-sub ${meta.amtClass}">Cash: ${effect >= 0 ? "+" : ""}${fmt(effect)}</div>
+                  </div>
+                  ${removeBtn}
+                </div>
               </div>
-              <div class="grid-2">
+              <div class="grid-2 tx-inputs">
                 <div>
                   <label>Amount (₦)</label>
                   <input type="number" inputmode="decimal" id="tx-amt-${tx.id}" class="${meta.amtClass}" ${disabledAttr}
@@ -1577,7 +1297,7 @@
                     onchange="updateTx(${tx.id}, 'skipCharge', this.checked)" />
                   Skip charge
                 </label>
-                <span class="${meta.amtClass}">Cash: ${effect >= 0 ? "+" : ""}${fmt(effect)}</span>
+                <span>${tx.side === "deposit" ? "Adds charge to cash" : "Deducts net from cash"}</span>
               </div>
             </div>`;
         }).join("");
