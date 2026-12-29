@@ -21,8 +21,9 @@
       --danger-bg: #fee2e2;
       --warn: #d97706;
       --warn-bg: #fef3c7;
-      --removed: #c2410c;
-      --removed-bg: #ffedd5;
+      --removed: #7c3aed;
+      --removed-bg: #ede9fe;
+      --removed-border: #c4b5fd;
       --amt-blue: #1d4ed8;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -38,7 +39,8 @@
 
     /* Header */
     .topbar {
-      background: var(--card);
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
       padding: 12px 14px;
       position: sticky;
@@ -53,14 +55,15 @@
       justify-content: space-between;
       gap: 8px;
     }
-    .brand { font-size: 18px; font-weight: 800; color: var(--primary); }
+    .brand { font-size: 18px; font-weight: 800; color: var(--primary); letter-spacing: -0.02em; }
     .status-pill {
       font-size: 11px;
-      font-weight: 600;
+      font-weight: 700;
       padding: 4px 10px;
       border-radius: 999px;
       background: var(--primary-light);
       color: var(--primary-dark);
+      border: 1px solid rgba(15, 118, 74, 0.16);
     }
 
     /* Sticky Terminal Transactions header */
@@ -82,9 +85,9 @@
       margin-top: 8px;
     }
     .count-chip {
-      background: #f9fafb;
+      background: #f8fafc;
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 10px;
       padding: 6px 4px;
       text-align: center;
       font-size: 11px;
@@ -104,18 +107,19 @@
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 14px;
       margin-bottom: 12px;
-      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
     }
     .hero-card {
       background: linear-gradient(135deg, var(--primary), var(--primary-dark));
       color: #fff;
       border: none;
+      box-shadow: 0 10px 24px rgba(15, 118, 74, 0.22);
     }
     .hero-label { font-size: 13px; opacity: 0.92; font-weight: 600; }
-    .hero-amount { font-size: 30px; font-weight: 800; margin: 4px 0; }
+    .hero-amount { font-size: 30px; font-weight: 800; margin: 4px 0; letter-spacing: -0.02em; }
     .hero-sub { font-size: 12px; opacity: 0.85; }
     .badge-light {
       display: inline-block;
@@ -130,7 +134,7 @@
     /* Grids & Pills */
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .grid-4 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .grid-4 { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
     .pill-row { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 10px; }
     .pill {
       border: 1px solid var(--border);
@@ -142,19 +146,27 @@
       font-weight: 600;
       white-space: nowrap;
       cursor: pointer;
+      transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
     }
+    .pill:active { transform: scale(0.97); }
     .pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
     /* Inputs & Buttons */
     label { display: block; font-size: 11px; font-weight: 600; color: var(--muted); margin-bottom: 3px; }
     input[type="number"], input[type="text"], input[type="email"], input[type="password"], input[type="date"], select {
       width: 100%;
-      padding: 9px 10px;
+      padding: 9px 11px;
       border: 1px solid var(--border);
       border-radius: 10px;
       font-size: 15px;
       background: #fff;
       color: var(--text);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 118, 74, 0.12);
     }
     input.amt-input {
       color: var(--amt-blue);
@@ -163,53 +175,90 @@
     input:disabled {
       background: #f3f4f6;
       opacity: 0.85;
+      box-shadow: none;
     }
     .field { margin-bottom: 10px; }
+
     .btn {
       width: 100%;
       padding: 11px 14px;
       border: none;
-      border-radius: 10px;
+      border-radius: 12px;
       font-size: 14px;
       font-weight: 700;
       cursor: pointer;
+      letter-spacing: -0.01em;
+      transition: transform 0.12s ease, box-shadow 0.15s ease, filter 0.15s ease;
     }
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-outline { background: #fff; color: var(--primary); border: 1px solid var(--primary); }
-    .btn-danger { background: var(--danger-bg); color: var(--danger); }
-    .btn-amber { background: var(--warn-bg); color: #92400e; border: 1px solid #f59e0b; }
-    .btn-removed { background: var(--removed-bg); color: var(--removed); border: 1px solid #fb923c; }
-    .btn-withdraw { background: var(--danger-bg); color: var(--danger); border: 1px solid #f87171; }
-    .btn-sm { padding: 7px 8px; font-size: 12px; width: 100%; border-radius: 8px; }
-    .btn-xs { padding: 5px 10px; font-size: 12px; width: auto; border-radius: 8px; }
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; box-shadow: none; transform: none; }
+
+    .btn-primary {
+      background: linear-gradient(180deg, #158a58, var(--primary-dark));
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(15, 118, 74, 0.22);
+    }
+    .btn-outline {
+      background: #fff;
+      color: var(--primary);
+      border: 1px solid rgba(15, 118, 74, 0.35);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+    .btn-danger {
+      background: linear-gradient(180deg, #fef2f2, var(--danger-bg));
+      color: var(--danger);
+      border: 1px solid #fca5a5;
+    }
+    .btn-withdraw {
+      background: linear-gradient(180deg, #ef4444, #b91c1c);
+      color: #fff;
+      box-shadow: 0 4px 10px rgba(220, 38, 38, 0.2);
+    }
+    .btn-amber {
+      background: linear-gradient(180deg, #f59e0b, #b45309);
+      color: #fff;
+      box-shadow: 0 4px 10px rgba(217, 119, 6, 0.2);
+    }
+    .btn-removed {
+      background: linear-gradient(180deg, #8b5cf6, #6d28d9);
+      color: #fff;
+      box-shadow: 0 4px 10px rgba(124, 58, 237, 0.22);
+    }
+    .btn-sm { padding: 8px 10px; font-size: 12px; width: 100%; border-radius: 10px; }
+    .btn-xs { padding: 5px 10px; font-size: 12px; width: auto; border-radius: 9px; }
+
     .quick-btn {
-      background: var(--card);
+      background: linear-gradient(180deg, #ffffff, #f8fafc);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 6px;
+      border-radius: 14px;
+      padding: 11px 6px;
       text-align: center;
       font-size: 12px;
       font-weight: 700;
       color: var(--text);
       cursor: pointer;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+      transition: transform 0.12s ease, border-color 0.15s ease;
     }
+    .quick-btn:active { transform: scale(0.97); border-color: var(--primary); }
 
     /* Transaction rows */
     .tx-row {
       border: 1px solid var(--border);
       border-left-width: 4px;
-      border-radius: 10px;
-      padding: 8px 10px;
+      border-radius: 12px;
+      padding: 9px 10px;
       margin-bottom: 8px;
       background: #fff;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
     }
     .tx-row.is-send { border-left-color: var(--primary); }
     .tx-row.is-withdrawal { border-left-color: var(--danger); }
     .tx-row.is-added { border-left-color: #d97706; background: #fffbeb; }
-    .tx-row.is-removed { border-left-color: #ea580c; background: #fff7ed; }
+    .tx-row.is-removed { border-left-color: var(--removed); background: #faf5ff; border-color: var(--removed-border); }
 
     .tx-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; gap: 8px; }
-    .tx-type { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 6px; }
+    .tx-type { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
     .tx-send { background: var(--primary-light); color: var(--primary-dark); }
     .tx-withdrawal { background: var(--danger-bg); color: #b91c1c; }
     .tx-added { background: var(--warn-bg); color: #92400e; }
@@ -226,7 +275,7 @@
       justify-content: space-between;
       gap: 8px;
       padding: 10px 12px;
-      border-radius: 10px;
+      border-radius: 12px;
       margin-bottom: 10px;
       font-size: 12px;
       font-weight: 700;
@@ -268,7 +317,7 @@
       font-size: 13px;
       font-weight: 600;
       z-index: 50;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.25);
       max-width: 90vw;
       text-align: center;
     }
@@ -279,7 +328,8 @@
       bottom: 0;
       left: 0;
       right: 0;
-      background: var(--card);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
       border-top: 1px solid var(--border);
       display: flex;
       justify-content: space-around;
@@ -297,8 +347,11 @@
       align-items: center;
       gap: 2px;
       cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 10px;
+      transition: color 0.15s ease, background-color 0.15s ease;
     }
-    .nav-btn.active { color: var(--primary); }
+    .nav-btn.active { color: var(--primary); background: var(--primary-light); }
     .nav-icon { font-size: 18px; }
 
     /* Auth Screen */
@@ -582,7 +635,7 @@
     let currentUser = null;
     const todayStr = () => new Date().toISOString().slice(0, 10);
     let activeDate = todayStr();
-    let viewMode = false; // true when inspecting a saved record before tapping Edit / Continue
+    let viewMode = false;
     let lastAddedTxId = null;
 
     const defaultTiers = [
@@ -809,19 +862,13 @@
 
     async function changeActiveDate(date) {
       activeDate = date;
-      // If there's an unsaved draft for this date, keep editing it directly
       if (drafts[date] && hasContent(drafts[date])) {
         viewMode = false;
         loadDayIntoUI(date);
         return;
       }
-      // Otherwise check saved records (and pull latest from cloud if signed in)
       if (currentUser && sb) await fetchDayFromCloud(date);
-      if (records[date]) {
-        viewMode = true;
-      } else {
-        viewMode = false;
-      }
+      viewMode = Boolean(records[date]);
       loadDayIntoUI(date);
     }
 
@@ -963,14 +1010,12 @@
       const day = getActiveData(activeDate);
       const disabledAttr = viewMode ? "disabled" : "";
 
-      // Toggle view/edit banner & action buttons
       document.getElementById("savedViewBanner").classList.toggle("hidden", !viewMode);
       document.getElementById("savedViewDateText").textContent = activeDate;
       ["btnAddSend", "btnAddWithdraw", "btnAddCash", "btnAddRemoved", "btnSaveBalance", "c1OpeningCash", "c1ActualCash"].forEach(id => {
         document.getElementById(id).disabled = viewMode;
       });
 
-      // Count-only summary (excludes Added cash & Money removed)
       const sendCount = day.transactions.filter(t => t.side === "deposit").length;
       const withdrawCount = day.transactions.filter(t => t.side === "withdrawal").length;
       document.getElementById("cntSend").textContent = sendCount;
@@ -1007,7 +1052,7 @@
                   </div>
                 </div>
                 <div class="tx-meta">
-                  <span>${tx.side === "cash_added" ? "Not counted as transaction" : "Not counted as transaction"}</span>
+                  <span>Not counted as transaction</span>
                   <span class="amt-text">${effect >= 0 ? "+" : ""}${fmt(effect)}</span>
                 </div>
               </div>`;
@@ -1145,7 +1190,6 @@
         showToast("Saved on this phone. Screen cleared.");
       }
 
-      // Clear active draft so screen starts clean for next entry/shift
       delete drafts[activeDate];
       viewMode = false;
       saveLocal();
