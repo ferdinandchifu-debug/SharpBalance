@@ -587,6 +587,16 @@
 
     /* Auth Screen */
     .auth-wrap { max-width: 400px; margin: 40px auto; padding: 16px; }
+    .link-btn {
+      background: none;
+      border: none;
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 4px;
+      cursor: pointer;
+      text-decoration: underline;
+    }
   </style>
 </head>
 <body>
@@ -641,19 +651,37 @@
           <div class="brand-sub" data-i18n="brandSub">POS Accounting</div>
         </div>
       </div>
-      <div class="muted" style="margin-bottom:16px;" data-i18n="authSubtitle">Sign in to sync your POS records across devices.</div>
-      <div class="field">
+      <div class="muted" id="authSubtitleEl" style="margin-bottom:16px;" data-i18n="authSubtitle">Sign in to sync your POS records across devices.</div>
+      <div class="field" id="authEmailField">
         <label data-i18n="emailLabel">Email</label>
-        <input type="email" id="authEmail" data-i18n-placeholder="emailPlaceholder" placeholder="you@example.com" />
+        <input type="email" id="authEmail" data-i18n-placeholder="emailPlaceholder" placeholder="you@example.com" autocomplete="email" />
       </div>
       <div class="field">
-        <label data-i18n="passwordLabel">Password</label>
-        <input type="password" id="authPassword" data-i18n-placeholder="passwordPlaceholder" placeholder="Minimum 6 characters" />
+        <label id="authPasswordLabel" data-i18n="passwordLabel">Password (6+ digits)</label>
+        <input
+          type="password"
+          id="authPassword"
+          inputmode="numeric"
+          pattern="\d{6,}"
+          data-i18n-placeholder="passwordPlaceholder"
+          placeholder="At least 6 digits (e.g. 123456)"
+          oninput="this.value = this.value.replace(/\D+/g, '')"
+        />
       </div>
       <div id="authMsg" class="muted" style="color:var(--danger); margin-bottom:10px;"></div>
-      <button class="btn btn-primary" onclick="handleLogin()" data-i18n="signIn">Sign In</button>
-      <button class="btn btn-outline" style="margin-top:8px;" onclick="handleSignup()" data-i18n="createAccount">Create Account</button>
-      <button class="btn" style="margin-top:8px; background:var(--surface-subtle); color:var(--text);" onclick="continueOffline()" data-i18n="continueOffline">Continue Offline (Guest Mode)</button>
+
+      <div id="authStandardActions">
+        <button class="btn btn-primary" onclick="handleLogin()" data-i18n="signIn">Sign In</button>
+        <button class="btn btn-outline" style="margin-top:8px;" onclick="handleSignup()" data-i18n="createAccount">Create Account</button>
+        <div style="text-align:center; margin-top:10px;">
+          <button type="button" class="link-btn" onclick="handleResetPassword()" data-i18n="forgotPassword">Forgot Password? (Reset via Email)</button>
+        </div>
+      </div>
+
+      <div id="authRecoveryActions" class="hidden">
+        <button class="btn btn-primary" onclick="handleSaveNewPassword()" data-i18n="saveNewPassword">Save New Password</button>
+        <button class="btn btn-outline" style="margin-top:8px;" onclick="cancelRecoveryMode()" data-i18n="backToSignIn">Back to Sign In</button>
+      </div>
     </div>
   </div>
 
@@ -667,7 +695,7 @@
             <div class="brand-sub" data-i18n="brandSub">POS Accounting</div>
           </div>
         </div>
-        <div class="status-pill" id="syncBadge">Local Mode</div>
+        <div class="status-pill" id="syncBadge">Cloud Synced</div>
       </div>
     </div>
 
@@ -885,8 +913,8 @@
               </svg>
             </span>
             <div class="settings-meta">
-              <div class="settings-title" id="accountEmailText">Not signed in (local mode)</div>
-              <div class="settings-sub" id="accountSubText">Guest / Offline mode (tap to sign in)</div>
+              <div class="settings-title" id="accountEmailText">Not signed in</div>
+              <div class="settings-sub" id="accountSubText">Tap to sign in or switch account</div>
             </div>
             <span class="settings-chevron">›</span>
           </div>
@@ -1015,7 +1043,7 @@
     // === 2. LOCALIZATION ===
     const I18N = {
       en: {
-        brandSub: "POS cash & profit ledger",
+        brandSub: "POS Accounting",
         startFree: "Start Free",
         gwBadge: "Built for POS Agents",
         gwTitle: "Run Your <span>POS Agent</span> Business With Zero Balance Errors",
@@ -1031,13 +1059,22 @@
         gwMini2: "Daily Profit Calculator",
         gwMini3: "Cloud Sync & Offline Mode",
         navHome: "Home", navBalance: "Balance", navProfit: "Profit", navAnalysis: "Analysis", navSettings: "Settings",
-        localMode: "Local Mode", cloudSynced: "Cloud Synced",
-        guestMode: "Not signed in (local mode)", guestSub: "Guest / Offline mode (tap to sign in)",
-        signedInAs: "Signed in as {email}", cloudSyncSub: "Cloud synced (tap to sign out)",
+        localMode: "Sign In Required", cloudSynced: "Cloud Synced",
+        guestMode: "Not signed in", guestSub: "Tap to sign in or switch account",
+        signedInAs: "Signed in as {email}", cloudSyncSub: "Cloud synced (tap to sign out / switch)",
         authSubtitle: "Sign in to sync your POS records across devices.",
+        recoverySubtitle: "Enter your new 6+ digit password to complete account recovery.",
         emailLabel: "Email", emailPlaceholder: "you@example.com",
-        passwordLabel: "Password", passwordPlaceholder: "Minimum 6 characters",
-        signIn: "Sign In", createAccount: "Create Account", continueOffline: "Continue Offline (Guest Mode)",
+        passwordLabel: "Password (6+ digits)", newPasswordLabel: "New Password (6+ digits)",
+        passwordPlaceholder: "At least 6 digits (e.g. 123456)",
+        signIn: "Sign In", createAccount: "Create Account",
+        forgotPassword: "Forgot Password? (Reset via Email)",
+        saveNewPassword: "Save New Password", backToSignIn: "Back to Sign In",
+        passwordDigitsError: "Password must be at least 6 digits.",
+        enterEmailFirst: "Enter your email above first.",
+        resetEmailSent: "Reset link sent. Open it to set a new 6+ digit password.",
+        recoveryActiveMsg: "Recovery active: enter a new 6+ digit password and tap Save New Password.",
+        passwordUpdatedMsg: "Password updated. You can now sign in.",
         accountCreated: "Account created! Check email if confirmation is enabled, or Sign In.",
         today: "Today", totalBusinessMoney: "Total business money", moneySub: "money in cash + money in machine",
         cashInHand: "Cash in hand", moneyInMachine: "Money in machine",
@@ -1098,13 +1135,22 @@
         gwMini2: "Lissafin Ribar Yau",
         gwMini3: "Girgije da Yanayin Offline",
         navHome: "Gida", navBalance: "Daidaita", navProfit: "Riba", navAnalysis: "Nazari", navSettings: "Saituna",
-        localMode: "Yanayin Wayar", cloudSynced: "An Yi Sync",
-        guestMode: "Ba a shiga ba (yanayin waya)", guestSub: "Baƙo / Babu intanet (danna don shiga)",
-        signedInAs: "An shiga da {email}", cloudSyncSub: "An haɗa da girgije (danna don fita)",
+        localMode: "Ana Bukatar Shiga", cloudSynced: "An Yi Sync",
+        guestMode: "Ba a shiga ba", guestSub: "Danna don shiga ko canza asusu",
+        signedInAs: "An shiga da {email}", cloudSyncSub: "An haɗa da girgije (danna don fita / canza)",
         authSubtitle: "Shiga don daidaita bayanan POS ɗinka a na'urori.",
+        recoverySubtitle: "Shigar da sabon lambobi 6+ na sirri don kammala dawo da asusu.",
         emailLabel: "Imel", emailPlaceholder: "kai@misali.com",
-        passwordLabel: "Kalmar sirri", passwordPlaceholder: "Aƙalla haruffa 6",
-        signIn: "Shiga", createAccount: "Ƙirƙiri Asusu", continueOffline: "Ci gaba ba tare da intanet ba",
+        passwordLabel: "Kalmar sirri (lambobi 6+)", newPasswordLabel: "Sabuwar Kalmar Sirri (lambobi 6+)",
+        passwordPlaceholder: "Aƙalla lambobi 6 (mis. 123456)",
+        signIn: "Shiga", createAccount: "Ƙirƙiri Asusu",
+        forgotPassword: "An manta kalmar sirri? (Sake saiti ta imel)",
+        saveNewPassword: "Ajiye Sabuwar Kalmar Sirri", backToSignIn: "Koma Shiga",
+        passwordDigitsError: "Kalmar sirri dole ta zama aƙalla lambobi 6.",
+        enterEmailFirst: "Shigar da imel ɗinka a sama da farko.",
+        resetEmailSent: "An aika hanyar sake saiti. Buɗe ta don saita sabon lambobi 6+.",
+        recoveryActiveMsg: "Ana dawo da asusu: shigar da sabon lambobi 6+ sannan ka danna Ajiye.",
+        passwordUpdatedMsg: "An sabunta kalmar sirri. Yanzu za ka iya shiga.",
         accountCreated: "An ƙirƙiri asusu! Duba imel ɗinka ko ka shiga.",
         today: "Yau", totalBusinessMoney: "Jimillar kuɗin kasuwanci", moneySub: "kuɗin hannu + kuɗin na'ura",
         cashInHand: "Kuɗi a hannu", moneyInMachine: "Kuɗi a na'ura",
@@ -1165,13 +1211,22 @@
         gwMini2: "Calculateur journalier",
         gwMini3: "Cloud et mode hors ligne",
         navHome: "Accueil", navBalance: "Solde", navProfit: "Profit", navAnalysis: "Analyse", navSettings: "Paramètres",
-        localMode: "Mode local", cloudSynced: "Cloud synchronisé",
-        guestMode: "Non connecté (mode local)", guestSub: "Mode invité / Hors ligne (toucher pour connecter)",
-        signedInAs: "Connecté : {email}", cloudSyncSub: "Synchronisé (toucher pour déconnecter)",
+        localMode: "Connexion requise", cloudSynced: "Cloud synchronisé",
+        guestMode: "Non connecté", guestSub: "Toucher pour connecter ou changer de compte",
+        signedInAs: "Connecté : {email}", cloudSyncSub: "Synchronisé (toucher pour déconnecter / changer)",
         authSubtitle: "Connectez-vous pour synchroniser vos journaux POS.",
+        recoverySubtitle: "Saisissez votre nouveau mot de passe (6+ chiffres) pour terminer.",
         emailLabel: "E-mail", emailPlaceholder: "vous@exemple.com",
-        passwordLabel: "Mot de passe", passwordPlaceholder: "6 caractères minimum",
-        signIn: "Connexion", createAccount: "Créer un compte", continueOffline: "Continuer hors ligne (Invité)",
+        passwordLabel: "Mot de passe (6+ chiffres)", newPasswordLabel: "Nouveau mot de passe (6+ chiffres)",
+        passwordPlaceholder: "Au moins 6 chiffres (ex. 123456)",
+        signIn: "Connexion", createAccount: "Créer un compte",
+        forgotPassword: "Mot de passe oublié ? (Réinitialiser par e-mail)",
+        saveNewPassword: "Enregistrer le nouveau mot de passe", backToSignIn: "Retour à la connexion",
+        passwordDigitsError: "Le mot de passe doit contenir au moins 6 chiffres.",
+        enterEmailFirst: "Saisissez d'abord votre e-mail ci-dessus.",
+        resetEmailSent: "Lien envoyé. Ouvrez-le pour définir un mot de passe à 6+ chiffres.",
+        recoveryActiveMsg: "Récupération active : saisissez un mot de passe à 6+ chiffres puis enregistrez.",
+        passwordUpdatedMsg: "Mot de passe mis à jour. Vous pouvez vous connecter.",
         accountCreated: "Compte créé ! Vérifiez votre e-mail ou connectez-vous.",
         today: "Aujourd'hui", totalBusinessMoney: "Argent total de l'entreprise", moneySub: "espèces + terminal POS",
         cashInHand: "Espèces en main", moneyInMachine: "Argent sur le terminal",
@@ -1250,6 +1305,11 @@
         el.placeholder = t(el.dataset.i18nPlaceholder);
       });
 
+      const subEl = document.getElementById("authSubtitleEl");
+      const pwLabel = document.getElementById("authPasswordLabel");
+      if (subEl) subEl.textContent = t(inRecoveryMode ? "recoverySubtitle" : "authSubtitle");
+      if (pwLabel) pwLabel.textContent = t(inRecoveryMode ? "newPasswordLabel" : "passwordLabel");
+
       updateAuthUI();
       renderTiers();
       renderCalc1();
@@ -1280,6 +1340,7 @@
 
     // === 3. STATE ===
     let currentUser = null;
+    let inRecoveryMode = false;
     const todayStr = () => new Date().toISOString().slice(0, 10);
     let activeDate = todayStr();
     let viewMode = false;
@@ -1297,6 +1358,20 @@
     let tiers = JSON.parse(localStorage.getItem("sb_tiers") || "null") || defaultTiers;
     let records = JSON.parse(localStorage.getItem("sb_records") || "{}");
     let drafts = JSON.parse(localStorage.getItem("sb_drafts") || "{}");
+
+    const DIGITS_6_PLUS = /^\d{6,}$/;
+    function isValidDigitPassword(pw) {
+      return DIGITS_6_PLUS.test(String(pw || "").trim());
+    }
+
+    function clearLocalAccountCache() {
+      records = {};
+      drafts = {};
+      editingAmtTxId = null;
+      viewMode = false;
+      localStorage.removeItem("sb_records");
+      localStorage.removeItem("sb_drafts");
+    }
 
     function emptyDay(date) {
       return {
@@ -1358,26 +1433,62 @@
       document.getElementById("authView").classList.remove("hidden");
     }
 
+    function setRecoveryMode(active) {
+      inRecoveryMode = active;
+      document.getElementById("authEmailField").classList.toggle("hidden", active);
+      document.getElementById("authStandardActions").classList.toggle("hidden", active);
+      document.getElementById("authRecoveryActions").classList.toggle("hidden", !active);
+      document.getElementById("authPassword").value = "";
+      applyLanguage();
+    }
+
+    function cancelRecoveryMode() {
+      setRecoveryMode(false);
+      document.getElementById("authMsg").textContent = "";
+    }
+
     async function initApp() {
       document.getElementById("activeDate").value = activeDate;
       openAnalysisPreset(30, false);
       applyLanguage();
 
-      if (sb) {
-        const { data: { session } } = await sb.auth.getSession();
-        if (session && session.user) {
-          currentUser = session.user;
-          await pullFromCloud();
-          showApp();
-          return;
-        }
-        document.getElementById("gatewayView").classList.remove("hidden");
-      } else {
-        showApp();
+      if (!sb) {
+        document.getElementById("appShell").classList.add("hidden");
+        document.getElementById("gatewayView").classList.add("hidden");
+        document.getElementById("authView").classList.remove("hidden");
+        document.getElementById("authMsg").textContent = t("supabaseMissing");
+        return;
       }
+
+      sb.auth.onAuthStateChange((event) => {
+        if (event === "PASSWORD_RECOVERY") {
+          document.getElementById("appShell").classList.add("hidden");
+          document.getElementById("gatewayView").classList.add("hidden");
+          document.getElementById("authView").classList.remove("hidden");
+          setRecoveryMode(true);
+          const msg = document.getElementById("authMsg");
+          msg.style.color = "var(--primary)";
+          msg.textContent = t("recoveryActiveMsg");
+        }
+      });
+
+      const { data: { session } } = await sb.auth.getSession();
+      if (session && session.user) {
+        currentUser = session.user;
+        await pullFromCloud();
+        showApp();
+        return;
+      }
+      document.getElementById("gatewayView").classList.remove("hidden");
     }
 
     function showApp() {
+      if (!currentUser) {
+        document.getElementById("appShell").classList.add("hidden");
+        document.getElementById("authView").classList.remove("hidden");
+        return;
+      }
+      setRecoveryMode(false);
       document.getElementById("gatewayView").classList.add("hidden");
       document.getElementById("authView").classList.add("hidden");
       document.getElementById("appShell").classList.remove("hidden");
@@ -1385,37 +1496,84 @@
       applyLanguage();
     }
 
-    function continueOffline() {
-      currentUser = null;
-      showApp();
-    }
-
     async function handleLogin() {
       if (!sb) return showToast(t("supabaseMissing"));
+      const msg = document.getElementById("authMsg");
+      msg.style.color = "var(--danger)";
       const email = document.getElementById("authEmail").value.trim();
-      const password = document.getElementById("authPassword").value;
+      const password = document.getElementById("authPassword").value.trim();
+      if (!isValidDigitPassword(password)) {
+        msg.textContent = t("passwordDigitsError");
+        return;
+      }
       const { data, error } = await sb.auth.signInWithPassword({ email, password });
-      if (error) return document.getElementById("authMsg").textContent = error.message;
+      if (error) return (msg.textContent = error.message);
+
+      if (currentUser && currentUser.id !== data.user.id) {
+        clearLocalAccountCache();
+      }
       currentUser = data.user;
+      clearLocalAccountCache();
       await pullFromCloud();
       showApp();
     }
 
     async function handleSignup() {
       if (!sb) return showToast(t("supabaseMissing"));
+      const msg = document.getElementById("authMsg");
+      msg.style.color = "var(--danger)";
       const email = document.getElementById("authEmail").value.trim();
-      const password = document.getElementById("authPassword").value;
+      const password = document.getElementById("authPassword").value.trim();
+      if (!isValidDigitPassword(password)) {
+        msg.textContent = t("passwordDigitsError");
+        return;
+      }
       const { error } = await sb.auth.signUp({ email, password });
-      if (error) return document.getElementById("authMsg").textContent = error.message;
-      document.getElementById("authMsg").style.color = "var(--primary)";
-      document.getElementById("authMsg").textContent = t("accountCreated");
+      if (error) return (msg.textContent = error.message);
+      msg.style.color = "var(--primary)";
+      msg.textContent = t("accountCreated");
+    }
+
+    async function handleResetPassword() {
+      if (!sb) return showToast(t("supabaseMissing"));
+      const msg = document.getElementById("authMsg");
+      msg.style.color = "var(--danger)";
+      const email = document.getElementById("authEmail").value.trim();
+      if (!email) {
+        msg.textContent = t("enterEmailFirst");
+        return;
+      }
+      const { error } = await sb.auth.resetPasswordForEmail(email, {
+        redirectTo: window.location.origin + window.location.pathname
+      });
+      if (error) return (msg.textContent = error.message);
+      msg.style.color = "var(--primary)";
+      msg.textContent = t("resetEmailSent");
+    }
+
+    async function handleSaveNewPassword() {
+      if (!sb) return showToast(t("supabaseMissing"));
+      const msg = document.getElementById("authMsg");
+      msg.style.color = "var(--danger)";
+      const newPassword = document.getElementById("authPassword").value.trim();
+      if (!isValidDigitPassword(newPassword)) {
+        msg.textContent = t("passwordDigitsError");
+        return;
+      }
+      const { error } = await sb.auth.updateUser({ password: newPassword });
+      if (error) return (msg.textContent = error.message);
+      setRecoveryMode(false);
+      msg.style.color = "var(--primary)";
+      msg.textContent = t("passwordUpdatedMsg");
     }
 
     async function signOutOrLogin() {
-      if (currentUser && sb) {
+      if (sb) {
         await sb.auth.signOut();
-        currentUser = null;
       }
+      currentUser = null;
+      clearLocalAccountCache();
+      setRecoveryMode(false);
       updateAuthUI();
       document.getElementById("appShell").classList.add("hidden");
       document.getElementById("authView").classList.remove("hidden");
@@ -1850,18 +2008,19 @@
     }
 
     async function saveCurrentDay() {
+      if (!currentUser || !sb) {
+        showToast(t("guestMode"));
+        signOutOrLogin();
+        return;
+      }
       const day = getWorkingDay(activeDate);
       syncCashFlowsFromTransactions(day);
       const snapshot = JSON.parse(JSON.stringify(day));
       records[activeDate] = snapshot;
 
-      if (currentUser && sb) {
-        const res = await pushDayToCloud(snapshot);
-        if (!res.ok) { saveLocal(); showToast(t("cloudSaveFail", { msg: res.reason })); return; }
-        showToast(t("savedCloud"));
-      } else {
-        showToast(t("savedLocal"));
-      }
+      const res = await pushDayToCloud(snapshot);
+      if (!res.ok) { saveLocal(); showToast(t("cloudSaveFail", { msg: res.reason })); return; }
+      showToast(t("savedCloud"));
 
       delete drafts[activeDate];
       editingAmtTxId = null;
