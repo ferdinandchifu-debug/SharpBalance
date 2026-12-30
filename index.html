@@ -78,17 +78,17 @@
       gap: 8px;
       min-width: 0;
     }
-    .brand-mark {
-      width: 24px;
-      height: 24px;
-      border-radius: 7px;
-      background: var(--hero-tint);
-      border: 1px solid var(--hero-border);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--primary);
-      flex-shrink: 0;
+    .brand-stack {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .brand-sub {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--muted);
+      line-height: 1.1;
+      white-space: nowrap;
     }
     .brand {
       font-size: 18px;
@@ -111,7 +111,7 @@
     /* Sticky Terminal Transactions header */
     .tx-header-sticky {
       position: sticky;
-      top: calc(56px + env(safe-area-inset-top, 0px));
+      top: calc(64px + env(safe-area-inset-top, 0px));
       z-index: 15;
       background: var(--card);
       box-shadow: 0 6px 12px -8px rgba(11, 18, 32, 0.16);
@@ -119,6 +119,123 @@
       margin: -2px 0 6px;
       border-bottom: 1px solid var(--border);
       scroll-margin-top: 72px;
+    }
+
+    /* Gateway / Landing Screen */
+    .gateway-wrap {
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+    }
+    .gateway-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: calc(14px + env(safe-area-inset-top, 0px)) 16px 14px;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+    .gateway-hero {
+      background: var(--primary);
+      color: #ffffff;
+      padding: 28px 20px 26px;
+      text-align: center;
+    }
+    .gateway-pill {
+      display: inline-block;
+      background: #fde68a;
+      color: #0b1220;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+    .gateway-title {
+      margin: 0 0 12px;
+      font-size: 28px;
+      line-height: 1.14;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+    }
+    .gateway-title span {
+      color: #a7f3d0;
+    }
+    .gateway-copy {
+      margin: 0 auto 22px;
+      max-width: 340px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: #e2f5eb;
+    }
+    .gateway-cta {
+      width: 100%;
+      min-height: 48px;
+      border: none;
+      border-radius: 999px;
+      background: #ffffff;
+      color: var(--primary-dark);
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .gateway-checks {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      margin-top: 16px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #d1fae5;
+    }
+    .gateway-preview {
+      margin: 22px auto 0;
+      max-width: 310px;
+      background: #f0f9f4;
+      color: var(--text);
+      border-radius: 16px;
+      padding: 12px 14px;
+      text-align: left;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+    }
+    .gateway-preview-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+    .gateway-preview-sub {
+      margin-top: 4px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .gateway-footer {
+      padding: 20px 16px 28px;
+      text-align: center;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+    .gateway-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .gateway-mini {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 6px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--text);
+      background: var(--card);
     }
 
     /* Quiet reference-style 3-column summary tray with vertical dividers */
@@ -474,14 +591,55 @@
 </head>
 <body>
 
+  <!-- GATEWAY / LANDING VIEW -->
+  <div id="gatewayView" class="gateway-wrap hidden">
+    <div class="gateway-nav">
+      <div class="brand-wrap">
+        <div class="brand-stack">
+          <div class="brand">SharpBalance</div>
+          <div class="brand-sub" data-i18n="brandSub">POS cash &amp; profit ledger</div>
+        </div>
+      </div>
+      <button class="btn btn-primary btn-xs" style="min-height:36px; padding:6px 14px;" onclick="openAuthFromGateway()" data-i18n="startFree">Start Free</button>
+    </div>
+
+    <div class="gateway-hero">
+      <div class="gateway-pill" data-i18n="gwBadge">Built for POS Agents</div>
+      <h1 class="gateway-title" data-i18n-html="gwTitle">Run Your <span>POS Agent</span> Business With Zero Balance Errors</h1>
+      <p class="gateway-copy" data-i18n="gwCopy">Stop guessing your profit. Track cash-in, cash-out, deposits, withdrawals, and machine balances across all POS terminals, every single day.</p>
+      <button class="gateway-cta" onclick="openAuthFromGateway()" data-i18n="gwCta">Start for Free →</button>
+      <div class="gateway-checks">
+        <span data-i18n="gwCheck1">✓ Cash Balancing</span>
+        <span data-i18n="gwCheck2">✓ Profit Tracker</span>
+        <span data-i18n="gwCheck3">✓ Multi-Terminal Sync</span>
+      </div>
+      <div class="gateway-preview">
+        <div class="gateway-preview-top">
+          <span data-i18n="gwPreviewLabel">Total Business Money:</span>
+          <span>₦245,000</span>
+        </div>
+        <div class="gateway-preview-sub" data-i18n="gwPreviewSub">Cash: ₦145,000 &nbsp;|&nbsp; Machine: ₦100,000</div>
+      </div>
+    </div>
+
+    <div class="gateway-footer">
+      <div data-i18n="gwFooter">A POS agent's real profit is the fee earned on transactions—SharpBalance makes sure you never lose 1 Kobo.</div>
+      <div class="gateway-cards">
+        <div class="gateway-mini" data-i18n="gwMini1">Instant Cash Reconciliation</div>
+        <div class="gateway-mini" data-i18n="gwMini2">Daily Profit Calculator</div>
+        <div class="gateway-mini" data-i18n="gwMini3">Cloud Sync &amp; Offline Mode</div>
+      </div>
+    </div>
+  </div>
+
   <!-- AUTH VIEW -->
   <div id="authView" class="auth-wrap hidden">
     <div class="card">
       <div class="brand-wrap" style="margin-bottom:4px;">
-        <span class="brand-mark" aria-hidden="true">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l6-6 4 4 6-6"/><path d="M16 9h4v4"/></svg>
-        </span>
-        <div class="brand" style="font-size:22px;">SharpBalance</div>
+        <div class="brand-stack">
+          <div class="brand" style="font-size:22px;">SharpBalance</div>
+          <div class="brand-sub" data-i18n="brandSub">POS cash &amp; profit ledger</div>
+        </div>
       </div>
       <div class="muted" style="margin-bottom:16px;" data-i18n="authSubtitle">Sign in to sync your POS records across devices.</div>
       <div class="field">
@@ -504,10 +662,10 @@
     <div class="topbar">
       <div class="topbar-inner">
         <div class="brand-wrap">
-          <span class="brand-mark" aria-hidden="true">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l6-6 4 4 6-6"/><path d="M16 9h4v4"/></svg>
-          </span>
-          <div class="brand">SharpBalance</div>
+          <div class="brand-stack">
+            <div class="brand">SharpBalance</div>
+            <div class="brand-sub" data-i18n="brandSub">POS cash &amp; profit ledger</div>
+          </div>
         </div>
         <div class="status-pill" id="syncBadge">Local Mode</div>
       </div>
@@ -857,6 +1015,21 @@
     // === 2. LOCALIZATION ===
     const I18N = {
       en: {
+        brandSub: "POS cash & profit ledger",
+        startFree: "Start Free",
+        gwBadge: "Built for POS Agents",
+        gwTitle: "Run Your <span>POS Agent</span> Business With Zero Balance Errors",
+        gwCopy: "Stop guessing your profit. Track cash-in, cash-out, deposits, withdrawals, and machine balances across all POS terminals, every single day.",
+        gwCta: "Start for Free →",
+        gwCheck1: "✓ Cash Balancing",
+        gwCheck2: "✓ Profit Tracker",
+        gwCheck3: "✓ Multi-Terminal Sync",
+        gwPreviewLabel: "Total Business Money:",
+        gwPreviewSub: "Cash: ₦145,000  |  Machine: ₦100,000",
+        gwFooter: "A POS agent's real profit is the fee earned on transactions—SharpBalance makes sure you never lose 1 Kobo.",
+        gwMini1: "Instant Cash Reconciliation",
+        gwMini2: "Daily Profit Calculator",
+        gwMini3: "Cloud Sync & Offline Mode",
         navHome: "Home", navBalance: "Balance", navProfit: "Profit", navAnalysis: "Analysis", navSettings: "Settings",
         localMode: "Local Mode", cloudSynced: "Cloud Synced",
         guestMode: "Not signed in (local mode)", guestSub: "Guest / Offline mode (tap to sign in)",
@@ -909,6 +1082,21 @@
         cloudPullFail: "Cloud pull failed: {msg}", cloudSaveFail: "Cloud sync failed: {msg}", supabaseMissing: "Supabase key missing."
       },
       ha: {
+        brandSub: "Littafin kuɗi da ribar POS",
+        startFree: "Fara Kyauta",
+        gwBadge: "An gina don Wakilan POS",
+        gwTitle: "Gudanar da Kasuwancin <span>POS</span> ɗinka Ba Tare da Kuskure ba",
+        gwCopy: "Daina hasashen ribarka. Bi diddigin kuɗin shiga, fita, ajiya, cira, da kuɗin na'ura a kowace rana.",
+        gwCta: "Fara Kyauta →",
+        gwCheck1: "✓ Daidaita Kuɗi",
+        gwCheck2: "✓ Lissafin Riba",
+        gwCheck3: "✓ Haɗa Na'urori",
+        gwPreviewLabel: "Jimillar Kuɗin Kasuwanci:",
+        gwPreviewSub: "Hannu: ₦145,000  |  Na'ura: ₦100,000",
+        gwFooter: "Ainihin ribar wakilin POS ita ce cajin ma'amala—SharpBalance yana tabbatar ba ka rasa ko kwabo ɗaya ba.",
+        gwMini1: "Daidaita Kuɗi Nan Take",
+        gwMini2: "Lissafin Ribar Yau",
+        gwMini3: "Girgije da Yanayin Offline",
         navHome: "Gida", navBalance: "Daidaita", navProfit: "Riba", navAnalysis: "Nazari", navSettings: "Saituna",
         localMode: "Yanayin Wayar", cloudSynced: "An Yi Sync",
         guestMode: "Ba a shiga ba (yanayin waya)", guestSub: "Baƙo / Babu intanet (danna don shiga)",
@@ -961,6 +1149,21 @@
         cloudPullFail: "An kasa jawo bayanai: {msg}", cloudSaveFail: "Sync ya gaza: {msg}", supabaseMissing: "Babu maɓallin Supabase."
       },
       fr: {
+        brandSub: "Journal de caisse et profit POS",
+        startFree: "Commencer",
+        gwBadge: "Conçu pour les agents POS",
+        gwTitle: "Gérez Votre Activité <span>POS</span> Sans Erreur de Solde",
+        gwCopy: "Arrêtez de deviner vos profits. Suivez les entrées, sorties, dépôts, retraits et soldes terminal chaque jour.",
+        gwCta: "Commencer gratuitement →",
+        gwCheck1: "✓ Équilibrage caisse",
+        gwCheck2: "✓ Suivi des profits",
+        gwCheck3: "✓ Multi-terminaux",
+        gwPreviewLabel: "Argent total de l'entreprise :",
+        gwPreviewSub: "Espèces : ₦145,000  |  Terminal : ₦100,000",
+        gwFooter: "Le vrai profit d'un agent POS vient des frais de transaction—SharpBalance vous évite de perdre 1 Kobo.",
+        gwMini1: "Réconciliation instantanée",
+        gwMini2: "Calculateur journalier",
+        gwMini3: "Cloud et mode hors ligne",
         navHome: "Accueil", navBalance: "Solde", navProfit: "Profit", navAnalysis: "Analyse", navSettings: "Paramètres",
         localMode: "Mode local", cloudSynced: "Cloud synchronisé",
         guestMode: "Non connecté (mode local)", guestSub: "Mode invité / Hors ligne (toucher pour connecter)",
@@ -1035,6 +1238,12 @@
         const key = el.dataset.i18n;
         if (I18N[currentLang]?.[key] || I18N.en[key]) {
           el.textContent = t(key);
+        }
+      });
+      document.querySelectorAll("[data-i18n-html]").forEach(el => {
+        const key = el.dataset.i18nHtml;
+        if (I18N[currentLang]?.[key] || I18N.en[key]) {
+          el.innerHTML = t(key);
         }
       });
       document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
@@ -1144,6 +1353,11 @@
     }
 
     // === 4. AUTH ===
+    function openAuthFromGateway() {
+      document.getElementById("gatewayView").classList.add("hidden");
+      document.getElementById("authView").classList.remove("hidden");
+    }
+
     async function initApp() {
       document.getElementById("activeDate").value = activeDate;
       openAnalysisPreset(30, false);
@@ -1157,13 +1371,14 @@
           showApp();
           return;
         }
-        document.getElementById("authView").classList.remove("hidden");
+        document.getElementById("gatewayView").classList.remove("hidden");
       } else {
         showApp();
       }
     }
 
     function showApp() {
+      document.getElementById("gatewayView").classList.add("hidden");
       document.getElementById("authView").classList.add("hidden");
       document.getElementById("appShell").classList.remove("hidden");
       loadDayIntoUI(activeDate);
