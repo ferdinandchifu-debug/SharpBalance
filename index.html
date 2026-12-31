@@ -371,7 +371,7 @@
           <span data-i18n="gwPreviewLabel">Total Business Money:</span>
           <span>₦245,000</span>
         </div>
-        <div class="gateway-preview-sub" data-i18n="gwPreviewSub">Cash: ₦145,000 &nbsp;|&nbsp; Machine: ₦100,000</div>
+        <div class="gateway-preview-sub" data-i18n="gwPreviewSub">Cash: ₦145,000  |  Machine: ₦100,000</div>
       </div>
     </div>
 
@@ -672,7 +672,7 @@
           </div>
 
           <!-- Subscription & Billing -->
-          <div class="settings-row" onclick="openPaywallModal()">
+          <div class="settings-row" onclick="openSubscriptionMenu()">
             <span class="settings-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
                 <rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/>
@@ -803,13 +803,13 @@
         Your 1-month free trial has ended (or this device already used its trial). Choose a ₦500 payment option to unlock Balance Cash &amp; Profit Calc.
       </div>
 
-      <button class="btn btn-primary" onclick="startPaystackCheckout('subscription')">
+      <button class="btn btn-primary" id="btnPaystackSub" onclick="startPaystackCheckout('subscription')">
         Subscribe — ₦500/month (Auto-Renew)
       </button>
-      <button class="btn btn-outline" style="margin-top:8px;" onclick="startPaystackCheckout('one_time')">
+      <button class="btn btn-outline" id="btnPaystackOnce" style="margin-top:8px;" onclick="startPaystackCheckout('one_time')">
         Pay ₦500 Once (1 Month Access)
       </button>
-      <button class="btn btn-send-tonal" style="margin-top:8px;" onclick="recheckSubscription()">
+      <button class="btn btn-send-tonal" id="btnRefreshAccess" style="margin-top:8px;" onclick="recheckSubscription()">
         I Just Paid — Refresh Access
       </button>
       <button class="btn" style="margin-top:8px; background:var(--surface-subtle); color:var(--text);" onclick="closePaywallModal()">
@@ -1145,8 +1145,65 @@
       }
     }
 
-    function openPaywallModal(customReason) {
+    function formatDateShort(iso) {
+      if (!iso) return "Active";
+      const d = new Date(iso);
+      if (Number.isNaN(d.getTime())) return String(iso).slice(0, 10);
+      return d.toLocaleDateString("en-NG", { year: "numeric", month: "short", day: "numeric" });
+    }
+
+    function setModalCheckoutVisibility(showCheckout, refreshLabel) {
+      const subBtn = document.getElementById("btnPaystackSub");
+      const onceBtn = document.getElementById("btnPaystackOnce");
+      const refreshBtn = document.getElementById("btnRefreshAccess");
+      if (subBtn) subBtn.classList.toggle("hidden", !showCheckout);
+      if (onceBtn) onceBtn.classList.toggle("hidden", !showCheckout);
+      if (refreshBtn && refreshLabel) refreshBtn.textContent = refreshLabel;
+    }
+
+    function openSubscriptionMenu() {
+      const titleEl = document.getElementById("paywallTitle");
       const reasonEl = document.getElementById("paywallReason");
+
+      if (!currentUser) {
+        if (titleEl) titleEl.textContent = "Sign In Required";
+        if (reasonEl) reasonEl.textContent = "Sign in to view your subscription or trial status.";
+        setModalCheckoutVisibility(false, "Refresh Status");
+        document.getElementById("paywallModal").classList.remove("hidden");
+        return;
+      }
+
+      if (subscriptionInfo.status === "active" && subscriptionInfo.allowed) {
+        const validUntil = subscriptionInfo.periodEnd
+          ? formatDateShort(subscriptionInfo.periodEnd)
+          : (subscriptionInfo.trialEndsAt ? formatDateShort(subscriptionInfo.trialEndsAt) : "Active");
+        if (titleEl) titleEl.textContent = "Subscription Details";
+        if (reasonEl) {
+          reasonEl.textContent = `Status: Active (₦500/month). Calculators are unlocked. Current access valid until ${validUntil}.`;
+        }
+        setModalCheckoutVisibility(false, "Refresh Status");
+        document.getElementById("paywallModal").classList.remove("hidden");
+        return;
+      }
+
+      if (subscriptionInfo.status === "trialing" && subscriptionInfo.allowed) {
+        const trialEnd = formatDateShort(subscriptionInfo.trialEndsAt);
+        if (titleEl) titleEl.textContent = "Free Trial Active";
+        if (reasonEl) {
+          reasonEl.textContent = `Your 1-month free trial is active until ${trialEnd}. You can also subscribe early below.`;
+        }
+        setModalCheckoutVisibility(true, "Refresh Status");
+        document.getElementById("paywallModal").classList.remove("hidden");
+        return;
+      }
+
+      openPaywallModal();
+    }
+
+    function openPaywallModal(customReason) {
+      const titleEl = document.getElementById("paywallTitle");
+      const reasonEl = document.getElementById("paywallReason");
+      if (titleEl) titleEl.textContent = "Unlock POS Calculators";
       if (reasonEl) {
         reasonEl.textContent = customReason || (
           subscriptionInfo.reason === "device_already_used_trial"
@@ -1154,6 +1211,7 @@
             : "Your 1-month free trial has ended. Pay ₦500 once (1 month) or subscribe monthly to unlock Balance Cash & Profit Calc."
         );
       }
+      setModalCheckoutVisibility(true, "I Just Paid — Refresh Access");
       document.getElementById("paywallModal").classList.remove("hidden");
     }
 
