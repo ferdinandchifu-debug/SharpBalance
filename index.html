@@ -72,40 +72,83 @@
       justify-content: space-between;
       gap: 8px;
     }
-    .brand-wrap {
+    .brand-wrap { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .brand-stack { display: flex; flex-direction: column; min-width: 0; }
+    .brand-sub { font-size: 10.5px; font-weight: 600; color: var(--muted); line-height: 1.1; white-space: nowrap; }
+    .brand { font-size: 18px; font-weight: 800; color: var(--primary); letter-spacing: -0.03em; line-height: 1.1; }
+    .status-pill {
+      font-size: 11px; font-weight: 700; padding: 5px 11px; border-radius: 999px;
+      background: var(--hero-tint); color: var(--primary-dark); border: 1px solid var(--hero-border); white-space: nowrap;
+    }
+
+    /* Trial & Lock Banners */
+    .trial-notice {
+      background: var(--hero-tint);
+      border: 1px solid var(--hero-border);
+      color: var(--primary-dark);
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.4;
+      margin-bottom: 12px;
+    }
+    .lock-banner {
       display: flex;
       align-items: center;
-      gap: 8px;
-      min-width: 0;
-    }
-    .brand-stack {
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-    }
-    .brand-sub {
-      font-size: 10.5px;
-      font-weight: 600;
-      color: var(--muted);
-      line-height: 1.1;
-      white-space: nowrap;
-    }
-    .brand {
-      font-size: 18px;
-      font-weight: 800;
-      color: var(--primary);
-      letter-spacing: -0.03em;
-      line-height: 1.1;
-    }
-    .status-pill {
-      font-size: 11px;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn);
+      border-radius: 16px;
+      padding: 11px 13px;
+      margin-bottom: 12px;
+      font-size: 12.5px;
       font-weight: 700;
-      padding: 5px 11px;
+    }
+    .calc-locked {
+      position: relative;
+      opacity: 0.72;
+    }
+    .calc-locked::after {
+      content: "🔒 Locked — Tap to Pay";
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--warn);
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      padding: 2px 8px;
       border-radius: 999px;
-      background: var(--hero-tint);
-      color: var(--primary-dark);
-      border: 1px solid var(--hero-border);
-      white-space: nowrap;
+    }
+    .nav-btn.is-locked::after {
+      content: "🔒";
+      font-size: 10px;
+      line-height: 1;
+      margin-top: -1px;
+    }
+
+    /* Payment Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 18, 32, 0.56);
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: 0 20px 44px rgba(11, 18, 32, 0.25);
     }
 
     /* Sticky Terminal Transactions header */
@@ -122,233 +165,55 @@
     }
 
     /* Gateway / Landing Screen */
-    .gateway-wrap {
-      max-width: 480px;
-      margin: 0 auto;
-      min-height: 100vh;
-      background: var(--bg);
-      display: flex;
-      flex-direction: column;
-    }
-    .gateway-nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: calc(14px + env(safe-area-inset-top, 0px)) 16px 14px;
-      background: var(--bg);
-      border-bottom: 1px solid var(--border);
-    }
-    .gateway-hero {
-      background: var(--primary);
-      color: #ffffff;
-      padding: 28px 20px 26px;
-      text-align: center;
-    }
-    .gateway-pill {
-      display: inline-block;
-      background: #fde68a;
-      color: #0b1220;
-      font-size: 12px;
-      font-weight: 800;
-      padding: 6px 14px;
-      border-radius: 999px;
-      margin-bottom: 16px;
-    }
-    .gateway-title {
-      margin: 0 0 12px;
-      font-size: 28px;
-      line-height: 1.14;
-      font-weight: 900;
-      letter-spacing: -0.03em;
-    }
-    .gateway-title span {
-      color: #a7f3d0;
-    }
-    .gateway-copy {
-      margin: 0 auto 22px;
-      max-width: 340px;
-      font-size: 13.5px;
-      line-height: 1.5;
-      color: #e2f5eb;
-    }
-    .gateway-cta {
-      width: 100%;
-      min-height: 48px;
-      border: none;
-      border-radius: 999px;
-      background: #ffffff;
-      color: var(--primary-dark);
-      font-size: 15px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .gateway-checks {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 10px 14px;
-      margin-top: 16px;
-      font-size: 11.5px;
-      font-weight: 600;
-      color: #d1fae5;
-    }
-    .gateway-preview {
-      margin: 22px auto 0;
-      max-width: 310px;
-      background: #f0f9f4;
-      color: var(--text);
-      border-radius: 16px;
-      padding: 12px 14px;
-      text-align: left;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
-    }
-    .gateway-preview-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      font-size: 13px;
-      font-weight: 800;
-      color: var(--primary-dark);
-    }
-    .gateway-preview-sub {
-      margin-top: 4px;
-      font-size: 11.5px;
-      color: var(--muted);
-    }
-    .gateway-footer {
-      padding: 20px 16px 28px;
-      text-align: center;
-      font-size: 12.5px;
-      line-height: 1.5;
-      color: var(--muted);
-    }
-    .gateway-cards {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-top: 14px;
-    }
-    .gateway-mini {
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px 6px;
-      font-size: 11.5px;
-      font-weight: 800;
-      color: var(--text);
-      background: var(--card);
-    }
+    .gateway-wrap { max-width: 480px; margin: 0 auto; min-height: 100vh; background: var(--bg); display: flex; flex-direction: column; }
+    .gateway-nav { display: flex; align-items: center; justify-content: space-between; padding: calc(14px + env(safe-area-inset-top, 0px)) 16px 14px; background: var(--bg); border-bottom: 1px solid var(--border); }
+    .gateway-hero { background: var(--primary); color: #ffffff; padding: 28px 20px 26px; text-align: center; }
+    .gateway-pill { display: inline-block; background: #fde68a; color: #0b1220; font-size: 12px; font-weight: 800; padding: 6px 14px; border-radius: 999px; margin-bottom: 16px; }
+    .gateway-title { margin: 0 0 12px; font-size: 28px; line-height: 1.14; font-weight: 900; letter-spacing: -0.03em; }
+    .gateway-title span { color: #a7f3d0; }
+    .gateway-copy { margin: 0 auto 22px; max-width: 340px; font-size: 13.5px; line-height: 1.5; color: #e2f5eb; }
+    .gateway-cta { width: 100%; min-height: 48px; border: none; border-radius: 999px; background: #ffffff; color: var(--primary-dark); font-size: 15px; font-weight: 800; cursor: pointer; }
+    .gateway-checks { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px 14px; margin-top: 16px; font-size: 11.5px; font-weight: 600; color: #d1fae5; }
+    .gateway-preview { margin: 22px auto 0; max-width: 310px; background: #f0f9f4; color: var(--text); border-radius: 16px; padding: 12px 14px; text-align: left; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22); }
+    .gateway-preview-top { display: flex; justify-content: space-between; align-items: baseline; font-size: 13px; font-weight: 800; color: var(--primary-dark); }
+    .gateway-preview-sub { margin-top: 4px; font-size: 11.5px; color: var(--muted); }
+    .gateway-footer { padding: 20px 16px 28px; text-align: center; font-size: 12.5px; line-height: 1.5; color: var(--muted); }
+    .gateway-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
+    .gateway-mini { border: 1px solid var(--border); border-radius: 14px; padding: 12px 6px; font-size: 11.5px; font-weight: 800; color: var(--text); background: var(--card); }
 
     /* Quiet reference-style 3-column summary tray with vertical dividers */
-    .count-strip {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 8px 0;
-      margin-top: 8px;
-    }
-    .count-chip {
-      text-align: center;
-      font-size: 11px;
-      color: var(--muted);
-      font-weight: 600;
-      padding: 0 6px;
-      border-right: 1px solid var(--border);
-    }
+    .count-strip { display: grid; grid-template-columns: repeat(3, 1fr); background: var(--surface-subtle); border: 1px solid var(--border); border-radius: 14px; padding: 8px 0; margin-top: 8px; }
+    .count-chip { text-align: center; font-size: 11px; color: var(--muted); font-weight: 600; padding: 0 6px; border-right: 1px solid var(--border); }
     .count-chip:last-child { border-right: none; }
-    .count-chip strong {
-      display: block;
-      font-size: 17px;
-      font-weight: 900;
-      margin-top: 2px;
-      color: var(--text);
-      letter-spacing: -0.02em;
-    }
+    .count-chip strong { display: block; font-size: 17px; font-weight: 900; margin-top: 2px; color: var(--text); letter-spacing: -0.02em; }
     .count-chip.send strong { color: var(--send); }
     .count-chip.withdraw strong { color: var(--withdraw); }
 
     /* Cards */
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 14px;
-      margin-bottom: 12px;
-    }
-    .hero-card {
-      background: var(--hero-tint);
-      color: var(--text);
-      border: 1px solid var(--hero-border);
-      border-radius: 24px;
-    }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 14px; margin-bottom: 12px; }
+    .hero-card { background: var(--hero-tint); color: var(--text); border: 1px solid var(--hero-border); border-radius: 24px; }
     .hero-label { font-size: 13px; color: var(--muted); font-weight: 600; }
-    .hero-amount {
-      font-size: 32px;
-      font-weight: 900;
-      margin: 4px 0;
-      letter-spacing: -0.03em;
-      color: var(--primary-dark);
-    }
+    .hero-amount { font-size: 32px; font-weight: 900; margin: 4px 0; letter-spacing: -0.03em; color: var(--primary-dark); }
     .hero-sub { font-size: 12px; color: var(--muted); }
-    .badge-light {
-      display: inline-block;
-      margin-top: 10px;
-      padding: 5px 12px;
-      border-radius: 999px;
-      background: var(--primary);
-      color: #ffffff;
-      font-size: 12px;
-      font-weight: 700;
-    }
+    .badge-light { display: inline-block; margin-top: 10px; padding: 5px 12px; border-radius: 999px; background: var(--primary); color: #ffffff; font-size: 12px; font-weight: 700; }
 
     /* Grids & Pills */
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .grid-4 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .grid-tier { display: grid; grid-template-columns: 1.45fr 1fr 1fr; gap: 6px; }
-    .pill-row {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 4px;
-      margin-bottom: 10px;
-      scrollbar-width: none;
-    }
+    .pill-row { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 10px; scrollbar-width: none; }
     .pill-row::-webkit-scrollbar { display: none; }
-    .pill {
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      min-height: 36px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      white-space: nowrap;
-      cursor: pointer;
-      touch-action: manipulation;
-    }
+    .pill { border: 1px solid var(--border); background: var(--card); color: var(--text); min-height: 36px; padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap; cursor: pointer; touch-action: manipulation; }
     .pill.active { background: var(--primary); color: #ffffff; border-color: var(--primary); }
 
     /* Inputs & Buttons */
     label { display: block; font-size: 11px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
     input[type="number"], input[type="text"], input[type="email"], input[type="password"], input[type="date"], select {
-      width: 100%;
-      min-height: 44px;
-      padding: 9px 12px;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      font-size: 16px;
-      background: var(--card);
-      color: var(--text);
-      font-variant-numeric: tabular-nums;
+      width: 100%; min-height: 44px; padding: 9px 12px; border: 1px solid var(--border); border-radius: 14px;
+      font-size: 16px; background: var(--card); color: var(--text); font-variant-numeric: tabular-nums;
     }
-    input:focus, select:focus {
-      outline: none;
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(6, 78, 49, 0.14);
-    }
+    input:focus, select:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(6, 78, 49, 0.14); }
     input.amt-input { color: var(--amt-blue); font-weight: 800; }
     input.amt-send { color: var(--send); font-weight: 800; }
     input.amt-withdrawal { color: var(--withdraw); font-weight: 800; }
@@ -357,18 +222,7 @@
     input:disabled { background: var(--surface-subtle); color: var(--muted); box-shadow: none; }
     .field { margin-bottom: 10px; }
 
-    .btn {
-      width: 100%;
-      min-height: 44px;
-      padding: 11px 16px;
-      border: 1px solid transparent;
-      border-radius: 999px;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      letter-spacing: -0.01em;
-      touch-action: manipulation;
-    }
+    .btn { width: 100%; min-height: 44px; padding: 11px 16px; border: 1px solid transparent; border-radius: 999px; font-size: 14px; font-weight: 700; cursor: pointer; letter-spacing: -0.01em; touch-action: manipulation; }
     .btn:active { transform: scale(0.98); }
     .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
 
@@ -376,7 +230,6 @@
     .btn-primary:hover { background: var(--primary-dark); }
     .btn-outline { background: var(--card); color: var(--primary); border-color: var(--hero-border); }
     .btn-danger { background: var(--danger-bg); color: var(--danger); border-color: var(--danger-border); }
-
     .btn-send-tonal { background: var(--send-bg); color: var(--send); border-color: var(--send-border); }
     .btn-withdraw-tonal { background: var(--withdraw-bg); color: var(--withdraw); border-color: var(--withdraw-border); }
     .btn-amber-tonal { background: var(--warn-bg); color: var(--warn); border-color: var(--warn-border); }
@@ -386,46 +239,26 @@
     .btn-xs { min-height: 32px; padding: 5px 12px; font-size: 12px; width: auto; border-radius: 999px; }
 
     .quick-btn {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 13px 6px;
-      min-height: 74px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      text-align: center;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text);
-      cursor: pointer;
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 13px 6px; min-height: 74px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+      text-align: center; font-size: 12px; font-weight: 700; color: var(--text); cursor: pointer;
     }
     .quick-btn svg { width: 20px; height: 20px; color: var(--primary); }
 
     /* Home tab polish */
     #tab-home .pill-row { gap: 7px; margin-bottom: 12px; }
-    #tab-home .hero-card {
-      position: relative;
-      overflow: hidden;
-      padding: 18px 18px 16px;
-      background: linear-gradient(155deg, #e3f2e8 0%, var(--hero-tint) 60%, #cbe5d6 100%);
-      box-shadow: 0 10px 24px -18px rgba(6, 78, 49, 0.55);
-    }
+    #tab-home .hero-card { position: relative; overflow: hidden; padding: 18px 18px 16px; background: linear-gradient(155deg, #e3f2e8 0%, var(--hero-tint) 60%, #cbe5d6 100%); box-shadow: 0 10px 24px -18px rgba(6, 78, 49, 0.55); }
     #tab-home .hero-amount { font-size: 35px; line-height: 1.06; margin: 6px 0 5px; }
     #tab-home .badge-light { margin-top: 12px; padding: 6px 13px; box-shadow: 0 2px 6px rgba(3, 53, 32, 0.16); }
     #tab-home .grid-2 .card { padding: 13px 14px; border-radius: 18px; background: var(--surface-subtle); border-color: var(--border); }
     #tab-home .grid-2 .card .bold { font-size: 19px !important; letter-spacing: -0.025em; color: var(--text); }
-    #tab-home .quick-btn { border-radius: 18px; padding: 13px 6px; background: var(--card); border-color: var(--border); box-shadow: 0 1px 2px rgba(11, 18, 32, 0.04); transition: transform 0.12s ease, border-color 0.12s ease, background-color 0.12s ease; }
-    #tab-home .quick-btn:hover { border-color: var(--hero-border); background: #f8fbf9; }
-    #tab-home .quick-btn:active { transform: scale(0.97); background: var(--hero-tint); }
+    #tab-home .quick-btn { border-radius: 18px; padding: 13px 6px; background: var(--card); border-color: var(--border); box-shadow: 0 1px 2px rgba(11, 18, 32, 0.04); }
     #tab-home .quick-btn svg { width: 21px; height: 21px; stroke-width: 2.2; }
     #tab-home .card:last-child { padding: 14px 14px 10px; }
     #homeRecentList .stat-row { padding: 10px 2px; }
     #homeRecentList .stat-row > span:last-child { font-size: 13.5px; font-weight: 800; white-space: nowrap; }
 
-    /* Sharp Compact Ledger Rows */
+    /* Ledger rows */
     .tx-row { display: flex; align-items: center; gap: 8px; padding: 11px 2px; border-bottom: 1px solid var(--border); background: transparent; }
     .tx-row:last-child { border-bottom: none; }
     .tx-badge { width: 38px; height: 38px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
@@ -443,13 +276,10 @@
     .tx-inline-wrap.is-fee { width: 64px; }
     .tx-inline-wrap.is-note { width: 84px; }
     .tx-inline-caption { display: block; width: 100%; font-size: 9.5px; font-weight: 700; line-height: 1.1; letter-spacing: 0.02em; color: var(--muted); text-align: center; margin-bottom: 2px; white-space: nowrap; }
-    .tx-row .tx-fee-box,
-    .tx-row .tx-note-box { width: 100% !important; min-width: 0 !important; min-height: 30px !important; height: 30px !important; padding: 2px 6px !important; border-radius: 9px !important; border: 1px solid var(--border); background: var(--surface-subtle); font-size: 12px !important; font-weight: 700 !important; color: var(--text); }
+    .tx-row .tx-fee-box, .tx-row .tx-note-box { width: 100% !important; min-width: 0 !important; min-height: 30px !important; height: 30px !important; padding: 2px 6px !important; border-radius: 9px !important; border: 1px solid var(--border); background: var(--surface-subtle); font-size: 12px !important; font-weight: 700 !important; color: var(--text); }
     .tx-row .tx-fee-box { font-weight: 800 !important; text-align: center; }
     .tx-row .tx-fee-box.is-send { color: var(--send); border-color: var(--send-border); }
     .tx-row .tx-fee-box.is-withdrawal { color: var(--withdraw); border-color: var(--withdraw-border); }
-    .tx-row .tx-fee-box:focus,
-    .tx-row .tx-note-box:focus { background: var(--card); border-color: var(--primary); }
 
     .tx-sub-line { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; margin-top: 3px; font-size: 11.5px; font-weight: 600; color: var(--muted); line-height: 1.25; }
     .skip-inline { display: inline-flex; align-items: center; gap: 4px; margin: 0; font-size: 11.5px; font-weight: 700; color: var(--text); cursor: pointer; touch-action: manipulation; }
@@ -460,9 +290,7 @@
     .tx-amt-btn { background: none; border: none; padding: 0; margin: 0; text-align: right; font-size: 16px; font-weight: 900; letter-spacing: -0.025em; line-height: 1.12; cursor: pointer; display: block; width: 100%; touch-action: manipulation; }
     .tx-amt-input { width: 98px; min-height: 36px; height: 36px; padding: 3px 8px; border-radius: 10px; border: 1.5px solid var(--primary); background: var(--card); font-size: 15px; font-weight: 800; text-align: right; }
     .tx-cash-sub { font-size: 11.5px; font-weight: 800; margin-top: 2px; line-height: 1.15; }
-
     .tx-remove { background: none; border: none; color: var(--muted); font-size: 16px; font-weight: 700; line-height: 1; min-width: 24px; min-height: 36px; border-radius: 999px; cursor: pointer; touch-action: manipulation; }
-    .tx-remove:active { background: var(--danger-bg); color: var(--danger); }
 
     .tx-type { font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 999px; }
     .tx-send { background: var(--send-bg); color: var(--send); }
@@ -476,127 +304,42 @@
     .amt-added { color: var(--warn); font-weight: 900; }
     .amt-removed { color: var(--removed); font-weight: 900; }
 
-    /* Mode Banner */
     .mode-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 14px; border-radius: 16px; margin-bottom: 10px; font-size: 12px; font-weight: 700; background: var(--hero-tint); color: var(--primary-dark); border: 1px solid var(--hero-border); }
-
-    /* Variance banners */
     .banner { padding: 11px 14px; border-radius: 14px; font-weight: 700; font-size: 13px; text-align: center; margin-top: 10px; border: 1px solid transparent; }
     .banner-ok { background: var(--send-bg); color: var(--send); border-color: var(--send-border); }
     .banner-bad { background: var(--danger-bg); color: var(--danger); border-color: var(--danger-border); }
     .banner-warn { background: var(--warn-bg); color: var(--warn); border-color: var(--warn-border); }
 
-    /* Rows */
     .stat-row { display: flex; justify-content: space-between; align-items: center; padding: 11px 2px; border-bottom: 1px solid var(--border); font-size: 13.5px; gap: 8px; }
     .stat-row:last-child { border-bottom: none; }
     .history-meta { font-size: 11.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .muted { color: var(--muted); font-size: 12px; }
     .bold { font-weight: 700; }
 
-    /* Mockup-inspired Settings list */
     .settings-card { padding: 6px 14px; }
-    .settings-row {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 13px 2px;
-      border-bottom: 1px solid var(--border);
-      text-decoration: none;
-      color: inherit;
-      cursor: pointer;
-      transition: background-color 0.14s ease;
-    }
+    .settings-row { display: flex; align-items: center; gap: 12px; padding: 13px 2px; border-bottom: 1px solid var(--border); text-decoration: none; color: inherit; cursor: pointer; }
     .settings-row:last-child { border-bottom: none; }
-    .settings-row:active { background: var(--surface-subtle); border-radius: 12px; }
-    .settings-avatar {
-      width: 44px;
-      height: 44px;
-      border-radius: 999px;
-      background: var(--hero-tint);
-      color: var(--primary);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
+    .settings-avatar { width: 44px; height: 44px; border-radius: 999px; background: var(--hero-tint); color: var(--primary); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
     .settings-avatar svg { width: 22px; height: 22px; stroke-width: 2; }
-    .settings-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: var(--surface-subtle);
-      color: var(--primary);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
+    .settings-icon { width: 34px; height: 34px; border-radius: 10px; background: var(--surface-subtle); color: var(--primary); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
     .settings-icon.is-whatsapp { background: #e7f8ef; color: #16a34a; }
     .settings-icon svg { width: 18px; height: 18px; stroke-width: 2.1; }
     .settings-meta { flex: 1; min-width: 0; }
-    .settings-title {
-      font-size: 14.5px;
-      font-weight: 700;
-      color: var(--text);
-      line-height: 1.25;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .settings-sub {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 2px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .settings-chevron {
-      color: #94a3b8;
-      font-size: 20px;
-      line-height: 1;
-      flex-shrink: 0;
-      transition: transform 0.16s ease;
-    }
-    .settings-row[aria-expanded="true"] .settings-chevron { transform: rotate(90deg); }
-    .settings-select {
-      width: auto !important;
-      min-height: 34px !important;
-      padding: 4px 12px !important;
-      border-radius: 999px !important;
-      background: var(--surface-subtle) !important;
-      font-size: 13px !important;
-      font-weight: 700 !important;
-      flex-shrink: 0;
-    }
-    .settings-drawer {
-      padding: 10px 2px 12px 46px;
-      border-bottom: 1px solid var(--border);
-      font-size: 12.5px;
-      line-height: 1.55;
-      color: var(--muted);
-    }
+    .settings-title { font-size: 14.5px; font-weight: 700; color: var(--text); line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .settings-sub { font-size: 12px; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .settings-chevron { color: #94a3b8; font-size: 20px; line-height: 1; flex-shrink: 0; }
+    .settings-select { width: auto !important; min-height: 34px !important; padding: 4px 12px !important; border-radius: 999px !important; background: var(--surface-subtle) !important; font-size: 13px !important; font-weight: 700 !important; flex-shrink: 0; }
+    .settings-drawer { padding: 10px 2px 12px 46px; border-bottom: 1px solid var(--border); font-size: 12.5px; line-height: 1.55; color: var(--muted); }
 
-    /* Toast */
-    .toast { position: fixed; left: 50%; bottom: calc(84px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); background: var(--text); color: #ffffff; padding: 10px 16px; border-radius: 999px; font-size: 13px; font-weight: 600; z-index: 50; max-width: 90vw; text-align: center; }
+    .toast { position: fixed; left: 50%; bottom: calc(84px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); background: var(--text); color: #ffffff; padding: 10px 16px; border-radius: 999px; font-size: 13px; font-weight: 600; z-index: 70; max-width: 90vw; text-align: center; }
 
-    /* Bottom Nav */
     .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: var(--bg); border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 7px 6px calc(10px + env(safe-area-inset-bottom, 0px)); z-index: 30; }
-    .nav-btn { background: none; border: none; color: var(--muted); font-size: 11px; font-weight: 700; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 44px; cursor: pointer; padding: 5px 10px; border-radius: 999px; touch-action: manipulation; }
+    .nav-btn { background: none; border: none; color: var(--muted); font-size: 11px; font-weight: 700; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 44px; cursor: pointer; padding: 5px 10px; border-radius: 999px; touch-action: manipulation; }
     .nav-btn svg { width: 20px; height: 20px; stroke-width: 2; }
     .nav-btn.active { color: var(--primary); background: var(--hero-tint); }
 
-    /* Auth Screen */
     .auth-wrap { max-width: 400px; margin: 40px auto; padding: 16px; }
-    .link-btn {
-      background: none;
-      border: none;
-      color: var(--primary);
-      font-size: 13px;
-      font-weight: 700;
-      padding: 6px 4px;
-      cursor: pointer;
-      text-decoration: underline;
-    }
+    .link-btn { background: none; border: none; color: var(--primary); font-size: 13px; font-weight: 700; padding: 6px 4px; cursor: pointer; text-decoration: underline; }
   </style>
 </head>
 <body>
@@ -651,7 +394,10 @@
           <div class="brand-sub" data-i18n="brandSub">POS Accounting</div>
         </div>
       </div>
-      <div class="muted" id="authSubtitleEl" style="margin-bottom:16px;" data-i18n="authSubtitle">Sign in to sync your POS records across devices.</div>
+      <div class="muted" id="authSubtitleEl" style="margin-bottom:10px;" data-i18n="authSubtitle">Sign in to sync your POS records across devices.</div>
+      <div class="trial-notice" id="authTrialNotice">
+        🎁 First-time devices get a <strong>1-month free trial</strong>. After 1 month, you can still sign in, and calculators unlock with <strong>₦500/month</strong> (one-time or auto-renew).
+      </div>
       <div class="field" id="authEmailField">
         <label data-i18n="emailLabel">Email</label>
         <input type="email" id="authEmail" data-i18n-placeholder="emailPlaceholder" placeholder="you@example.com" autocomplete="email" />
@@ -700,6 +446,12 @@
     </div>
 
     <div class="container">
+      <!-- Calculator Lock Banner (shown when trial expired / device ineligible) -->
+      <div id="calcLockBanner" class="lock-banner hidden">
+        <span id="calcLockText">🔒 Calculators locked — trial ended.</span>
+        <button class="btn btn-primary btn-xs" onclick="openPaywallModal()">Unlock ₦500</button>
+      </div>
+
       <!-- HOME -->
       <section id="tab-home">
         <div class="pill-row">
@@ -729,11 +481,11 @@
         </div>
 
         <div class="grid-3" style="margin-bottom:12px;">
-          <button class="quick-btn" onclick="goTab('balance')">
+          <button class="quick-btn" id="quickBalanceBtn" onclick="goTab('balance')">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg>
             <span data-i18n="quickBalance">Balance Cash</span>
           </button>
-          <button class="quick-btn" onclick="goTab('profit')">
+          <button class="quick-btn" id="quickProfitBtn" onclick="goTab('profit')">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
             <span data-i18n="quickProfit">Profit Calc</span>
           </button>
@@ -847,7 +599,7 @@
             <span data-i18n="adjustedProfit">Business Profit (adjusted)</span>
             <span class="amt-text" id="c2AdjustedProfit">—</span>
           </div>
-          <button class="btn btn-primary" style="margin-top:10px;" onclick="saveCurrentDay()" data-i18n="saveDay">Save Day</button>
+          <button class="btn btn-primary" id="btnSaveProfit" style="margin-top:10px;" onclick="saveCurrentDay()" data-i18n="saveDay">Save Day</button>
         </div>
       </section>
 
@@ -915,6 +667,20 @@
             <div class="settings-meta">
               <div class="settings-title" id="accountEmailText">Not signed in</div>
               <div class="settings-sub" id="accountSubText">Tap to sign in or switch account</div>
+            </div>
+            <span class="settings-chevron">›</span>
+          </div>
+
+          <!-- Subscription & Billing -->
+          <div class="settings-row" onclick="openPaywallModal()">
+            <span class="settings-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/>
+              </svg>
+            </span>
+            <div class="settings-meta">
+              <div class="settings-title">Subscription &amp; Trial</div>
+              <div class="settings-sub" id="subStatusText">Checking status…</div>
             </div>
             <span class="settings-chevron">›</span>
           </div>
@@ -1029,6 +795,29 @@
     </nav>
   </div>
 
+  <!-- PAYMENT MODAL (for locked calculators & billing) -->
+  <div id="paywallModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="paywallTitle">
+    <div class="modal-card">
+      <div class="brand" style="font-size:20px;" id="paywallTitle">Unlock POS Calculators</div>
+      <div class="muted" id="paywallReason" style="margin:6px 0 14px;">
+        Your 1-month free trial has ended (or this device already used its trial). Choose a ₦500 payment option to unlock Balance Cash &amp; Profit Calc.
+      </div>
+
+      <button class="btn btn-primary" onclick="startPaystackCheckout('subscription')">
+        Subscribe — ₦500/month (Auto-Renew)
+      </button>
+      <button class="btn btn-outline" style="margin-top:8px;" onclick="startPaystackCheckout('one_time')">
+        Pay ₦500 Once (1 Month Access)
+      </button>
+      <button class="btn btn-send-tonal" style="margin-top:8px;" onclick="recheckSubscription()">
+        I Just Paid — Refresh Access
+      </button>
+      <button class="btn" style="margin-top:8px; background:var(--surface-subtle); color:var(--text);" onclick="closePaywallModal()">
+        Close (Keep Viewing Account)
+      </button>
+    </div>
+  </div>
+
   <div id="toast" class="toast hidden"></div>
 
   <script>
@@ -1043,21 +832,13 @@
     // === 2. LOCALIZATION ===
     const I18N = {
       en: {
-        brandSub: "POS Accounting",
-        startFree: "Start Free",
-        gwBadge: "Built for POS Agents",
+        brandSub: "POS Accounting", startFree: "Start Free", gwBadge: "Built for POS Agents",
         gwTitle: "Run Your <span>POS Agent</span> Business With Zero Balance Errors",
         gwCopy: "Stop guessing your profit. Track cash-in, cash-out, deposits, withdrawals, and machine balances across all POS terminals, every single day.",
-        gwCta: "Start for Free →",
-        gwCheck1: "✓ Cash Balancing",
-        gwCheck2: "✓ Profit Tracker",
-        gwCheck3: "✓ Multi-Terminal Sync",
-        gwPreviewLabel: "Total Business Money:",
-        gwPreviewSub: "Cash: ₦145,000  |  Machine: ₦100,000",
+        gwCta: "Start for Free →", gwCheck1: "✓ Cash Balancing", gwCheck2: "✓ Profit Tracker", gwCheck3: "✓ Multi-Terminal Sync",
+        gwPreviewLabel: "Total Business Money:", gwPreviewSub: "Cash: ₦145,000  |  Machine: ₦100,000",
         gwFooter: "A POS agent's real profit is the fee earned on transactions—SharpBalance makes sure you never lose 1 Kobo.",
-        gwMini1: "Instant Cash Reconciliation",
-        gwMini2: "Daily Profit Calculator",
-        gwMini3: "Cloud Sync & Offline Mode",
+        gwMini1: "Instant Cash Reconciliation", gwMini2: "Daily Profit Calculator", gwMini3: "Cloud Sync & Offline Mode",
         navHome: "Home", navBalance: "Balance", navProfit: "Profit", navAnalysis: "Analysis", navSettings: "Settings",
         localMode: "Sign In Required", cloudSynced: "Cloud Synced",
         guestMode: "Not signed in", guestSub: "Tap to sign in or switch account",
@@ -1070,8 +851,7 @@
         signIn: "Sign In", createAccount: "Create Account",
         forgotPassword: "Forgot Password? (Reset via Email)",
         saveNewPassword: "Save New Password", backToSignIn: "Back to Sign In",
-        passwordDigitsError: "Password must be at least 6 digits.",
-        enterEmailFirst: "Enter your email above first.",
+        passwordDigitsError: "Password must be at least 6 digits.", enterEmailFirst: "Enter your email above first.",
         resetEmailSent: "Reset link sent. Open it to set a new 6+ digit password.",
         recoveryActiveMsg: "Recovery active: enter a new 6+ digit password and tap Save New Password.",
         passwordUpdatedMsg: "Password updated. You can now sign in.",
@@ -1079,9 +859,8 @@
         today: "Today", totalBusinessMoney: "Total business money", moneySub: "money in cash + money in machine",
         cashInHand: "Cash in hand", moneyInMachine: "Money in machine",
         quickBalance: "Balance Cash", quickProfit: "Profit Calc", recentActivity: "Recent Activity",
-        noEntriesForDate: "No entries recorded for {date}.",
-        profitPending: "Today profit: Pending close", profitLabel: "{label} profit: {amount}",
-        viewingSaved: "Viewing saved record for", editContinue: "Edit / Continue",
+        noEntriesForDate: "No entries recorded for {date}.", profitPending: "Today profit: Pending close",
+        profitLabel: "{label} profit: {amount}", viewingSaved: "Viewing saved record for", editContinue: "Edit / Continue",
         dateLabel: "Date", openingCashLabel: "Opening Cash (₦)",
         addSend: "+ Send/Bills", addWithdraw: "+ Withdrawal", addCash: "+ Added cash", addRemoved: "+ Money removed",
         cntTransactions: "Transactions", cntWithdrawals: "Withdrawals",
@@ -1112,163 +891,103 @@
         helpTitle: "Help & Support", helpSub: "Chat on WhatsApp · 09137239611",
         aboutTitle: "About SharpBalance", copyrightShort: "© 2026 Ferdicop Global enterprise",
         copyrightFull: "© 2026 Ferdicop Global enterprise. All rights reserved.",
-        builtBy: "Built by CharifedTechAcademy", clearDraft: "Clear Active Screen Entries",
-        confirmClear: "Clear unsaved entries currently on screen?", screenCleared: "Active screen cleared.",
-        editEnabled: "Edit mode enabled — make changes and tap Save Day.",
-        savedCloud: "Saved & synced to cloud. Screen cleared.", savedLocal: "Saved on this phone. Screen cleared.",
-        cloudPullFail: "Cloud pull failed: {msg}", cloudSaveFail: "Cloud sync failed: {msg}", supabaseMissing: "Supabase key missing."
+        builtBy: "Built by CharifedTechAcademy", confirmClear: "Clear unsaved entries currently on screen?",
+        screenCleared: "Active screen cleared.", editEnabled: "Edit mode enabled — make changes and tap Save Day.",
+        savedCloud: "Saved & synced to cloud. Screen cleared.", cloudPullFail: "Cloud pull failed: {msg}",
+        cloudSaveFail: "Cloud sync failed: {msg}", supabaseMissing: "Supabase key missing."
       },
       ha: {
-        brandSub: "Littafin kuɗi da ribar POS",
-        startFree: "Fara Kyauta",
-        gwBadge: "An gina don Wakilan POS",
+        brandSub: "Littafin kuɗi da ribar POS", startFree: "Fara Kyauta", gwBadge: "An gina don Wakilan POS",
         gwTitle: "Gudanar da Kasuwancin <span>POS</span> ɗinka Ba Tare da Kuskure ba",
         gwCopy: "Daina hasashen ribarka. Bi diddigin kuɗin shiga, fita, ajiya, cira, da kuɗin na'ura a kowace rana.",
-        gwCta: "Fara Kyauta →",
-        gwCheck1: "✓ Daidaita Kuɗi",
-        gwCheck2: "✓ Lissafin Riba",
-        gwCheck3: "✓ Haɗa Na'urori",
-        gwPreviewLabel: "Jimillar Kuɗin Kasuwanci:",
-        gwPreviewSub: "Hannu: ₦145,000  |  Na'ura: ₦100,000",
+        gwCta: "Fara Kyauta →", gwCheck1: "✓ Daidaita Kuɗi", gwCheck2: "✓ Lissafin Riba", gwCheck3: "✓ Haɗa Na'urori",
+        gwPreviewLabel: "Jimillar Kuɗin Kasuwanci:", gwPreviewSub: "Hannu: ₦145,000  |  Na'ura: ₦100,000",
         gwFooter: "Ainihin ribar wakilin POS ita ce cajin ma'amala—SharpBalance yana tabbatar ba ka rasa ko kwabo ɗaya ba.",
-        gwMini1: "Daidaita Kuɗi Nan Take",
-        gwMini2: "Lissafin Ribar Yau",
-        gwMini3: "Girgije da Yanayin Offline",
+        gwMini1: "Daidaita Kuɗi Nan Take", gwMini2: "Lissafin Ribar Yau", gwMini3: "Girgije da Yanayin Offline",
         navHome: "Gida", navBalance: "Daidaita", navProfit: "Riba", navAnalysis: "Nazari", navSettings: "Saituna",
-        localMode: "Ana Bukatar Shiga", cloudSynced: "An Yi Sync",
-        guestMode: "Ba a shiga ba", guestSub: "Danna don shiga ko canza asusu",
+        localMode: "Ana Bukatar Shiga", cloudSynced: "An Yi Sync", guestMode: "Ba a shiga ba", guestSub: "Danna don shiga ko canza asusu",
         signedInAs: "An shiga da {email}", cloudSyncSub: "An haɗa da girgije (danna don fita / canza)",
-        authSubtitle: "Shiga don daidaita bayanan POS ɗinka a na'urori.",
-        recoverySubtitle: "Shigar da sabon lambobi 6+ na sirri don kammala dawo da asusu.",
-        emailLabel: "Imel", emailPlaceholder: "kai@misali.com",
-        passwordLabel: "Kalmar sirri (lambobi 6+)", newPasswordLabel: "Sabuwar Kalmar Sirri (lambobi 6+)",
-        passwordPlaceholder: "Aƙalla lambobi 6 (mis. 123456)",
-        signIn: "Shiga", createAccount: "Ƙirƙiri Asusu",
-        forgotPassword: "An manta kalmar sirri? (Sake saiti ta imel)",
-        saveNewPassword: "Ajiye Sabuwar Kalmar Sirri", backToSignIn: "Koma Shiga",
-        passwordDigitsError: "Kalmar sirri dole ta zama aƙalla lambobi 6.",
-        enterEmailFirst: "Shigar da imel ɗinka a sama da farko.",
-        resetEmailSent: "An aika hanyar sake saiti. Buɗe ta don saita sabon lambobi 6+.",
-        recoveryActiveMsg: "Ana dawo da asusu: shigar da sabon lambobi 6+ sannan ka danna Ajiye.",
-        passwordUpdatedMsg: "An sabunta kalmar sirri. Yanzu za ka iya shiga.",
-        accountCreated: "An ƙirƙiri asusu! Duba imel ɗinka ko ka shiga.",
-        today: "Yau", totalBusinessMoney: "Jimillar kuɗin kasuwanci", moneySub: "kuɗin hannu + kuɗin na'ura",
-        cashInHand: "Kuɗi a hannu", moneyInMachine: "Kuɗi a na'ura",
-        quickBalance: "Daidaita Kuɗi", quickProfit: "Lissafin Riba", recentActivity: "Ayyukan Kwanan Nan",
-        noEntriesForDate: "Babu bayani a ranar {date}.",
-        profitPending: "Ribarmu ta yau: Ana jira a rufe", profitLabel: "Ribarmu ({label}): {amount}",
-        viewingSaved: "Ana duba bayanin da aka ajiye na", editContinue: "Gyara / Ci gaba",
-        dateLabel: "Rana", openingCashLabel: "Kuɗin Farawa (₦)",
-        addSend: "+ Aika/Lissafi", addWithdraw: "+ Cira", addCash: "+ Ƙarin kuɗi", addRemoved: "+ Kuɗin da aka cire",
-        cntTransactions: "Ma'amaloli", cntWithdrawals: "Cirewa",
-        noSavedEntries: "Babu bayani a wannan kundin.", tapToAdd: "Danna maɓalli a sama don ƙara bayani.",
-        expectedCash: "Kuɗin da ake saurare a hannu", actualCashLabel: "Kuɗin da aka ƙidaya (₦)", actualCashPlaceholder: "Shigar da kuɗin da aka ƙidaya",
-        enterActualCash: "Shigar da kuɗin da aka ƙidaya don daidaitawa", balancedZero: "Ya daidaita — ₦0 bambanci",
-        shortage: "Ragi: {amount}", surplus: "Ƙari: +{amount}", saveDay: "Ajiye Rana",
-        txSend: "Aika/Lissafi", txWithdraw: "Cira", txAdded: "Ƙarin kuɗi", txRemoved: "Kuɗin da aka cire",
-        noteCaption: "Bayani", notePlaceholder: "Bayani", cashInNotTx: "Kuɗi ya shigo · Ba ma'amala ba",
-        cashOutNotTx: "Kuɗi ya fita · Ba ma'amala ba", cashTopUp: "Ƙarin kuɗi",
-        overrideCaption: "Canza", autoPlaceholder: "Atomatik", autoFee: "Atomatik ₦{fee}", skipCharge: "Tsallake caji",
-        cashEffect: "Kuɗi: {sign}{amount}", amountPlaceholder: "₦ Adadi",
-        profitHeroTitle: "Lissafin ribar yau", profitHeroPending: "Shigar da kuɗin rufewa ko na'ura",
-        startingValue: "1. Darajar Farawa", openingTermLabel: "Kuɗin Na'ura na Farawa (₦)", addedCashLabel: "Ƙarin Kuɗin da Aka Kawo (₦)",
-        endingValue: "2. Darajar Ƙarshe", closeCashLabel: "Kuɗin Ƙarshe a Hannu (₦)", closeTermLabel: "Kuɗin Rufe Na'ura (₦)",
-        drawingsLabel: "Kuɗin da Aka Cire / Kashewa (zaɓi, ₦)", pendingClose: "Ana jira a rufe",
-        netGrowth: "Cigaban Kasuwanci", adjustedProfit: "Ribarmu (daidaitacce)",
-        profitPositive: "Akwai riba a yau", profitLoss: "An sami asara — duba kuɗi/na'ura", profitEven: "Daidai ba riba ba asara",
-        selectPeriod: "Zaɓi Lokacin Taƙaitawa", oneMonth: "Wata 1", sixMonths: "Watanni 6", oneYear: "Shekara 1",
-        fromDate: "Daga", toDate: "Zuwa", initialMoney: "Kuɗin kasuwanci na farko", initialMoneySub: "hannu + na'ura (farawa)",
-        finalMoney: "Kuɗin kasuwanci na ƙarshe", finalMoneySub: "ranar da aka rufe ƙarshe", netChangeProfit: "Canji / Riba",
-        daysSummary: "Rana {count} da aka ajiye ({closed} an rufe)", savedDays: "Ranakun da Aka Ajiye",
-        noSavedRange: "Babu ranakun da aka ajiye a wannan lokacin.", unclosed: "Ba a rufe ba",
-        historySummary: "Ma'amala {count} • Riba {profit} • Jimilla {total}", openBtn: "Buɗe",
-        tiersTitle: "Tsarin Cajin Ma'amala", tiersSub: "Sarrafa cajin POS", tierUpTo: "{side} har zuwa {max}",
-        maxPlaceholder: "Mafi yawa ₦", feePlaceholder: "Caji ₦", addTier: "+ Ƙara Tsari",
-        languageTitle: "Harshe", languageSub: "English, Hausa, Français",
-        helpTitle: "Taimako da Tallafi", helpSub: "Yi hira a WhatsApp · 09137239611",
-        aboutTitle: "Game da SharpBalance", copyrightShort: "© 2026 Ferdicop Global enterprise",
-        copyrightFull: "© 2026 Ferdicop Global enterprise. An adana dukkan haƙƙoƙi.",
-        builtBy: "CharifedTechAcademy ne ya gina", clearDraft: "Share Bayanan Allon Yanzu",
-        confirmClear: "A share bayanan da ba a ajiye ba a allon?", screenCleared: "An share allon.",
-        editEnabled: "An kunna gyara — yi gyare-gyare sannan ka danna Ajiye Rana.",
-        savedCloud: "An ajiye kuma an daidaita da girgije.", savedLocal: "An ajiye a wayar.",
-        cloudPullFail: "An kasa jawo bayanai: {msg}", cloudSaveFail: "Sync ya gaza: {msg}", supabaseMissing: "Babu maɓallin Supabase."
+        authSubtitle: "Shiga don daidaita bayanan POS ɗinka a na'urori.", recoverySubtitle: "Shigar da sabon lambobi 6+ na sirri.",
+        emailLabel: "Imel", emailPlaceholder: "kai@misali.com", passwordLabel: "Kalmar sirri (lambobi 6+)", newPasswordLabel: "Sabuwar Kalmar Sirri (lambobi 6+)",
+        passwordPlaceholder: "Aƙalla lambobi 6 (mis. 123456)", signIn: "Shiga", createAccount: "Ƙirƙiri Asusu",
+        forgotPassword: "An manta kalmar sirri?", saveNewPassword: "Ajiye Sabuwar Kalmar Sirri", backToSignIn: "Koma Shiga",
+        passwordDigitsError: "Kalmar sirri dole ta zama aƙalla lambobi 6.", enterEmailFirst: "Shigar da imel ɗinka a sama da farko.",
+        resetEmailSent: "An aika hanyar sake saiti.", recoveryActiveMsg: "Ana dawo da asusu.", passwordUpdatedMsg: "An sabunta kalmar sirri.",
+        accountCreated: "An ƙirƙiri asusu!", today: "Yau", totalBusinessMoney: "Jimillar kuɗin kasuwanci", moneySub: "kuɗin hannu + kuɗin na'ura",
+        cashInHand: "Kuɗi a hannu", moneyInMachine: "Kuɗi a na'ura", quickBalance: "Daidaita Kuɗi", quickProfit: "Lissafin Riba",
+        recentActivity: "Ayyukan Kwanan Nan", noEntriesForDate: "Babu bayani a ranar {date}.", profitPending: "Ribarmu ta yau: Ana jira",
+        profitLabel: "Ribarmu ({label}): {amount}", viewingSaved: "Ana duba bayanin", editContinue: "Gyara / Ci gaba",
+        dateLabel: "Rana", openingCashLabel: "Kuɗin Farawa (₦)", addSend: "+ Aika/Lissafi", addWithdraw: "+ Cira",
+        addCash: "+ Ƙarin kuɗi", addRemoved: "+ Kuɗin da aka cire", cntTransactions: "Ma'amaloli", cntWithdrawals: "Cirewa",
+        noSavedEntries: "Babu bayani.", tapToAdd: "Danna maɓalli a sama.", expectedCash: "Kuɗin da ake saurare",
+        actualCashLabel: "Kuɗin da aka ƙidaya (₦)", actualCashPlaceholder: "Shigar da kuɗin da aka ƙidaya",
+        enterActualCash: "Shigar da kuɗin da aka ƙidaya", balancedZero: "Ya daidaita — ₦0", shortage: "Ragi: {amount}",
+        surplus: "Ƙari: +{amount}", saveDay: "Ajiye Rana", txSend: "Aika/Lissafi", txWithdraw: "Cira", txAdded: "Ƙarin kuɗi",
+        txRemoved: "Kuɗin da aka cire", noteCaption: "Bayani", notePlaceholder: "Bayani", cashInNotTx: "Kuɗi ya shigo",
+        cashOutNotTx: "Kuɗi ya fita", cashTopUp: "Ƙarin kuɗi", overrideCaption: "Canza", autoPlaceholder: "Atomatik",
+        autoFee: "Atomatik ₦{fee}", skipCharge: "Tsallake caji", cashEffect: "Kuɗi: {sign}{amount}", amountPlaceholder: "₦ Adadi",
+        profitHeroTitle: "Lissafin ribar yau", profitHeroPending: "Shigar da kuɗin rufewa", startingValue: "1. Darajar Farawa",
+        openingTermLabel: "Kuɗin Na'ura (₦)", addedCashLabel: "Ƙarin Kuɗi (₦)", endingValue: "2. Darajar Ƙarshe",
+        closeCashLabel: "Kuɗin Ƙarshe (₦)", closeTermLabel: "Kuɗin Rufe Na'ura (₦)", drawingsLabel: "Kuɗin da Aka Cire (₦)",
+        pendingClose: "Ana jira", netGrowth: "Cigaban Kasuwanci", adjustedProfit: "Ribarmu", profitPositive: "Akwai riba",
+        profitLoss: "Asara", profitEven: "Daidai", selectPeriod: "Zaɓi Lokaci", oneMonth: "Wata 1", sixMonths: "Watanni 6",
+        oneYear: "Shekara 1", fromDate: "Daga", toDate: "Zuwa", initialMoney: "Kuɗin farko", initialMoneySub: "hannu + na'ura",
+        finalMoney: "Kuɗin ƙarshe", finalMoneySub: "ranar da aka rufe", netChangeProfit: "Canji / Riba",
+        daysSummary: "Rana {count} ({closed} an rufe)", savedDays: "Ranakun da Aka Ajiye", noSavedRange: "Babu bayani.",
+        unclosed: "Ba a rufe ba", historySummary: "{count} tx • Riba {profit} • Jimilla {total}", openBtn: "Buɗe",
+        tiersTitle: "Tsarin Caji", tiersSub: "Sarrafa caji", tierUpTo: "{side} har zuwa {max}", maxPlaceholder: "Max ₦",
+        feePlaceholder: "Caji ₦", addTier: "+ Ƙara Tsari", languageTitle: "Harshe", languageSub: "English, Hausa, Français",
+        helpTitle: "Taimako", helpSub: "WhatsApp · 09137239611", aboutTitle: "Game da SharpBalance",
+        copyrightShort: "© 2026 Ferdicop Global enterprise", copyrightFull: "© 2026 Ferdicop Global enterprise.",
+        builtBy: "CharifedTechAcademy", confirmClear: "A share?", screenCleared: "An share.",
+        editEnabled: "An kunna gyara.", savedCloud: "An ajiye.", cloudPullFail: "Kuskure: {msg}",
+        cloudSaveFail: "Sync ya gaza: {msg}", supabaseMissing: "Babu maɓallin Supabase."
       },
       fr: {
-        brandSub: "Journal de caisse et profit POS",
-        startFree: "Commencer",
-        gwBadge: "Conçu pour les agents POS",
+        brandSub: "Journal de caisse et profit POS", startFree: "Commencer", gwBadge: "Conçu pour les agents POS",
         gwTitle: "Gérez Votre Activité <span>POS</span> Sans Erreur de Solde",
         gwCopy: "Arrêtez de deviner vos profits. Suivez les entrées, sorties, dépôts, retraits et soldes terminal chaque jour.",
-        gwCta: "Commencer gratuitement →",
-        gwCheck1: "✓ Équilibrage caisse",
-        gwCheck2: "✓ Suivi des profits",
-        gwCheck3: "✓ Multi-terminaux",
-        gwPreviewLabel: "Argent total de l'entreprise :",
-        gwPreviewSub: "Espèces : ₦145,000  |  Terminal : ₦100,000",
+        gwCta: "Commencer gratuitement →", gwCheck1: "✓ Équilibrage caisse", gwCheck2: "✓ Suivi des profits", gwCheck3: "✓ Multi-terminaux",
+        gwPreviewLabel: "Argent total de l'entreprise :", gwPreviewSub: "Espèces : ₦145,000  |  Terminal : ₦100,000",
         gwFooter: "Le vrai profit d'un agent POS vient des frais de transaction—SharpBalance vous évite de perdre 1 Kobo.",
-        gwMini1: "Réconciliation instantanée",
-        gwMini2: "Calculateur journalier",
-        gwMini3: "Cloud et mode hors ligne",
+        gwMini1: "Réconciliation instantanée", gwMini2: "Calculateur journalier", gwMini3: "Cloud et mode hors ligne",
         navHome: "Accueil", navBalance: "Solde", navProfit: "Profit", navAnalysis: "Analyse", navSettings: "Paramètres",
-        localMode: "Connexion requise", cloudSynced: "Cloud synchronisé",
-        guestMode: "Non connecté", guestSub: "Toucher pour connecter ou changer de compte",
-        signedInAs: "Connecté : {email}", cloudSyncSub: "Synchronisé (toucher pour déconnecter / changer)",
-        authSubtitle: "Connectez-vous pour synchroniser vos journaux POS.",
-        recoverySubtitle: "Saisissez votre nouveau mot de passe (6+ chiffres) pour terminer.",
-        emailLabel: "E-mail", emailPlaceholder: "vous@exemple.com",
+        localMode: "Connexion requise", cloudSynced: "Cloud synchronisé", guestMode: "Non connecté", guestSub: "Toucher pour connecter",
+        signedInAs: "Connecté : {email}", cloudSyncSub: "Synchronisé", authSubtitle: "Connectez-vous.",
+        recoverySubtitle: "Nouveau mot de passe (6+ chiffres).", emailLabel: "E-mail", emailPlaceholder: "vous@exemple.com",
         passwordLabel: "Mot de passe (6+ chiffres)", newPasswordLabel: "Nouveau mot de passe (6+ chiffres)",
-        passwordPlaceholder: "Au moins 6 chiffres (ex. 123456)",
-        signIn: "Connexion", createAccount: "Créer un compte",
-        forgotPassword: "Mot de passe oublié ? (Réinitialiser par e-mail)",
-        saveNewPassword: "Enregistrer le nouveau mot de passe", backToSignIn: "Retour à la connexion",
-        passwordDigitsError: "Le mot de passe doit contenir au moins 6 chiffres.",
-        enterEmailFirst: "Saisissez d'abord votre e-mail ci-dessus.",
-        resetEmailSent: "Lien envoyé. Ouvrez-le pour définir un mot de passe à 6+ chiffres.",
-        recoveryActiveMsg: "Récupération active : saisissez un mot de passe à 6+ chiffres puis enregistrez.",
-        passwordUpdatedMsg: "Mot de passe mis à jour. Vous pouvez vous connecter.",
-        accountCreated: "Compte créé ! Vérifiez votre e-mail ou connectez-vous.",
-        today: "Aujourd'hui", totalBusinessMoney: "Argent total de l'entreprise", moneySub: "espèces + terminal POS",
-        cashInHand: "Espèces en main", moneyInMachine: "Argent sur le terminal",
-        quickBalance: "Équilibrer", quickProfit: "Calc. Profit", recentActivity: "Activité récente",
-        noEntriesForDate: "Aucune entrée enregistrée pour le {date}.",
-        profitPending: "Profit du jour : En attente", profitLabel: "Profit ({label}) : {amount}",
-        viewingSaved: "Consultation de l'enregistrement du", editContinue: "Modifier / Continuer",
-        dateLabel: "Date", openingCashLabel: "Espèces d'ouverture (₦)",
-        addSend: "+ Envoi/Factures", addWithdraw: "+ Retrait", addCash: "+ Ajout espèces", addRemoved: "+ Argent retiré",
-        cntTransactions: "Transactions", cntWithdrawals: "Retraits",
-        noSavedEntries: "Aucune entrée dans cet enregistrement.", tapToAdd: "Appuyez sur un bouton ci-dessus pour ajouter.",
-        expectedCash: "Espèces attendues en main", actualCashLabel: "Espèces comptées (₦)", actualCashPlaceholder: "Saisir les espèces comptées",
-        enterActualCash: "Saisir les espèces comptées pour équilibrer", balancedZero: "Équilibré — écart ₦0",
-        shortage: "Manque : {amount}", surplus: "Excédent : +{amount}", saveDay: "Enregistrer",
-        txSend: "Envoi/Factures", txWithdraw: "Retrait", txAdded: "Ajout espèces", txRemoved: "Argent retiré",
-        noteCaption: "Note", notePlaceholder: "Note", cashInNotTx: "Entrée · Hors transaction",
-        cashOutNotTx: "Sortie · Hors transaction", cashTopUp: "Ajout espèces",
-        overrideCaption: "Ajuster", autoPlaceholder: "Auto", autoFee: "Auto ₦{fee}", skipCharge: "Sans frais",
-        cashEffect: "Espèces : {sign}{amount}", amountPlaceholder: "₦ Montant",
-        profitHeroTitle: "Calcul du profit journalier", profitHeroPending: "Saisir la clôture espèces ou terminal",
-        startingValue: "1. Valeur de départ", openingTermLabel: "Solde terminal d'ouverture (₦)", addedCashLabel: "Espèces supplémentaires ajoutées (₦)",
-        endingValue: "2. Valeur de clôture", closeCashLabel: "Espèces finales en main (₦)", closeTermLabel: "Solde terminal de clôture (₦)",
-        drawingsLabel: "Argent retiré / Dépenses (optionnel, ₦)", pendingClose: "En attente",
-        netGrowth: "Croissance nette", adjustedProfit: "Profit ajusté",
-        profitPositive: "Profit positif pour la journée", profitLoss: "Perte enregistrée — vérifier caisse/terminal", profitEven: "Équilibre",
-        selectPeriod: "Choisir la période", oneMonth: "1 Mois", sixMonths: "6 Mois", oneYear: "1 An",
-        fromDate: "Du", toDate: "Au", initialMoney: "Capital initial", initialMoneySub: "espèces + terminal (début)",
+        passwordPlaceholder: "Au moins 6 chiffres", signIn: "Connexion", createAccount: "Créer un compte",
+        forgotPassword: "Mot de passe oublié ?", saveNewPassword: "Enregistrer", backToSignIn: "Retour",
+        passwordDigitsError: "6 chiffres minimum.", enterEmailFirst: "Saisissez votre e-mail.", resetEmailSent: "Lien envoyé.",
+        recoveryActiveMsg: "Récupération active.", passwordUpdatedMsg: "Mot de passe mis à jour.", accountCreated: "Compte créé !",
+        today: "Aujourd'hui", totalBusinessMoney: "Argent total", moneySub: "espèces + terminal", cashInHand: "Espèces",
+        moneyInMachine: "Terminal", quickBalance: "Équilibrer", quickProfit: "Calc. Profit", recentActivity: "Activité récente",
+        noEntriesForDate: "Aucune entrée pour {date}.", profitPending: "En attente", profitLabel: "Profit ({label}) : {amount}",
+        viewingSaved: "Consultation", editContinue: "Modifier", dateLabel: "Date", openingCashLabel: "Ouverture (₦)",
+        addSend: "+ Envoi", addWithdraw: "+ Retrait", addCash: "+ Ajout", addRemoved: "+ Retiré",
+        cntTransactions: "Transactions", cntWithdrawals: "Retraits", noSavedEntries: "Aucune entrée.", tapToAdd: "Ajouter une entrée.",
+        expectedCash: "Espèces attendues", actualCashLabel: "Espèces comptées (₦)", actualCashPlaceholder: "Saisir",
+        enterActualCash: "Saisir les espèces comptées", balancedZero: "Équilibré — ₦0", shortage: "Manque : {amount}",
+        surplus: "Excédent : +{amount}", saveDay: "Enregistrer", txSend: "Envoi", txWithdraw: "Retrait", txAdded: "Ajout",
+        txRemoved: "Retiré", noteCaption: "Note", notePlaceholder: "Note", cashInNotTx: "Entrée", cashOutNotTx: "Sortie",
+        cashTopUp: "Ajout", overrideCaption: "Ajuster", autoPlaceholder: "Auto", autoFee: "Auto ₦{fee}",
+        skipCharge: "Sans frais", cashEffect: "Espèces : {sign}{amount}", amountPlaceholder: "₦ Montant",
+        profitHeroTitle: "Profit journalier", profitHeroPending: "En attente", startingValue: "1. Départ",
+        openingTermLabel: "Terminal (₦)", addedCashLabel: "Ajout (₦)", endingValue: "2. Clôture",
+        closeCashLabel: "Espèces finales (₦)", closeTermLabel: "Terminal clôture (₦)", drawingsLabel: "Retiré (₦)",
+        pendingClose: "En attente", netGrowth: "Croissance", adjustedProfit: "Profit ajusté", profitPositive: "Profit positif",
+        profitLoss: "Perte", profitEven: "Équilibre", selectPeriod: "Période", oneMonth: "1 Mois", sixMonths: "6 Mois",
+        oneYear: "1 An", fromDate: "Du", toDate: "Au", initialMoney: "Capital initial", initialMoneySub: "espèces + terminal",
         finalMoney: "Capital final", finalMoneySub: "dernière clôture", netChangeProfit: "Variation / Profit",
-        daysSummary: "{count} jour(s) enregistré(s) ({closed} clôturé(s))", savedDays: "Jours enregistrés",
-        noSavedRange: "Aucun jour enregistré sur cette période.", unclosed: "Non clôturé",
-        historySummary: "{count} tx • Profit {profit} • Total {total}", openBtn: "Ouvrir",
-        tiersTitle: "Mes paliers de frais", tiersSub: "Gérer les frais de transaction", tierUpTo: "{side} jusqu'à {max}",
-        maxPlaceholder: "Max ₦", feePlaceholder: "Frais ₦", addTier: "+ Ajouter palier",
-        languageTitle: "Langue", languageSub: "English, Hausa, Français",
-        helpTitle: "Aide et support", helpSub: "Discuter sur WhatsApp · 09137239611",
-        aboutTitle: "À propos de SharpBalance", copyrightShort: "© 2026 Ferdicop Global enterprise",
-        copyrightFull: "© 2026 Ferdicop Global enterprise. Tous droits réservés.",
-        builtBy: "Développé par CharifedTechAcademy", clearDraft: "Effacer les saisies actives",
-        confirmClear: "Effacer les saisies non enregistrées à l'écran ?", screenCleared: "Écran effacé.",
-        editEnabled: "Modification activée — modifiez puis appuyez sur Enregistrer.",
-        savedCloud: "Enregistré et synchronisé.", savedLocal: "Enregistré sur ce téléphone.",
-        cloudPullFail: "Échec du téléchargement : {msg}", cloudSaveFail: "Échec de synchro : {msg}", supabaseMissing: "Clé Supabase manquante."
+        daysSummary: "{count} jour(s) ({closed} clôturé(s))", savedDays: "Jours enregistrés", noSavedRange: "Aucun jour.",
+        unclosed: "Non clôturé", historySummary: "{count} tx • Profit {profit} • Total {total}", openBtn: "Ouvrir",
+        tiersTitle: "Paliers", tiersSub: "Frais", tierUpTo: "{side} jusqu'à {max}", maxPlaceholder: "Max ₦",
+        feePlaceholder: "Frais ₦", addTier: "+ Ajouter", languageTitle: "Langue", languageSub: "English, Hausa, Français",
+        helpTitle: "Aide", helpSub: "WhatsApp · 09137239611", aboutTitle: "À propos",
+        copyrightShort: "© 2026 Ferdicop Global enterprise", copyrightFull: "© 2026 Ferdicop Global enterprise.",
+        builtBy: "CharifedTechAcademy", confirmClear: "Effacer ?", screenCleared: "Effacé.",
+        editEnabled: "Modification activée.", savedCloud: "Enregistré.", cloudPullFail: "Erreur : {msg}",
+        cloudSaveFail: "Échec : {msg}", supabaseMissing: "Clé Supabase manquante."
       }
     };
 
@@ -1278,9 +997,7 @@
     function t(key, vars = {}) {
       const dict = I18N[currentLang] || I18N.en;
       let str = dict[key] ?? I18N.en[key] ?? key;
-      Object.entries(vars).forEach(([k, v]) => {
-        str = str.replaceAll(`{${k}}`, v);
-      });
+      Object.entries(vars).forEach(([k, v]) => { str = str.replaceAll(`{${k}}`, v); });
       return str;
     }
 
@@ -1288,28 +1005,17 @@
       document.documentElement.lang = currentLang;
       const sel = document.getElementById("langSelect");
       if (sel) sel.value = currentLang;
-
       document.querySelectorAll("[data-i18n]").forEach(el => {
         const key = el.dataset.i18n;
-        if (I18N[currentLang]?.[key] || I18N.en[key]) {
-          el.textContent = t(key);
-        }
+        if (I18N[currentLang]?.[key] || I18N.en[key]) el.textContent = t(key);
       });
       document.querySelectorAll("[data-i18n-html]").forEach(el => {
         const key = el.dataset.i18nHtml;
-        if (I18N[currentLang]?.[key] || I18N.en[key]) {
-          el.innerHTML = t(key);
-        }
+        if (I18N[currentLang]?.[key] || I18N.en[key]) el.innerHTML = t(key);
       });
       document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
         el.placeholder = t(el.dataset.i18nPlaceholder);
       });
-
-      const subEl = document.getElementById("authSubtitleEl");
-      const pwLabel = document.getElementById("authPasswordLabel");
-      if (subEl) subEl.textContent = t(inRecoveryMode ? "recoverySubtitle" : "authSubtitle");
-      if (pwLabel) pwLabel.textContent = t(inRecoveryMode ? "newPasswordLabel" : "passwordLabel");
-
       updateAuthUI();
       renderTiers();
       renderCalc1();
@@ -1338,9 +1044,10 @@
       if (row) row.setAttribute("aria-expanded", String(expanded));
     }
 
-    // === 3. STATE ===
+    // === 3. STATE & SUBSCRIPTION / DEVICE TRIAL ===
     let currentUser = null;
     let inRecoveryMode = false;
+    let subscriptionInfo = { allowed: true, status: "trialing", reason: null, trialEndsAt: null, periodEnd: null };
     const todayStr = () => new Date().toISOString().slice(0, 10);
     let activeDate = todayStr();
     let viewMode = false;
@@ -1359,31 +1066,134 @@
     let records = JSON.parse(localStorage.getItem("sb_records") || "{}");
     let drafts = JSON.parse(localStorage.getItem("sb_drafts") || "{}");
 
-    const DIGITS_6_PLUS = /^\d{6,}$/;
-    function isValidDigitPassword(pw) {
-      return DIGITS_6_PLUS.test(String(pw || "").trim());
+    function getOrCreateDeviceId() {
+      const key = "sb_device_id";
+      let id = localStorage.getItem(key);
+      if (!id || id.length < 16) {
+        id = (crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2)}-${Math.random().toString(36).slice(2)}`);
+        localStorage.setItem(key, id);
+      }
+      return id;
     }
 
+    function computeAccessState(row) {
+      if (!row) return { allowed: false, status: "none", reason: "no_subscription", trialEndsAt: null, periodEnd: null };
+      const now = Date.now();
+      const trialOk = row.status === "trialing" && row.trial_ends_at && new Date(row.trial_ends_at).getTime() > now;
+      const paidOk = row.status === "active" && (!row.current_period_end || new Date(row.current_period_end).getTime() > now);
+      return {
+        allowed: Boolean(trialOk || paidOk),
+        status: row.status,
+        reason: row.trial_ineligible_reason || null,
+        trialEndsAt: row.trial_ends_at,
+        periodEnd: row.current_period_end
+      };
+    }
+
+    async function syncDeviceTrialAndSubscription() {
+      if (!sb || !currentUser) return;
+      const deviceId = getOrCreateDeviceId();
+
+      // 1. Server-side device-trial gate (prevents second free trial on same phone)
+      await sb.functions.invoke("claim-trial", { body: { device_id: deviceId } }).catch(() => null);
+
+      // 2. Read subscription row via RLS
+      const { data } = await sb
+        .from("subscriptions")
+        .select("status, trial_ends_at, current_period_end, trial_ineligible_reason")
+        .eq("user_id", currentUser.id)
+        .maybeSingle();
+
+      subscriptionInfo = computeAccessState(data);
+      applyCalculatorLockUI();
+    }
+
+    function applyCalculatorLockUI() {
+      const locked = Boolean(currentUser && !subscriptionInfo.allowed);
+      const banner = document.getElementById("calcLockBanner");
+      const lockText = document.getElementById("calcLockText");
+      const subText = document.getElementById("subStatusText");
+
+      const balNav = document.querySelector('.nav-btn[data-tab="balance"]');
+      const profNav = document.querySelector('.nav-btn[data-tab="profit"]');
+      const qBal = document.getElementById("quickBalanceBtn");
+      const qProf = document.getElementById("quickProfitBtn");
+
+      [balNav, profNav, qBal, qProf].forEach(el => {
+        if (el) el.classList.toggle("is-locked", locked);
+      });
+      if (qBal) qBal.classList.toggle("calc-locked", locked);
+      if (qProf) qProf.classList.toggle("calc-locked", locked);
+
+      if (banner) {
+        banner.classList.toggle("hidden", !locked);
+        if (locked && lockText) {
+          lockText.textContent = subscriptionInfo.reason === "device_already_used_trial"
+            ? "🔒 Calculators locked — free trial already used on this device."
+            : "🔒 Calculators locked — your 1-month trial has ended.";
+        }
+      }
+
+      if (subText) {
+        if (!currentUser) subText.textContent = "Sign in to view status";
+        else if (subscriptionInfo.status === "active") subText.textContent = "Active subscription (₦500/mo)";
+        else if (subscriptionInfo.allowed && subscriptionInfo.status === "trialing") {
+          subText.textContent = `Free trial until ${String(subscriptionInfo.trialEndsAt || "").slice(0, 10)}`;
+        } else {
+          subText.textContent = "Expired / Locked — Tap to pay ₦500";
+        }
+      }
+    }
+
+    function openPaywallModal(customReason) {
+      const reasonEl = document.getElementById("paywallReason");
+      if (reasonEl) {
+        reasonEl.textContent = customReason || (
+          subscriptionInfo.reason === "device_already_used_trial"
+            ? "This phone has already used its 1-month free trial. Pay ₦500 once (1 month) or subscribe monthly to unlock calculators."
+            : "Your 1-month free trial has ended. Pay ₦500 once (1 month) or subscribe monthly to unlock Balance Cash & Profit Calc."
+        );
+      }
+      document.getElementById("paywallModal").classList.remove("hidden");
+    }
+
+    function closePaywallModal() {
+      document.getElementById("paywallModal").classList.add("hidden");
+    }
+
+    async function startPaystackCheckout(mode) {
+      if (!sb || !currentUser) return showToast(t("localMode"));
+      showToast("Opening Paystack…");
+      const { data, error } = await sb.functions.invoke("paystack-init", { body: { mode } });
+      if (error || !data?.authorization_url) {
+        showToast(error?.message || "Could not start payment.");
+        return;
+      }
+      window.location.href = data.authorization_url;
+    }
+
+    async function recheckSubscription() {
+      if (!sb || !currentUser) return;
+      await syncDeviceTrialAndSubscription();
+      if (subscriptionInfo.allowed) {
+        closePaywallModal();
+        loadDayIntoUI(activeDate);
+        showToast("Calculators unlocked!");
+      } else {
+        showToast("Payment not confirmed yet. Wait a moment and tap again.");
+      }
+    }
+
+    const DIGITS_6_PLUS = /^\d{6,}$/;
+    function isValidDigitPassword(pw) { return DIGITS_6_PLUS.test(String(pw || "").trim()); }
+
     function clearLocalAccountCache() {
-      records = {};
-      drafts = {};
-      editingAmtTxId = null;
-      viewMode = false;
-      localStorage.removeItem("sb_records");
-      localStorage.removeItem("sb_drafts");
+      records = {}; drafts = {}; editingAmtTxId = null; viewMode = false;
+      localStorage.removeItem("sb_records"); localStorage.removeItem("sb_drafts");
     }
 
     function emptyDay(date) {
-      return {
-        record_date: date,
-        opening_cash: 0,
-        opening_terminal: 0,
-        cash_added: 0,
-        closing_cash: 0,
-        closing_terminal: 0,
-        personal_drawings: 0,
-        transactions: []
-      };
+      return { record_date: date, opening_cash: 0, opening_terminal: 0, cash_added: 0, closing_cash: 0, closing_terminal: 0, personal_drawings: 0, transactions: [] };
     }
 
     function getWorkingDay(date) {
@@ -1391,25 +1201,17 @@
       return drafts[date];
     }
 
-    function isCustomerTx(side) {
-      return side === "deposit" || side === "withdrawal";
-    }
-
-    function isDayClosed(d) {
-      return d && ((Number(d.closing_cash) || 0) > 0 || (Number(d.closing_terminal) || 0) > 0);
-    }
+    function isCustomerTx(side) { return side === "deposit" || side === "withdrawal"; }
+    function isDayClosed(d) { return d && ((Number(d.closing_cash) || 0) > 0 || (Number(d.closing_terminal) || 0) > 0); }
 
     function getLatestClosedRecord(beforeOrOnDate = activeDate) {
-      const dates = Object.keys(records)
-        .filter(d => d <= beforeOrOnDate && isDayClosed(records[d]))
-        .sort();
+      const dates = Object.keys(records).filter(d => d <= beforeOrOnDate && isDayClosed(records[d])).sort();
       return dates.length ? records[dates[dates.length - 1]] : null;
     }
 
     function fmt(n) {
       const val = Number(n) || 0;
-      const sign = val < 0 ? "-" : "";
-      return sign + "₦" + Math.abs(val).toLocaleString("en-NG");
+      return (val < 0 ? "-" : "") + "₦" + Math.abs(val).toLocaleString("en-NG");
     }
 
     function saveLocal() {
@@ -1448,6 +1250,7 @@
     }
 
     async function initApp() {
+      getOrCreateDeviceId();
       document.getElementById("activeDate").value = activeDate;
       openAnalysisPreset(30, false);
       applyLanguage();
@@ -1476,6 +1279,7 @@
       if (session && session.user) {
         currentUser = session.user;
         await pullFromCloud();
+        await syncDeviceTrialAndSubscription();
         showApp();
         return;
       }
@@ -1492,6 +1296,7 @@
       document.getElementById("gatewayView").classList.add("hidden");
       document.getElementById("authView").classList.add("hidden");
       document.getElementById("appShell").classList.remove("hidden");
+      applyCalculatorLockUI();
       loadDayIntoUI(activeDate);
       applyLanguage();
     }
@@ -1502,19 +1307,14 @@
       msg.style.color = "var(--danger)";
       const email = document.getElementById("authEmail").value.trim();
       const password = document.getElementById("authPassword").value.trim();
-      if (!isValidDigitPassword(password)) {
-        msg.textContent = t("passwordDigitsError");
-        return;
-      }
+      if (!isValidDigitPassword(password)) return (msg.textContent = t("passwordDigitsError"));
       const { data, error } = await sb.auth.signInWithPassword({ email, password });
       if (error) return (msg.textContent = error.message);
 
-      if (currentUser && currentUser.id !== data.user.id) {
-        clearLocalAccountCache();
-      }
       currentUser = data.user;
       clearLocalAccountCache();
       await pullFromCloud();
+      await syncDeviceTrialAndSubscription();
       showApp();
     }
 
@@ -1524,10 +1324,7 @@
       msg.style.color = "var(--danger)";
       const email = document.getElementById("authEmail").value.trim();
       const password = document.getElementById("authPassword").value.trim();
-      if (!isValidDigitPassword(password)) {
-        msg.textContent = t("passwordDigitsError");
-        return;
-      }
+      if (!isValidDigitPassword(password)) return (msg.textContent = t("passwordDigitsError"));
       const { error } = await sb.auth.signUp({ email, password });
       if (error) return (msg.textContent = error.message);
       msg.style.color = "var(--primary)";
@@ -1539,13 +1336,8 @@
       const msg = document.getElementById("authMsg");
       msg.style.color = "var(--danger)";
       const email = document.getElementById("authEmail").value.trim();
-      if (!email) {
-        msg.textContent = t("enterEmailFirst");
-        return;
-      }
-      const { error } = await sb.auth.resetPasswordForEmail(email, {
-        redirectTo: window.location.origin + window.location.pathname
-      });
+      if (!email) return (msg.textContent = t("enterEmailFirst"));
+      const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: window.location.origin + window.location.pathname });
       if (error) return (msg.textContent = error.message);
       msg.style.color = "var(--primary)";
       msg.textContent = t("resetEmailSent");
@@ -1556,10 +1348,7 @@
       const msg = document.getElementById("authMsg");
       msg.style.color = "var(--danger)";
       const newPassword = document.getElementById("authPassword").value.trim();
-      if (!isValidDigitPassword(newPassword)) {
-        msg.textContent = t("passwordDigitsError");
-        return;
-      }
+      if (!isValidDigitPassword(newPassword)) return (msg.textContent = t("passwordDigitsError"));
       const { error } = await sb.auth.updateUser({ password: newPassword });
       if (error) return (msg.textContent = error.message);
       setRecoveryMode(false);
@@ -1568,11 +1357,11 @@
     }
 
     async function signOutOrLogin() {
-      if (sb) {
-        await sb.auth.signOut();
-      }
+      if (sb) await sb.auth.signOut();
       currentUser = null;
+      subscriptionInfo = { allowed: true, status: "trialing", reason: null, trialEndsAt: null, periodEnd: null };
       clearLocalAccountCache();
+      closePaywallModal();
       setRecoveryMode(false);
       updateAuthUI();
       document.getElementById("appShell").classList.add("hidden");
@@ -1584,7 +1373,7 @@
       const title = document.getElementById("accountEmailText");
       const sub = document.getElementById("accountSubText");
       if (currentUser) {
-        if (badge) badge.textContent = t("cloudSynced");
+        if (badge) badge.textContent = subscriptionInfo.allowed ? t("cloudSynced") : "Trial Locked";
         if (title) title.textContent = t("signedInAs", { email: currentUser.email });
         if (sub) sub.textContent = t("cloudSyncSub");
       } else {
@@ -1596,14 +1385,8 @@
 
     async function pullFromCloud() {
       if (!sb || !currentUser) return;
-      const { data, error } = await sb
-        .from("daily_records")
-        .select("*")
-        .eq("user_id", currentUser.id);
-      if (error) {
-        showToast(t("cloudPullFail", { msg: error.message }));
-        return;
-      }
+      const { data, error } = await sb.from("daily_records").select("*").eq("user_id", currentUser.id);
+      if (error) return showToast(t("cloudPullFail", { msg: error.message }));
       if (data) {
         data.forEach(row => {
           records[row.record_date] = {
@@ -1623,12 +1406,7 @@
 
     async function fetchDayFromCloud(date) {
       if (!sb || !currentUser) return null;
-      const { data, error } = await sb
-        .from("daily_records")
-        .select("*")
-        .eq("user_id", currentUser.id)
-        .eq("record_date", date)
-        .maybeSingle();
+      const { data, error } = await sb.from("daily_records").select("*").eq("user_id", currentUser.id).eq("record_date", date).maybeSingle();
       if (error || !data) return null;
       const mapped = {
         record_date: data.record_date,
@@ -1659,22 +1437,20 @@
         transactions: dayObj.transactions,
         updated_at: new Date().toISOString()
       }, { onConflict: "user_id,record_date" });
-
-      if (error) {
-        console.error("Supabase upsert error:", error);
-        return { ok: false, reason: error.message };
-      }
+      if (error) return { ok: false, reason: error.message };
       return { ok: true };
     }
 
-    // === 5. NAVIGATION & DATE SWITCHING ===
+    // === 5. NAVIGATION & GATING ===
     function goTab(tab) {
-      ["home", "balance", "profit", "analysis", "settings"].forEach(t => {
-        document.getElementById("tab-" + t).classList.toggle("hidden", t !== tab);
+      if ((tab === "balance" || tab === "profit") && currentUser && !subscriptionInfo.allowed) {
+        openPaywallModal();
+        return;
+      }
+      ["home", "balance", "profit", "analysis", "settings"].forEach(sec => {
+        document.getElementById("tab-" + sec).classList.toggle("hidden", sec !== tab);
       });
-      document.querySelectorAll(".nav-btn").forEach(b => {
-        b.classList.toggle("active", b.dataset.tab === tab);
-      });
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
       if (tab === "home") renderHome();
       if (tab === "analysis") renderAnalysis();
     }
@@ -1682,32 +1458,21 @@
     async function changeActiveDate(date) {
       activeDate = date;
       editingAmtTxId = null;
-      if (drafts[date] && hasContent(drafts[date])) {
-        viewMode = false;
-        loadDayIntoUI(date);
-        return;
-      }
+      if (drafts[date] && hasContent(drafts[date])) { viewMode = false; loadDayIntoUI(date); return; }
       if (currentUser && sb) await fetchDayFromCloud(date);
       viewMode = Boolean(records[date]);
       loadDayIntoUI(date);
     }
 
     function hasContent(d) {
-      if (!d) return false;
-      return (d.opening_cash || d.opening_terminal || d.cash_added || d.closing_cash || d.closing_terminal || d.personal_drawings || (d.transactions && d.transactions.length > 0));
+      return d && (d.opening_cash || d.opening_terminal || d.cash_added || d.closing_cash || d.closing_terminal || d.personal_drawings || (d.transactions && d.transactions.length > 0));
     }
 
-    function getActiveData(date) {
-      if (viewMode && records[date]) return records[date];
-      return getWorkingDay(date);
-    }
+    function getActiveData(date) { return (viewMode && records[date]) ? records[date] : getWorkingDay(date); }
 
     function enableEditMode() {
-      if (!records[activeDate]) {
-        viewMode = false;
-        loadDayIntoUI(activeDate);
-        return;
-      }
+      if (currentUser && !subscriptionInfo.allowed) return openPaywallModal();
+      if (!records[activeDate]) { viewMode = false; loadDayIntoUI(activeDate); return; }
       drafts[activeDate] = JSON.parse(JSON.stringify(records[activeDate]));
       saveLocal();
       viewMode = false;
@@ -1724,24 +1489,14 @@
     }
 
     function syncCashFlowsFromTransactions(day) {
-      const addedSum = day.transactions
-        .filter(t => t.side === "cash_added")
-        .reduce((sum, t) => sum + (Number(t.terminalAmount) || 0), 0);
-      const removedSum = day.transactions
-        .filter(t => t.side === "cash_removed")
-        .reduce((sum, t) => sum + (Number(t.terminalAmount) || 0), 0);
-
-      if (day.transactions.some(t => t.side === "cash_added")) {
-        day.cash_added = addedSum;
-        document.getElementById("c2AddedCash").value = addedSum || "";
-      }
-      if (day.transactions.some(t => t.side === "cash_removed")) {
-        day.personal_drawings = removedSum;
-        document.getElementById("c2Drawings").value = removedSum || "";
-      }
+      const addedSum = day.transactions.filter(t => t.side === "cash_added").reduce((sum, t) => sum + (Number(t.terminalAmount) || 0), 0);
+      const removedSum = day.transactions.filter(t => t.side === "cash_removed").reduce((sum, t) => sum + (Number(t.terminalAmount) || 0), 0);
+      if (day.transactions.some(t => t.side === "cash_added")) { day.cash_added = addedSum; document.getElementById("c2AddedCash").value = addedSum || ""; }
+      if (day.transactions.some(t => t.side === "cash_removed")) { day.personal_drawings = removedSum; document.getElementById("c2Drawings").value = removedSum || ""; }
     }
 
     function addTx(side) {
+      if (currentUser && !subscriptionInfo.allowed) return openPaywallModal();
       if (viewMode) return;
       const day = getWorkingDay(activeDate);
       const id = Date.now() + Math.floor(Math.random() * 1000);
@@ -1752,6 +1507,7 @@
     }
 
     function startEditAmt(id) {
+      if (currentUser && !subscriptionInfo.allowed) return openPaywallModal();
       if (viewMode) return;
       editingAmtTxId = id;
       renderCalc1();
@@ -1763,9 +1519,7 @@
       const tx = day.transactions.find(t => t.id === id);
       if (tx) {
         tx.terminalAmount = rawVal === "" ? "" : rawVal;
-        if (tx.side === "cash_added" || tx.side === "cash_removed") {
-          syncCashFlowsFromTransactions(day);
-        }
+        if (tx.side === "cash_added" || tx.side === "cash_removed") syncCashFlowsFromTransactions(day);
       }
       editingAmtTxId = null;
       saveLocal();
@@ -1789,9 +1543,7 @@
       const tx = day.transactions.find(t => t.id === id);
       if (!tx) return;
       tx[field] = value;
-      if (tx.side === "cash_added" || tx.side === "cash_removed") {
-        syncCashFlowsFromTransactions(day);
-      }
+      if (tx.side === "cash_added" || tx.side === "cash_removed") syncCashFlowsFromTransactions(day);
       saveLocal();
       renderCalc1();
       renderCalc2(false);
@@ -1801,10 +1553,8 @@
       let cash = Number(day.opening_cash) || 0;
       const hasAddedRow = day.transactions.some(t => t.side === "cash_added");
       const hasRemovedRow = day.transactions.some(t => t.side === "cash_removed");
-
       if (!hasAddedRow) cash += Number(day.cash_added) || 0;
       if (!hasRemovedRow) cash -= Number(day.personal_drawings) || 0;
-
       day.transactions.forEach(tx => {
         const amt = Number(tx.terminalAmount) || 0;
         if (tx.side === "cash_added") cash += amt;
@@ -1834,26 +1584,15 @@
     }
 
     function txMeta(side) {
-      if (side === "deposit") {
-        return { text: t("txSend"), badge: "tx-send", row: "is-send", amtClass: "amt-send",
-          icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>` };
-      }
-      if (side === "withdrawal") {
-        return { text: t("txWithdraw"), badge: "tx-withdrawal", row: "is-withdrawal", amtClass: "amt-withdrawal",
-          icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>` };
-      }
-      if (side === "cash_added") {
-        return { text: t("txAdded"), badge: "tx-added", row: "is-added", amtClass: "amt-added",
-          icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><line x1="12" x2="12" y1="5" y2="19"/><line x1="5" x2="19" y1="12" y2="12"/></svg>` };
-      }
-      return { text: t("txRemoved"), badge: "tx-removed", row: "is-removed", amtClass: "amt-removed",
-        icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><line x1="5" x2="19" y1="12" y2="12"/></svg>` };
+      if (side === "deposit") return { text: t("txSend"), badge: "tx-send", row: "is-send", amtClass: "amt-send", icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>` };
+      if (side === "withdrawal") return { text: t("txWithdraw"), badge: "tx-withdrawal", row: "is-withdrawal", amtClass: "amt-withdrawal", icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>` };
+      if (side === "cash_added") return { text: t("txAdded"), badge: "tx-added", row: "is-added", amtClass: "amt-added", icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><line x1="12" x2="12" y1="5" y2="19"/><line x1="5" x2="19" y1="12" y2="12"/></svg>` };
+      return { text: t("txRemoved"), badge: "tx-removed", row: "is-removed", amtClass: "amt-removed", icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><line x1="5" x2="19" y1="12" y2="12"/></svg>` };
     }
 
     function renderCalc1() {
       const day = getActiveData(activeDate);
       const disabledAttr = viewMode ? "disabled" : "";
-
       document.getElementById("savedViewBanner").classList.toggle("hidden", !viewMode);
       document.getElementById("savedViewDateText").textContent = activeDate;
       ["btnAddSend", "btnAddWithdraw", "btnAddCash", "btnAddRemoved", "btnSaveBalance", "c1OpeningCash", "c1ActualCash"].forEach(id => {
@@ -1876,62 +1615,21 @@
           const amt = Number(tx.terminalAmount) || 0;
           const showInput = !viewMode && (!hasAmt || editingAmtTxId === tx.id);
           const removeBtn = viewMode ? "" : `<button class="tx-remove" aria-label="Remove entry" onclick="removeTx(${tx.id})">✕</button>`;
-
           const amtSlot = showInput
-            ? `<input type="number" inputmode="decimal" id="tx-amt-${tx.id}" class="tx-amt-input ${meta.amtClass}"
-                value="${hasAmt ? tx.terminalAmount : ""}" placeholder="${t("amountPlaceholder")}"
-                onblur="commitAmt(${tx.id}, this.value)" onkeydown="if(event.key==='Enter'){this.blur();}" />`
+            ? `<input type="number" inputmode="decimal" id="tx-amt-${tx.id}" class="tx-amt-input ${meta.amtClass}" value="${hasAmt ? tx.terminalAmount : ""}" placeholder="${t("amountPlaceholder")}" onblur="commitAmt(${tx.id}, this.value)" onkeydown="if(event.key==='Enter'){this.blur();}" />`
             : `<button type="button" class="tx-amt-btn ${meta.amtClass}" ${disabledAttr} onclick="startEditAmt(${tx.id})">${fmt(amt)}</button>`;
 
           if (tx.side === "cash_added" || tx.side === "cash_removed") {
             const effect = tx.side === "cash_added" ? amt : -amt;
             const cashLine = hasAmt ? `${effect >= 0 ? "+" : ""}${fmt(effect)}` : t("cashTopUp");
-            return `
-              <div class="tx-row ${meta.row}">
-                <div class="tx-badge" aria-hidden="true">${meta.icon}</div>
-                <div class="tx-main">
-                  <div class="tx-top-line">
-                    <span class="tx-title">${meta.text}</span>
-                    <div class="tx-inline-wrap is-note">
-                      <span class="tx-inline-caption">${t("noteCaption")}</span>
-                      <input type="text" class="tx-note-box" ${disabledAttr} value="${tx.note || ""}" placeholder="${t("notePlaceholder")}" onchange="updateTx(${tx.id}, 'note', this.value)" />
-                    </div>
-                  </div>
-                  <div class="tx-sub-line"><span>${tx.side === "cash_added" ? t("cashInNotTx") : t("cashOutNotTx")}</span></div>
-                </div>
-                <div class="tx-right-col">
-                  <div class="tx-amount-slot">${amtSlot}<div class="tx-cash-sub ${meta.amtClass}">${cashLine}</div></div>
-                  ${removeBtn}
-                </div>
-              </div>`;
+            return `<div class="tx-row ${meta.row}"><div class="tx-badge">${meta.icon}</div><div class="tx-main"><div class="tx-top-line"><span class="tx-title">${meta.text}</span><div class="tx-inline-wrap is-note"><span class="tx-inline-caption">${t("noteCaption")}</span><input type="text" class="tx-note-box" ${disabledAttr} value="${tx.note || ""}" placeholder="${t("notePlaceholder")}" onchange="updateTx(${tx.id}, 'note', this.value)" /></div></div><div class="tx-sub-line"><span>${tx.side === "cash_added" ? t("cashInNotTx") : t("cashOutNotTx")}</span></div></div><div class="tx-right-col"><div class="tx-amount-slot">${amtSlot}<div class="tx-cash-sub ${meta.amtClass}">${cashLine}</div></div>${removeBtn}</div></div>`;
           }
 
           const preset = matchPreset(tx.side, amt);
           const eff = tx.skipCharge ? 0 : (tx.overrideCharge !== "" && tx.overrideCharge !== null && tx.overrideCharge !== undefined ? Number(tx.overrideCharge) : preset);
           const effect = tx.side === "deposit" ? (amt + eff) : -(amt - eff);
           const cashLine = hasAmt ? t("cashEffect", { sign: effect >= 0 ? "+" : "", amount: fmt(effect) }) : t("autoFee", { fee: preset });
-
-          return `
-            <div class="tx-row ${meta.row}">
-              <div class="tx-badge" aria-hidden="true">${meta.icon}</div>
-              <div class="tx-main">
-                <div class="tx-top-line">
-                  <span class="tx-title">${meta.text}</span>
-                  <div class="tx-inline-wrap is-fee">
-                    <span class="tx-inline-caption">${t("overrideCaption")}</span>
-                    <input type="number" inputmode="decimal" class="tx-fee-box ${meta.row}" ${tx.skipCharge || viewMode ? "disabled" : ""} value="${tx.overrideCharge}" placeholder="${t("autoPlaceholder")}" onchange="updateTx(${tx.id}, 'overrideCharge', this.value)" />
-                  </div>
-                </div>
-                <div class="tx-sub-line">
-                  <span>${t("autoFee", { fee: preset })}</span><span>·</span>
-                  <label class="skip-inline"><input type="checkbox" ${tx.skipCharge ? "checked" : ""} ${disabledAttr} onchange="updateTx(${tx.id}, 'skipCharge', this.checked)" />${t("skipCharge")}</label>
-                </div>
-              </div>
-              <div class="tx-right-col">
-                <div class="tx-amount-slot">${amtSlot}<div class="tx-cash-sub ${meta.amtClass}">${cashLine}</div></div>
-                ${removeBtn}
-              </div>
-            </div>`;
+          return `<div class="tx-row ${meta.row}"><div class="tx-badge">${meta.icon}</div><div class="tx-main"><div class="tx-top-line"><span class="tx-title">${meta.text}</span><div class="tx-inline-wrap is-fee"><span class="tx-inline-caption">${t("overrideCaption")}</span><input type="number" inputmode="decimal" class="tx-fee-box ${meta.row}" ${tx.skipCharge || viewMode ? "disabled" : ""} value="${tx.overrideCharge}" placeholder="${t("autoPlaceholder")}" onchange="updateTx(${tx.id}, 'overrideCharge', this.value)" /></div></div><div class="tx-sub-line"><span>${t("autoFee", { fee: preset })}</span><span>·</span><label class="skip-inline"><input type="checkbox" ${tx.skipCharge ? "checked" : ""} ${disabledAttr} onchange="updateTx(${tx.id}, 'skipCharge', this.checked)" />${t("skipCharge")}</label></div></div><div class="tx-right-col"><div class="tx-amount-slot">${amtSlot}<div class="tx-cash-sub ${meta.amtClass}">${cashLine}</div></div>${removeBtn}</div></div>`;
         }).join("");
       }
 
@@ -1945,8 +1643,7 @@
       const actualInput = document.getElementById("c1ActualCash").value;
       const banner = document.getElementById("c1VarianceBanner");
       if (actualInput === "") {
-        banner.className = "banner banner-warn";
-        banner.textContent = t("enterActualCash");
+        banner.className = "banner banner-warn"; banner.textContent = t("enterActualCash");
       } else {
         const diff = Number(actualInput) - expected;
         if (!viewMode) { day.closing_cash = Number(actualInput); saveLocal(); }
@@ -1969,27 +1666,21 @@
         day.personal_drawings = Number(document.getElementById("c2Drawings").value) || 0;
         saveLocal();
       }
-
       if (!isDayClosed(day)) {
         document.getElementById("c2NetChange").textContent = t("pendingClose");
         document.getElementById("c2AdjustedProfit").textContent = t("pendingClose");
         document.getElementById("c2NetProfit").textContent = "—";
         document.getElementById("c2StatusText").textContent = t("profitHeroPending");
-        renderHome();
-        return;
+        renderHome(); return;
       }
-
       const startVal = (day.opening_cash || 0) + (day.opening_terminal || 0) + (day.cash_added || 0);
       const endVal = (day.closing_cash || 0) + (day.closing_terminal || 0);
       const netChange = endVal - startVal;
       const adjusted = netChange + (day.personal_drawings || 0);
-
       document.getElementById("c2NetChange").textContent = fmt(netChange);
       document.getElementById("c2AdjustedProfit").textContent = fmt(adjusted);
       document.getElementById("c2NetProfit").textContent = fmt(adjusted);
-      document.getElementById("c2StatusText").textContent =
-        adjusted > 0 ? t("profitPositive") : (adjusted < 0 ? t("profitLoss") : t("profitEven"));
-
+      document.getElementById("c2StatusText").textContent = adjusted > 0 ? t("profitPositive") : (adjusted < 0 ? t("profitLoss") : t("profitEven"));
       renderHome();
     }
 
@@ -2003,32 +1694,21 @@
       document.getElementById("c2CloseCash").value = d.closing_cash || "";
       document.getElementById("c2CloseTerm").value = d.closing_terminal || "";
       document.getElementById("c2Drawings").value = d.personal_drawings || "";
-      renderCalc1();
-      renderCalc2(false);
+      renderCalc1(); renderCalc2(false);
     }
 
     async function saveCurrentDay() {
-      if (!currentUser || !sb) {
-        showToast(t("guestMode"));
-        signOutOrLogin();
-        return;
-      }
+      if (currentUser && !subscriptionInfo.allowed) return openPaywallModal();
+      if (!currentUser || !sb) { showToast(t("guestMode")); signOutOrLogin(); return; }
       const day = getWorkingDay(activeDate);
       syncCashFlowsFromTransactions(day);
       const snapshot = JSON.parse(JSON.stringify(day));
       records[activeDate] = snapshot;
-
       const res = await pushDayToCloud(snapshot);
       if (!res.ok) { saveLocal(); showToast(t("cloudSaveFail", { msg: res.reason })); return; }
       showToast(t("savedCloud"));
-
-      delete drafts[activeDate];
-      editingAmtTxId = null;
-      viewMode = false;
-      saveLocal();
-      loadDayIntoUI(activeDate);
-      renderHome();
-      renderAnalysis();
+      delete drafts[activeDate]; editingAmtTxId = null; viewMode = false;
+      saveLocal(); loadDayIntoUI(activeDate); renderHome(); renderAnalysis();
     }
 
     // === 8. HOME & ANALYSIS ===
@@ -2036,18 +1716,12 @@
       const todayDraft = (drafts[activeDate] && hasContent(drafts[activeDate])) ? drafts[activeDate] : null;
       const todayClosed = (records[activeDate] && isDayClosed(records[activeDate])) ? records[activeDate] : null;
       const fallbackClosed = getLatestClosedRecord(activeDate);
-
       const source = todayDraft || todayClosed || fallbackClosed || emptyDay(activeDate);
-      const cash = source === todayDraft
-        ? (Number(source.closing_cash) || getExpectedCash(source))
-        : (Number(source.closing_cash) || 0);
+      const cash = source === todayDraft ? (Number(source.closing_cash) || getExpectedCash(source)) : (Number(source.closing_cash) || 0);
       const machine = Number(source.closing_terminal) || Number(source.opening_terminal) || 0;
-      const totalMoney = cash + machine;
-
       document.getElementById("homeCash").textContent = fmt(cash);
       document.getElementById("homeMachine").textContent = fmt(machine);
-      document.getElementById("homeTotalMoney").textContent = fmt(totalMoney);
-
+      document.getElementById("homeTotalMoney").textContent = fmt(cash + machine);
       if (isDayClosed(source)) {
         const startVal = (source.opening_cash || 0) + (source.opening_terminal || 0) + (source.cash_added || 0);
         const profit = (Number(source.closing_cash || 0) + Number(source.closing_terminal || 0)) - startVal + (source.personal_drawings || 0);
@@ -2056,7 +1730,6 @@
       } else {
         document.getElementById("homeProfitBadge").textContent = t("profitPending");
       }
-
       const listSource = todayDraft || records[activeDate] || emptyDay(activeDate);
       const list = document.getElementById("homeRecentList");
       if (!listSource.transactions.length) {
@@ -2073,18 +1746,13 @@
             const eff = tx.skipCharge ? 0 : (tx.overrideCharge !== "" && tx.overrideCharge !== null && tx.overrideCharge !== undefined ? Number(tx.overrideCharge) : preset);
             effect = tx.side === "deposit" ? (amt + eff) : -(amt - eff);
           }
-          return `<div class="stat-row">
-            <span><span class="tx-type ${meta.badge}" style="margin-right:6px;">${meta.text}</span><span class="${meta.amtClass}">${fmt(amt)}</span></span>
-            <span class="${meta.amtClass}">${effect >= 0 ? "+" : ""}${fmt(effect)}</span>
-          </div>`;
+          return `<div class="stat-row"><span><span class="tx-type ${meta.badge}" style="margin-right:6px;">${meta.text}</span><span class="${meta.amtClass}">${fmt(amt)}</span></span><span class="${meta.amtClass}">${effect >= 0 ? "+" : ""}${fmt(effect)}</span></div>`;
         }).join("");
       }
     }
 
     function openAnalysisPreset(days, navigate = true) {
-      const end = new Date();
-      const start = new Date();
-      start.setDate(end.getDate() - (days - 1));
+      const end = new Date(); const start = new Date(); start.setDate(end.getDate() - (days - 1));
       document.getElementById("rangeStart").value = start.toISOString().slice(0, 10);
       document.getElementById("rangeEnd").value = end.toISOString().slice(0, 10);
       renderAnalysis();
@@ -2092,27 +1760,19 @@
     }
 
     function renderAnalysis() {
-      const s = document.getElementById("rangeStart").value;
-      const e = document.getElementById("rangeEnd").value;
+      const s = document.getElementById("rangeStart").value; const e = document.getElementById("rangeEnd").value;
       const keys = Object.keys(records).filter(d => d >= s && d <= e).sort();
       const closedKeys = keys.filter(k => isDayClosed(records[k]));
-
       document.getElementById("anDaysCount").textContent = t("daysSummary", { count: keys.length, closed: closedKeys.length });
       if (!keys.length) {
-        document.getElementById("anInitial").textContent = "₦0";
-        document.getElementById("anFinal").textContent = "₦0";
-        document.getElementById("anChange").textContent = "₦0";
-        renderHistoryList(keys);
-        return;
+        document.getElementById("anInitial").textContent = "₦0"; document.getElementById("anFinal").textContent = "₦0"; document.getElementById("anChange").textContent = "₦0";
+        renderHistoryList(keys); return;
       }
-
       const first = records[keys[0]];
       const initialMoney = (first.opening_cash || 0) + (first.opening_terminal || 0);
       document.getElementById("anInitial").textContent = fmt(initialMoney);
-
       if (!closedKeys.length) {
-        document.getElementById("anFinal").textContent = t("pendingClose");
-        document.getElementById("anChange").textContent = t("pendingClose");
+        document.getElementById("anFinal").textContent = t("pendingClose"); document.getElementById("anChange").textContent = t("pendingClose");
       } else {
         const lastClosed = records[closedKeys[closedKeys.length - 1]];
         const finalMoney = (lastClosed.closing_cash || 0) + (lastClosed.closing_terminal || 0);
@@ -2120,17 +1780,13 @@
         document.getElementById("anFinal").textContent = fmt(finalMoney);
         document.getElementById("anChange").textContent = (change >= 0 ? "+" : "") + fmt(change);
       }
-
       renderHistoryList(keys);
     }
 
     function renderHistoryList(keys) {
       const list = document.getElementById("anHistoryList");
       if (!list) return;
-      if (!keys.length) {
-        list.innerHTML = `<div class="muted">${t("noSavedRange")}</div>`;
-        return;
-      }
+      if (!keys.length) { list.innerHTML = `<div class="muted">${t("noSavedRange")}</div>`; return; }
       list.innerHTML = [...keys].reverse().map(date => {
         const d = records[date];
         const txCount = (d.transactions || []).filter(t => isCustomerTx(t.side)).length;
@@ -2142,37 +1798,21 @@
           const profit = endMoney - startMoney + (d.personal_drawings || 0);
           summary = t("historySummary", { count: txCount, profit: fmt(profit), total: fmt(endMoney) });
         }
-        return `
-          <div class="stat-row">
-            <div style="min-width:0;">
-              <div class="bold">${date}</div>
-              <div class="history-meta">${summary}</div>
-            </div>
-            <button class="btn btn-outline btn-xs" onclick="openSavedDay('${date}')">${t("openBtn")}</button>
-          </div>`;
+        return `<div class="stat-row"><div style="min-width:0;"><div class="bold">${date}</div><div class="history-meta">${summary}</div></div><button class="btn btn-outline btn-xs" onclick="openSavedDay('${date}')">${t("openBtn")}</button></div>`;
       }).join("");
     }
 
     async function openSavedDay(date) {
-      activeDate = date;
-      editingAmtTxId = null;
-      document.getElementById("activeDate").value = date;
+      activeDate = date; editingAmtTxId = null; document.getElementById("activeDate").value = date;
       if (currentUser && sb) await fetchDayFromCloud(date);
-      viewMode = Boolean(records[date]);
-      loadDayIntoUI(date);
-      goTab("balance");
+      viewMode = Boolean(records[date]); loadDayIntoUI(date); goTab("balance");
     }
 
     // === 9. TIERS & SETTINGS ===
     function renderTiers() {
       const list = document.getElementById("tierList");
       if (!list) return;
-      list.innerHTML = tiers.map((tier, i) => `
-        <div class="stat-row">
-          <span>${t("tierUpTo", { side: tier.side === "deposit" ? t("txSend") : t("txWithdraw"), max: `<span class="amt-text">${fmt(tier.max)}</span>` })}</span>
-          <span><strong class="amt-text" style="margin-right:8px;">${fmt(tier.fee)}</strong>
-          <button style="background:none;border:none;color:var(--danger);cursor:pointer;" onclick="removeTier(${i})">✕</button></span>
-        </div>`).join("");
+      list.innerHTML = tiers.map((tier, i) => `<div class="stat-row"><span>${t("tierUpTo", { side: tier.side === "deposit" ? t("txSend") : t("txWithdraw"), max: `<span class="amt-text">${fmt(tier.max)}</span>` })}</span><span><strong class="amt-text" style="margin-right:8px;">${fmt(tier.fee)}</strong><button style="background:none;border:none;color:var(--danger);cursor:pointer;" onclick="removeTier(${i})">✕</button></span></div>`).join("");
     }
 
     function addTier() {
@@ -2180,30 +1820,11 @@
       const max = Number(document.getElementById("newTierMax").value);
       const fee = Number(document.getElementById("newTierFee").value);
       if (!max || isNaN(fee)) return;
-      tiers.push({ side, max, fee });
-      saveLocal();
-      renderTiers();
-      renderCalc1();
-      document.getElementById("newTierMax").value = "";
-      document.getElementById("newTierFee").value = "";
+      tiers.push({ side, max, fee }); saveLocal(); renderTiers(); renderCalc1();
+      document.getElementById("newTierMax").value = ""; document.getElementById("newTierFee").value = "";
     }
 
-    function removeTier(i) {
-      tiers.splice(i, 1);
-      saveLocal();
-      renderTiers();
-      renderCalc1();
-    }
-
-    function clearCurrentDraft() {
-      if (!confirm(t("confirmClear"))) return;
-      delete drafts[activeDate];
-      editingAmtTxId = null;
-      viewMode = false;
-      saveLocal();
-      loadDayIntoUI(activeDate);
-      showToast(t("screenCleared"));
-    }
+    function removeTier(i) { tiers.splice(i, 1); saveLocal(); renderTiers(); renderCalc1(); }
 
     initApp();
   </script>
