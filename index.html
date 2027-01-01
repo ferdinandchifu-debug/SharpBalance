@@ -130,7 +130,7 @@
       margin-top: -1px;
     }
 
-    /* Payment Modal */
+    /* Payment & Tutorial Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -141,6 +141,7 @@
       justify-content: center;
       padding: 16px;
     }
+    .modal-backdrop.is-tutorial { z-index: 65; }
     .modal-card {
       width: 100%;
       max-width: 420px;
@@ -150,6 +151,32 @@
       padding: 18px;
       box-shadow: 0 20px 44px rgba(11, 18, 32, 0.25);
     }
+    .tut-step-pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--hero-tint);
+      color: var(--primary-dark);
+      border: 1px solid var(--hero-border);
+      margin-bottom: 8px;
+    }
+    .tut-bullets {
+      margin: 10px 0 14px;
+      padding-left: 18px;
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--text);
+    }
+    .tut-bullets li { margin-bottom: 6px; }
+    .tut-nav {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-top: 10px;
+    }
+    .tut-nav .btn { flex: 1; }
 
     /* Sticky Terminal Transactions header */
     .tx-header-sticky {
@@ -274,6 +301,7 @@
 
     .tx-inline-wrap { display: inline-flex; flex-direction: column; align-items: center; margin-left: auto; min-width: 0; flex-shrink: 0; }
     .tx-inline-wrap.is-fee { width: 64px; }
+    .tx-inline-wrap.is-note { width: 84px; }
     .tx-inline-caption { display: block; width: 100%; font-size: 9.5px; font-weight: 700; line-height: 1.1; letter-spacing: 0.02em; color: var(--muted); text-align: center; margin-bottom: 2px; white-space: nowrap; }
     .tx-row .tx-fee-box, .tx-row .tx-note-box { width: 100% !important; min-width: 0 !important; min-height: 30px !important; height: 30px !important; padding: 2px 6px !important; border-radius: 9px !important; border: 1px solid var(--border); background: var(--surface-subtle); font-size: 12px !important; font-weight: 700 !important; color: var(--text); }
     .tx-row .tx-fee-box { font-weight: 800 !important; text-align: center; }
@@ -729,6 +757,20 @@
             <button class="btn btn-primary" style="margin-top:8px;" onclick="addTier()" data-i18n="addTier">+ Add Tier</button>
           </div>
 
+          <!-- App Tutorial Replay -->
+          <div class="settings-row" onclick="openTutorial(0)">
+            <span class="settings-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" x2="12.01" y1="17" y2="17"/>
+              </svg>
+            </span>
+            <div class="settings-meta">
+              <div class="settings-title" data-i18n="tutorialTitle">How It Works (Tutorial)</div>
+              <div class="settings-sub" data-i18n="tutorialSub">Charge tiers, overrides, balancing &amp; profit</div>
+            </div>
+            <span class="settings-chevron">›</span>
+          </div>
+
           <!-- Language -->
           <div class="settings-row" style="cursor:default;">
             <span class="settings-icon" aria-hidden="true">
@@ -833,6 +875,23 @@
     </div>
   </div>
 
+  <!-- 4-STEP TUTORIAL MODAL -->
+  <div id="tutorialModal" class="modal-backdrop is-tutorial hidden" role="dialog" aria-modal="true" aria-labelledby="tutTitle">
+    <div class="modal-card">
+      <div class="tut-step-pill" id="tutStepBadge">Step 1 of 4</div>
+      <div class="brand" style="font-size:20px;" id="tutTitle">Set Your Charge Tiers</div>
+      <ul class="tut-bullets" id="tutBullets"></ul>
+      <button type="button" class="btn btn-outline btn-sm hidden" id="tutActionBtn" onclick="runTutorialAction()"></button>
+      <div class="tut-nav">
+        <button type="button" class="btn btn-outline btn-sm" id="tutPrevBtn" onclick="prevTutorialStep()">Back</button>
+        <button type="button" class="btn btn-primary btn-sm" id="tutNextBtn" onclick="nextTutorialStep()">Next</button>
+      </div>
+      <div style="text-align:center; margin-top:8px;">
+        <button type="button" class="link-btn" id="tutSkipBtn" onclick="dismissTutorial(true)">Skip Tutorial</button>
+      </div>
+    </div>
+  </div>
+
   <div id="toast" class="toast hidden"></div>
 
   <script>
@@ -902,6 +961,25 @@
         historySummary: "{count} tx • Profit {profit} • Total {total}", openBtn: "Open",
         tiersTitle: "My Charge Tiers", tiersSub: "Manage transaction charges", tierUpTo: "{side} up to {max}",
         maxPlaceholder: "Max ₦", feePlaceholder: "Fee ₦", addTier: "+ Add Tier",
+        tutorialTitle: "How It Works (Tutorial)", tutorialSub: "Charge tiers, overrides, balancing & profit",
+        tutStepBadge: "Step {step} of {total}", tutBack: "Back", tutNext: "Next", tutDone: "Done", tutSkip: "Skip Tutorial",
+        tutOpenTiers: "Open My Charge Tiers", tutOpenBalance: "Open Balance Cash", tutOpenProfit: "Open Profit Calc", tutOpenAnalysis: "Open Analysis",
+        tut1Title: "1. Set Your Charge Tiers",
+        tut1B1: "Open Settings → My Charge Tiers before logging transactions.",
+        tut1B2: "Add your fee brackets for Send/Bills and Withdrawal (for example, up to ₦5,000 → ₦100).",
+        tut1B3: "SharpBalance uses these tiers automatically to calculate Auto ₦ on every transaction.",
+        tut2Title: "2. Balance Cash & Override Charges",
+        tut2B1: "Enter Opening Cash, then tap + Send/Bills, + Withdrawal, + Added cash, or + Money removed.",
+        tut2B2: "If you charged a different fee than your tier, type the actual fee into Override (or tick Skip charge if no fee was collected).",
+        tut2B3: "For Added cash and Money removed, type the reason in the Note box under the amount—they are not counted as customer transactions.",
+        tut2B4: "Enter Actual Counted Cash at the bottom to spot shortages or surpluses.",
+        tut3Title: "3. Profit Calc (End of Day)",
+        tut3B1: "Confirm your Opening Cash, Opening Terminal Balance, and Additional Cash Brought In.",
+        tut3B2: "Enter Final Cash at Hand, Closing Terminal Balance, and any Money Removed / Expenses.",
+        tut3B3: "Review Net Stand Growth and Business Profit (adjusted) before closing.",
+        tut4Title: "4. Save Day & Analysis",
+        tut4B1: "Tap Save Day to sync your records to Supabase Cloud.",
+        tut4B2: "Use Analysis (1W, 1M, 6M, 1Y, or custom dates) to review past days and reopen any saved record.",
         languageTitle: "Language", languageSub: "English, Hausa, Français",
         helpTitle: "Help & Support", helpSub: "Chat on WhatsApp · 09137239611",
         aboutTitle: "About SharpBalance", copyrightShort: "© 2026 Ferdicop Global enterprise",
@@ -951,7 +1029,27 @@
         daysSummary: "Rana {count} ({closed} an rufe)", savedDays: "Ranakun da Aka Ajiye", noSavedRange: "Babu bayani.",
         unclosed: "Ba a rufe ba", historySummary: "{count} tx • Riba {profit} • Jimilla {total}", openBtn: "Buɗe",
         tiersTitle: "Tsarin Caji", tiersSub: "Sarrafa caji", tierUpTo: "{side} har zuwa {max}", maxPlaceholder: "Max ₦",
-        feePlaceholder: "Caji ₦", addTier: "+ Ƙara Tsari", languageTitle: "Harshe", languageSub: "English, Hausa, Français",
+        feePlaceholder: "Caji ₦", addTier: "+ Ƙara Tsari",
+        tutorialTitle: "Yadda Ake Amfani (Koyarwa)", tutorialSub: "Tsarin caji, canza caji, daidaitawa da riba",
+        tutStepBadge: "Mataki {step} na {total}", tutBack: "Baya", tutNext: "Gaba", tutDone: "An gama", tutSkip: "Tsallake",
+        tutOpenTiers: "Buɗe Tsarin Caji", tutOpenBalance: "Buɗe Daidaita Kuɗi", tutOpenProfit: "Buɗe Lissafin Riba", tutOpenAnalysis: "Buɗe Nazari",
+        tut1Title: "1. Saita Tsarin Caji",
+        tut1B1: "Buɗe Saituna → Tsarin Caji kafin fara rubuta ma'amaloli.",
+        tut1B2: "Ƙara cajin Aika/Lissafi da Cira (misali, har zuwa ₦5,000 → ₦100).",
+        tut1B3: "SharpBalance yana amfani da su ta atomatik don lissafin Atomatik ₦.",
+        tut2Title: "2. Daidaita Kuɗi & Canza Caji",
+        tut2B1: "Shigar da Kuɗin Farawa, sannan danna + Aika, + Cira, + Ƙarin kuɗi, ko + Cire.",
+        tut2B2: "Idan cajin ya bambanta, rubuta adadin a Canza (ko alama Tsallake caji).",
+        tut2B3: "A Ƙarin kuɗi da Cire, rubuta dalili a Bayani a ƙarƙashin adadin.",
+        tut2B4: "Shigar da Kuɗin da aka ƙidaya a ƙasa don ganin ragi ko ƙari.",
+        tut3Title: "3. Lissafin Riba",
+        tut3B1: "Tabbatar da Kuɗin Farawa, Na'ura, da Ƙarin Kuɗi.",
+        tut3B2: "Shigar da Kuɗin Ƙarshe, Rufe Na'ura, da Kuɗin da Aka Cire.",
+        tut3B3: "Duba Cigaban Kasuwanci da Ribarmu kafin rufewa.",
+        tut4Title: "4. Ajiye Rana & Nazari",
+        tut4B1: "Danna Ajiye Rana don adanawa a girgije.",
+        tut4B2: "Yi amfani da Nazari don duba ranakun da suka gabata.",
+        languageTitle: "Harshe", languageSub: "English, Hausa, Français",
         helpTitle: "Taimako", helpSub: "WhatsApp · 09137239611", aboutTitle: "Game da SharpBalance",
         copyrightShort: "© 2026 Ferdicop Global enterprise", copyrightFull: "© 2026 Ferdicop Global enterprise.",
         builtBy: "CharifedTechAcademy", confirmClear: "A share?", screenCleared: "An share.",
@@ -997,7 +1095,27 @@
         daysSummary: "{count} jour(s) ({closed} clôturé(s))", savedDays: "Jours enregistrés", noSavedRange: "Aucun jour.",
         unclosed: "Non clôturé", historySummary: "{count} tx • Profit {profit} • Total {total}", openBtn: "Ouvrir",
         tiersTitle: "Paliers", tiersSub: "Frais", tierUpTo: "{side} jusqu'à {max}", maxPlaceholder: "Max ₦",
-        feePlaceholder: "Frais ₦", addTier: "+ Ajouter", languageTitle: "Langue", languageSub: "English, Hausa, Français",
+        feePlaceholder: "Frais ₦", addTier: "+ Ajouter",
+        tutorialTitle: "Guide rapide (Tutoriel)", tutorialSub: "Paliers, ajustement, solde et profit",
+        tutStepBadge: "Étape {step} sur {total}", tutBack: "Retour", tutNext: "Suivant", tutDone: "Terminé", tutSkip: "Passer",
+        tutOpenTiers: "Ouvrir Paliers", tutOpenBalance: "Ouvrir Solde", tutOpenProfit: "Ouvrir Profit", tutOpenAnalysis: "Ouvrir Analyse",
+        tut1Title: "1. Configurer les paliers",
+        tut1B1: "Ouvrez Paramètres → Paliers avant de saisir des opérations.",
+        tut1B2: "Ajoutez vos frais pour Envoi et Retrait (ex. jusqu'à ₦5,000 → ₦100).",
+        tut1B3: "SharpBalance calcule Auto ₦ automatiquement.",
+        tut2Title: "2. Équilibrer & Ajuster les frais",
+        tut2B1: "Saisissez l'Ouverture, puis ajoutez Envoi, Retrait, Ajout ou Retiré.",
+        tut2B2: "Pour un frais différent, saisissez Ajuster (ou cochez Sans frais).",
+        tut2B3: "Pour Ajout et Retiré, ajoutez la note sous le montant.",
+        tut2B4: "Saisissez les Espèces comptées pour voir l'écart.",
+        tut3Title: "3. Calcul du profit",
+        tut3B1: "Vérifiez Ouverture, Terminal et Ajout.",
+        tut3B2: "Saisissez Clôture, Terminal clôture et Retiré.",
+        tut3B3: "Consultez Croissance et Profit ajusté.",
+        tut4Title: "4. Enregistrer & Analyse",
+        tut4B1: "Touchez Enregistrer pour synchroniser avec le cloud.",
+        tut4B2: "Utilisez Analyse pour consulter l'historique.",
+        languageTitle: "Langue", languageSub: "English, Hausa, Français",
         helpTitle: "Aide", helpSub: "WhatsApp · 09137239611", aboutTitle: "À propos",
         copyrightShort: "© 2026 Ferdicop Global enterprise", copyrightFull: "© 2026 Ferdicop Global enterprise.",
         builtBy: "CharifedTechAcademy", confirmClear: "Effacer ?", screenCleared: "Effacé.",
@@ -1037,6 +1155,7 @@
       renderCalc2(false);
       renderHome();
       renderAnalysis();
+      if (isTutorialOpen()) renderTutorialStep();
     }
 
     function setLanguage(lang) {
@@ -1045,10 +1164,12 @@
       applyLanguage();
     }
 
-    function toggleTierDrawer() {
+    function toggleTierDrawer(forceOpen = false) {
       const drawer = document.getElementById("tierDrawer");
       const row = document.getElementById("tierRow");
-      const expanded = drawer.classList.toggle("hidden") === false;
+      if (!drawer) return;
+      const expanded = forceOpen ? true : drawer.classList.toggle("hidden") === false;
+      drawer.classList.toggle("hidden", !expanded);
       if (row) row.setAttribute("aria-expanded", String(expanded));
     }
 
@@ -1057,6 +1178,122 @@
       const row = document.getElementById("aboutRow");
       const expanded = drawer.classList.toggle("hidden") === false;
       if (row) row.setAttribute("aria-expanded", String(expanded));
+    }
+
+    // === 2B. 4-STEP TUTORIAL ===
+    const TUTORIAL_KEY = "sb_tutorial_done_v1";
+    let tutorialStepIndex = 0;
+
+    const TUTORIAL_STEPS = [
+      {
+        titleKey: "tut1Title",
+        bullets: ["tut1B1", "tut1B2", "tut1B3"],
+        actionLabelKey: "tutOpenTiers",
+        action: () => {
+          goTab("settings");
+          toggleTierDrawer(true);
+          const row = document.getElementById("tierRow");
+          if (row) row.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      },
+      {
+        titleKey: "tut2Title",
+        bullets: ["tut2B1", "tut2B2", "tut2B3", "tut2B4"],
+        actionLabelKey: "tutOpenBalance",
+        action: () => goTab("balance")
+      },
+      {
+        titleKey: "tut3Title",
+        bullets: ["tut3B1", "tut3B2", "tut3B3"],
+        actionLabelKey: "tutOpenProfit",
+        action: () => goTab("profit")
+      },
+      {
+        titleKey: "tut4Title",
+        bullets: ["tut4B1", "tut4B2"],
+        actionLabelKey: "tutOpenAnalysis",
+        action: () => goTab("analysis")
+      }
+    ];
+
+    function hasSeenTutorial() {
+      try { return localStorage.getItem(TUTORIAL_KEY) === "1"; } catch (_) { return false; }
+    }
+
+    function markTutorialSeen() {
+      try { localStorage.setItem(TUTORIAL_KEY, "1"); } catch (_) {}
+    }
+
+    function isTutorialOpen() {
+      const el = document.getElementById("tutorialModal");
+      return Boolean(el && !el.classList.contains("hidden"));
+    }
+
+    function isPaywallOpen() {
+      const el = document.getElementById("paywallModal");
+      return Boolean(el && !el.classList.contains("hidden"));
+    }
+
+    function renderTutorialStep() {
+      const total = TUTORIAL_STEPS.length;
+      tutorialStepIndex = Math.max(0, Math.min(total - 1, tutorialStepIndex));
+      const step = TUTORIAL_STEPS[tutorialStepIndex];
+
+      document.getElementById("tutStepBadge").textContent = t("tutStepBadge", { step: tutorialStepIndex + 1, total });
+      document.getElementById("tutTitle").textContent = t(step.titleKey);
+      document.getElementById("tutBullets").innerHTML = step.bullets.map(k => `<li>${t(k)}</li>`).join("");
+
+      const actionBtn = document.getElementById("tutActionBtn");
+      if (step.actionLabelKey && step.action) {
+        actionBtn.textContent = t(step.actionLabelKey);
+        actionBtn.classList.remove("hidden");
+      } else {
+        actionBtn.classList.add("hidden");
+      }
+
+      const prevBtn = document.getElementById("tutPrevBtn");
+      prevBtn.textContent = t("tutBack");
+      prevBtn.disabled = tutorialStepIndex === 0;
+
+      const nextBtn = document.getElementById("tutNextBtn");
+      nextBtn.textContent = tutorialStepIndex === total - 1 ? t("tutDone") : t("tutNext");
+
+      document.getElementById("tutSkipBtn").textContent = t("tutSkip");
+    }
+
+    function openTutorial(startStep = 0) {
+      if (isPaywallOpen()) return;
+      tutorialStepIndex = Number(startStep) || 0;
+      renderTutorialStep();
+      document.getElementById("tutorialModal").classList.remove("hidden");
+    }
+
+    function prevTutorialStep() {
+      if (tutorialStepIndex > 0) {
+        tutorialStepIndex -= 1;
+        renderTutorialStep();
+      }
+    }
+
+    function nextTutorialStep() {
+      if (tutorialStepIndex < TUTORIAL_STEPS.length - 1) {
+        tutorialStepIndex += 1;
+        renderTutorialStep();
+      } else {
+        dismissTutorial(true);
+      }
+    }
+
+    function runTutorialAction() {
+      const step = TUTORIAL_STEPS[tutorialStepIndex];
+      const action = step && step.action;
+      dismissTutorial(false);
+      if (typeof action === "function") action();
+    }
+
+    function dismissTutorial(markDone = true) {
+      if (markDone) markTutorialSeen();
+      document.getElementById("tutorialModal").classList.add("hidden");
     }
 
     // === 3. STATE & SUBSCRIPTION / DEVICE TRIAL ===
@@ -1216,6 +1453,7 @@
     }
 
     function openPaywallModal(customReason) {
+      dismissTutorial(false);
       const titleEl = document.getElementById("paywallTitle");
       const reasonEl = document.getElementById("paywallReason");
       if (titleEl) titleEl.textContent = "Unlock POS Calculators";
@@ -1338,6 +1576,7 @@
 
       sb.auth.onAuthStateChange((event) => {
         if (event === "PASSWORD_RECOVERY") {
+          dismissTutorial(false);
           document.getElementById("appShell").classList.add("hidden");
           document.getElementById("gatewayView").classList.add("hidden");
           document.getElementById("authView").classList.remove("hidden");
@@ -1353,13 +1592,13 @@
         currentUser = session.user;
         await pullFromCloud();
         await syncDeviceTrialAndSubscription();
-        showApp();
+        showApp(true);
         return;
       }
       document.getElementById("gatewayView").classList.remove("hidden");
     }
 
-    function showApp() {
+    function showApp(allowAutoTutorial = false) {
       if (!currentUser) {
         document.getElementById("appShell").classList.add("hidden");
         document.getElementById("authView").classList.remove("hidden");
@@ -1372,6 +1611,9 @@
       applyCalculatorLockUI();
       loadDayIntoUI(activeDate);
       applyLanguage();
+      if (allowAutoTutorial && !hasSeenTutorial() && !isPaywallOpen()) {
+        openTutorial(0);
+      }
     }
 
     async function handleLogin() {
@@ -1388,7 +1630,7 @@
       clearLocalAccountCache();
       await pullFromCloud();
       await syncDeviceTrialAndSubscription();
-      showApp();
+      showApp(true);
     }
 
     async function handleSignup() {
@@ -1435,6 +1677,7 @@
       subscriptionInfo = { allowed: true, status: "trialing", reason: null, trialEndsAt: null, periodEnd: null };
       clearLocalAccountCache();
       closePaywallModal();
+      dismissTutorial(false);
       setRecoveryMode(false);
       updateAuthUI();
       document.getElementById("appShell").classList.add("hidden");
