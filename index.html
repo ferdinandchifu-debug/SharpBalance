@@ -80,6 +80,11 @@
       font-size: 11px; font-weight: 700; padding: 5px 11px; border-radius: 999px;
       background: var(--hero-tint); color: var(--primary-dark); border: 1px solid var(--hero-border); white-space: nowrap;
     }
+    .status-pill.is-demo {
+      background: var(--warn-bg);
+      color: var(--warn);
+      border-color: var(--warn-border);
+    }
 
     /* Trial & Lock Banners */
     .trial-notice {
@@ -130,7 +135,7 @@
       margin-top: -1px;
     }
 
-    /* Payment & Tutorial Modals */
+    /* Payment Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -141,7 +146,6 @@
       justify-content: center;
       padding: 16px;
     }
-    .modal-backdrop.is-tutorial { z-index: 65; }
     .modal-card {
       width: 100%;
       max-width: 420px;
@@ -151,32 +155,107 @@
       padding: 18px;
       box-shadow: 0 20px 44px rgba(11, 18, 32, 0.25);
     }
-    .tut-step-pill {
-      display: inline-block;
-      font-size: 11px;
+
+    /* Interactive Demo Spotlight & Hand Pointer */
+    body.demo-active .topbar,
+    body.demo-active .bottom-nav {
+      z-index: 70;
+    }
+    .demo-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 18, 32, 0.58);
+      z-index: 65;
+      pointer-events: auto;
+    }
+    .demo-spotlight-target {
+      position: relative !important;
+      z-index: 76 !important;
+      box-shadow: 0 0 0 4px #fde68a, 0 0 0 8px rgba(6, 78, 49, 0.45) !important;
+      border-radius: 14px;
+      background: var(--card);
+      scroll-margin-top: calc(88px + env(safe-area-inset-top, 0px));
+      scroll-margin-bottom: calc(180px + env(safe-area-inset-bottom, 0px));
+    }
+    .demo-hand {
+      position: fixed;
+      z-index: 80;
+      width: 46px;
+      height: 46px;
+      border-radius: 999px;
+      background: #fde68a;
+      color: #0b1220;
+      border: 2px solid var(--primary-dark);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      line-height: 1;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      animation: demoTap 1.05s ease-in-out infinite;
+    }
+    @keyframes demoTap {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); }
+      50% { transform: translate(-50%, -34%) scale(0.86); }
+    }
+    .demo-tooltip {
+      position: fixed;
+      left: 14px;
+      right: 14px;
+      max-width: 452px;
+      margin: 0 auto;
+      z-index: 82;
+      background: var(--card);
+      border: 2px solid var(--primary);
+      border-radius: 18px;
+      padding: 12px 14px;
+      box-shadow: 0 16px 36px rgba(11, 18, 32, 0.32);
+    }
+    .demo-tooltip-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .demo-step-tag {
+      font-size: 10.5px;
       font-weight: 800;
-      padding: 4px 10px;
+      padding: 2px 8px;
       border-radius: 999px;
       background: var(--hero-tint);
       color: var(--primary-dark);
       border: 1px solid var(--hero-border);
-      margin-bottom: 8px;
     }
-    .tut-bullets {
-      margin: 10px 0 14px;
-      padding-left: 18px;
+    .demo-exit-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 700;
+      text-decoration: underline;
+      cursor: pointer;
+      padding: 2px 4px;
+    }
+    .demo-tooltip-text {
       font-size: 13px;
-      line-height: 1.55;
+      font-weight: 700;
       color: var(--text);
+      line-height: 1.38;
     }
-    .tut-bullets li { margin-bottom: 6px; }
-    .tut-nav {
+    .demo-tooltip-actions {
       display: flex;
       gap: 8px;
-      align-items: center;
-      margin-top: 10px;
+      margin-top: 9px;
     }
-    .tut-nav .btn { flex: 1; }
+    .demo-tooltip-actions .btn {
+      flex: 1;
+      min-height: 34px;
+      padding: 6px 10px;
+      font-size: 12px;
+    }
 
     /* Sticky Terminal Transactions header */
     .tx-header-sticky {
@@ -301,7 +380,6 @@
 
     .tx-inline-wrap { display: inline-flex; flex-direction: column; align-items: center; margin-left: auto; min-width: 0; flex-shrink: 0; }
     .tx-inline-wrap.is-fee { width: 64px; }
-    .tx-inline-wrap.is-note { width: 84px; }
     .tx-inline-caption { display: block; width: 100%; font-size: 9.5px; font-weight: 700; line-height: 1.1; letter-spacing: 0.02em; color: var(--muted); text-align: center; margin-bottom: 2px; white-space: nowrap; }
     .tx-row .tx-fee-box, .tx-row .tx-note-box { width: 100% !important; min-width: 0 !important; min-height: 30px !important; height: 30px !important; padding: 2px 6px !important; border-radius: 9px !important; border: 1px solid var(--border); background: var(--surface-subtle); font-size: 12px !important; font-weight: 700 !important; color: var(--text); }
     .tx-row .tx-fee-box { font-weight: 800 !important; text-align: center; }
@@ -374,7 +452,7 @@
     .settings-select { width: auto !important; min-height: 34px !important; padding: 4px 12px !important; border-radius: 999px !important; background: var(--surface-subtle) !important; font-size: 13px !important; font-weight: 700 !important; flex-shrink: 0; }
     .settings-drawer { padding: 10px 2px 12px 46px; border-bottom: 1px solid var(--border); font-size: 12.5px; line-height: 1.55; color: var(--muted); }
 
-    .toast { position: fixed; left: 50%; bottom: calc(84px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); background: var(--text); color: #ffffff; padding: 10px 16px; border-radius: 999px; font-size: 13px; font-weight: 600; z-index: 70; max-width: 90vw; text-align: center; }
+    .toast { position: fixed; left: 50%; bottom: calc(84px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); background: var(--text); color: #ffffff; padding: 10px 16px; border-radius: 999px; font-size: 13px; font-weight: 600; z-index: 90; max-width: 90vw; text-align: center; }
 
     .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: var(--bg); border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 7px 6px calc(10px + env(safe-area-inset-bottom, 0px)); z-index: 30; }
     .nav-btn { background: none; border: none; color: var(--muted); font-size: 11px; font-weight: 700; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 44px; cursor: pointer; padding: 5px 10px; border-radius: 999px; touch-action: manipulation; }
@@ -754,19 +832,19 @@
               <input type="number" inputmode="decimal" id="newTierMax" class="amt-input" data-i18n-placeholder="maxPlaceholder" placeholder="Max ₦" />
               <input type="number" inputmode="decimal" id="newTierFee" class="amt-input" data-i18n-placeholder="feePlaceholder" placeholder="Fee ₦" />
             </div>
-            <button class="btn btn-primary" style="margin-top:8px;" onclick="addTier()" data-i18n="addTier">+ Add Tier</button>
+            <button class="btn btn-primary" id="btnAddTier" style="margin-top:8px;" onclick="addTier()" data-i18n="addTier">+ Add Tier</button>
           </div>
 
-          <!-- App Tutorial Replay -->
-          <div class="settings-row" onclick="openTutorial(0)">
+          <!-- Interactive Demo Walkthrough -->
+          <div class="settings-row" onclick="startInteractiveDemo(0)">
             <span class="settings-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" x2="12.01" y1="17" y2="17"/>
+                <polygon points="5 3 19 12 5 21 5 3"/>
               </svg>
             </span>
             <div class="settings-meta">
-              <div class="settings-title" data-i18n="tutorialTitle">How It Works (Tutorial)</div>
-              <div class="settings-sub" data-i18n="tutorialSub">Charge tiers, overrides, balancing &amp; profit</div>
+              <div class="settings-title" data-i18n="tutorialTitle">Interactive Demo Tour</div>
+              <div class="settings-sub" data-i18n="tutorialSub">Tap guided spots in a safe sample mode</div>
             </div>
             <span class="settings-chevron">›</span>
           </div>
@@ -875,26 +953,42 @@
     </div>
   </div>
 
-  <!-- 4-STEP TUTORIAL MODAL -->
-  <div id="tutorialModal" class="modal-backdrop is-tutorial hidden" role="dialog" aria-modal="true" aria-labelledby="tutTitle">
-    <div class="modal-card">
-      <div class="tut-step-pill" id="tutStepBadge">Step 1 of 4</div>
-      <div class="brand" style="font-size:20px;" id="tutTitle">Set Your Charge Tiers</div>
-      <ul class="tut-bullets" id="tutBullets"></ul>
-      <button type="button" class="btn btn-outline btn-sm hidden" id="tutActionBtn" onclick="runTutorialAction()"></button>
-      <div class="tut-nav">
-        <button type="button" class="btn btn-outline btn-sm" id="tutPrevBtn" onclick="prevTutorialStep()">Back</button>
-        <button type="button" class="btn btn-primary btn-sm" id="tutNextBtn" onclick="nextTutorialStep()">Next</button>
-      </div>
-      <div style="text-align:center; margin-top:8px;">
-        <button type="button" class="link-btn" id="tutSkipBtn" onclick="dismissTutorial(true)">Skip Tutorial</button>
-      </div>
+  <!-- INTERACTIVE DEMO OVERLAY (Spotlight + Hand Pointer + Short Prompt) -->
+  <div id="demoBackdrop" class="demo-backdrop hidden" aria-hidden="true"></div>
+  <div id="demoHand" class="demo-hand hidden" aria-hidden="true">👆</div>
+  <div id="demoTooltip" class="demo-tooltip hidden" role="dialog" aria-live="polite">
+    <div class="demo-tooltip-top">
+      <span class="demo-step-tag" id="demoStepTag">Demo 1/7</span>
+      <button type="button" class="demo-exit-btn" id="demoExitBtn" onclick="exitInteractiveDemo(true)">Exit Demo</button>
+    </div>
+    <div class="demo-tooltip-text" id="demoPrompt">Tap Settings to set your charge tiers.</div>
+    <div class="demo-tooltip-actions">
+      <button type="button" class="btn btn-outline" id="demoSampleBtn" onclick="demoAutoFillStep()">Auto-Fill Sample</button>
+      <button type="button" class="btn btn-primary" id="demoContinueBtn" onclick="demoAdvanceStep()">Next Spot</button>
     </div>
   </div>
 
   <div id="toast" class="toast hidden"></div>
 
   <script>
+    // === 0. SAFE STORAGE & LOCAL DATE HELPERS ===
+    function safeJsonParse(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        if (!raw) return fallback;
+        return JSON.parse(raw);
+      } catch (_) {
+        return fallback;
+      }
+    }
+
+    function formatLocalDate(d = new Date()) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
+    }
+
     // === 1. SUPABASE CONFIG ===
     const SUPABASE_URL = "https://kmbsccoapdqnqfcxpsav.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_xSRnuQrVRj7pjIZ_5rEGBQ_Stsq4G9Y";
@@ -914,7 +1008,7 @@
         gwFooter: "A POS agent's real profit is the fee earned on transactions—SharpBalance makes sure you never lose 1 Kobo.",
         gwMini1: "Instant Cash Reconciliation", gwMini2: "Daily Profit Calculator", gwMini3: "Cloud Sync & Offline Mode",
         navHome: "Home", navBalance: "Balance", navProfit: "Profit", navAnalysis: "Analysis", navSettings: "Settings",
-        localMode: "Sign In Required", cloudSynced: "Cloud Synced",
+        localMode: "Sign In Required", cloudSynced: "Cloud Synced", demoMode: "Demo Mode",
         guestMode: "Not signed in", guestSub: "Tap to sign in or switch account",
         signedInAs: "Signed in as {email}", cloudSyncSub: "Cloud synced (tap to sign out / switch)",
         authSubtitle: "Sign in to sync your POS records across devices.",
@@ -961,25 +1055,16 @@
         historySummary: "{count} tx • Profit {profit} • Total {total}", openBtn: "Open",
         tiersTitle: "My Charge Tiers", tiersSub: "Manage transaction charges", tierUpTo: "{side} up to {max}",
         maxPlaceholder: "Max ₦", feePlaceholder: "Fee ₦", addTier: "+ Add Tier",
-        tutorialTitle: "How It Works (Tutorial)", tutorialSub: "Charge tiers, overrides, balancing & profit",
-        tutStepBadge: "Step {step} of {total}", tutBack: "Back", tutNext: "Next", tutDone: "Done", tutSkip: "Skip Tutorial",
-        tutOpenTiers: "Open My Charge Tiers", tutOpenBalance: "Open Balance Cash", tutOpenProfit: "Open Profit Calc", tutOpenAnalysis: "Open Analysis",
-        tut1Title: "1. Set Your Charge Tiers",
-        tut1B1: "Open Settings → My Charge Tiers before logging transactions.",
-        tut1B2: "Add your fee brackets for Send/Bills and Withdrawal (for example, up to ₦5,000 → ₦100).",
-        tut1B3: "SharpBalance uses these tiers automatically to calculate Auto ₦ on every transaction.",
-        tut2Title: "2. Balance Cash & Override Charges",
-        tut2B1: "Enter Opening Cash, then tap + Send/Bills, + Withdrawal, + Added cash, or + Money removed.",
-        tut2B2: "If you charged a different fee than your tier, type the actual fee into Override (or tick Skip charge if no fee was collected).",
-        tut2B3: "For Added cash and Money removed, type the reason in the Note box under the amount—they are not counted as customer transactions.",
-        tut2B4: "Enter Actual Counted Cash at the bottom to spot shortages or surpluses.",
-        tut3Title: "3. Profit Calc (End of Day)",
-        tut3B1: "Confirm your Opening Cash, Opening Terminal Balance, and Additional Cash Brought In.",
-        tut3B2: "Enter Final Cash at Hand, Closing Terminal Balance, and any Money Removed / Expenses.",
-        tut3B3: "Review Net Stand Growth and Business Profit (adjusted) before closing.",
-        tut4Title: "4. Save Day & Analysis",
-        tut4B1: "Tap Save Day to sync your records to Supabase Cloud.",
-        tut4B2: "Use Analysis (1W, 1M, 6M, 1Y, or custom dates) to review past days and reopen any saved record.",
+        tutorialTitle: "Interactive Demo Tour", tutorialSub: "Tap guided spots in a safe sample mode",
+        demoStepTag: "Demo {step}/{total}", demoExit: "Exit Demo", demoAutoFill: "Auto-Fill Sample", demoNextSpot: "Next Spot", demoFinish: "Finish Demo",
+        demoToastSaved: "Demo complete — your real records were untouched.",
+        demoS1: "Tap Settings to open your charge & app controls.",
+        demoS2: "Tap My Charge Tiers to view or add fee brackets.",
+        demoS3: "Tap + Add Tier (sample ₦5,000 → ₦100 prefilled) to save a bracket.",
+        demoS4: "Tap Balance on the bottom bar to enter daily cash balancing.",
+        demoS5: "Tap + Send/Bills to log a sample ₦5,000 transfer.",
+        demoS6: "Tap Profit on the bottom bar to check end-of-day profit.",
+        demoS7: "Tap Analysis to review saved days & history.",
         languageTitle: "Language", languageSub: "English, Hausa, Français",
         helpTitle: "Help & Support", helpSub: "Chat on WhatsApp · 09137239611",
         aboutTitle: "About SharpBalance", copyrightShort: "© 2026 Ferdicop Global enterprise",
@@ -998,7 +1083,7 @@
         gwFooter: "Ainihin ribar wakilin POS ita ce cajin ma'amala—SharpBalance yana tabbatar ba ka rasa ko kwabo ɗaya ba.",
         gwMini1: "Daidaita Kuɗi Nan Take", gwMini2: "Lissafin Ribar Yau", gwMini3: "Girgije da Yanayin Offline",
         navHome: "Gida", navBalance: "Daidaita", navProfit: "Riba", navAnalysis: "Nazari", navSettings: "Saituna",
-        localMode: "Ana Bukatar Shiga", cloudSynced: "An Yi Sync", guestMode: "Ba a shiga ba", guestSub: "Danna don shiga ko canza asusu",
+        localMode: "Ana Bukatar Shiga", cloudSynced: "An Yi Sync", demoMode: "Yanayin Demo", guestMode: "Ba a shiga ba", guestSub: "Danna don shiga ko canza asusu",
         signedInAs: "An shiga da {email}", cloudSyncSub: "An haɗa da girgije (danna don fita / canza)",
         authSubtitle: "Shiga don daidaita bayanan POS ɗinka a na'urori.", recoverySubtitle: "Shigar da sabon lambobi 6+ na sirri.",
         emailLabel: "Imel", emailPlaceholder: "kai@misali.com", passwordLabel: "Kalmar sirri (lambobi 6+)", newPasswordLabel: "Sabuwar Kalmar Sirri (lambobi 6+)",
@@ -1030,25 +1115,16 @@
         unclosed: "Ba a rufe ba", historySummary: "{count} tx • Riba {profit} • Jimilla {total}", openBtn: "Buɗe",
         tiersTitle: "Tsarin Caji", tiersSub: "Sarrafa caji", tierUpTo: "{side} har zuwa {max}", maxPlaceholder: "Max ₦",
         feePlaceholder: "Caji ₦", addTier: "+ Ƙara Tsari",
-        tutorialTitle: "Yadda Ake Amfani (Koyarwa)", tutorialSub: "Tsarin caji, canza caji, daidaitawa da riba",
-        tutStepBadge: "Mataki {step} na {total}", tutBack: "Baya", tutNext: "Gaba", tutDone: "An gama", tutSkip: "Tsallake",
-        tutOpenTiers: "Buɗe Tsarin Caji", tutOpenBalance: "Buɗe Daidaita Kuɗi", tutOpenProfit: "Buɗe Lissafin Riba", tutOpenAnalysis: "Buɗe Nazari",
-        tut1Title: "1. Saita Tsarin Caji",
-        tut1B1: "Buɗe Saituna → Tsarin Caji kafin fara rubuta ma'amaloli.",
-        tut1B2: "Ƙara cajin Aika/Lissafi da Cira (misali, har zuwa ₦5,000 → ₦100).",
-        tut1B3: "SharpBalance yana amfani da su ta atomatik don lissafin Atomatik ₦.",
-        tut2Title: "2. Daidaita Kuɗi & Canza Caji",
-        tut2B1: "Shigar da Kuɗin Farawa, sannan danna + Aika, + Cira, + Ƙarin kuɗi, ko + Cire.",
-        tut2B2: "Idan cajin ya bambanta, rubuta adadin a Canza (ko alama Tsallake caji).",
-        tut2B3: "A Ƙarin kuɗi da Cire, rubuta dalili a Bayani a ƙarƙashin adadin.",
-        tut2B4: "Shigar da Kuɗin da aka ƙidaya a ƙasa don ganin ragi ko ƙari.",
-        tut3Title: "3. Lissafin Riba",
-        tut3B1: "Tabbatar da Kuɗin Farawa, Na'ura, da Ƙarin Kuɗi.",
-        tut3B2: "Shigar da Kuɗin Ƙarshe, Rufe Na'ura, da Kuɗin da Aka Cire.",
-        tut3B3: "Duba Cigaban Kasuwanci da Ribarmu kafin rufewa.",
-        tut4Title: "4. Ajiye Rana & Nazari",
-        tut4B1: "Danna Ajiye Rana don adanawa a girgije.",
-        tut4B2: "Yi amfani da Nazari don duba ranakun da suka gabata.",
+        tutorialTitle: "Ziyarar Demo Mai Ma'amala", tutorialSub: "Danna wuraren da aka nuna a yanayin gwaji",
+        demoStepTag: "Demo {step}/{total}", demoExit: "Fita Demo", demoAutoFill: "Cika Misali", demoNextSpot: "Wuri na Gaba", demoFinish: "Kammala Demo",
+        demoToastSaved: "An gama demo — ba a taɓa bayanan ka ba.",
+        demoS1: "Danna Saituna don buɗe tsarin caji.",
+        demoS2: "Danna Tsarin Caji don duba ko ƙarawa.",
+        demoS3: "Danna + Ƙara Tsari (misali ₦5,000 → ₦100).",
+        demoS4: "Danna Daidaita a ƙasa don daidaita kuɗi.",
+        demoS5: "Danna + Aika/Lissafi don rubuta ₦5,000.",
+        demoS6: "Danna Riba a ƙasa don duba riba.",
+        demoS7: "Danna Nazari don duba ranakun da aka ajiye.",
         languageTitle: "Harshe", languageSub: "English, Hausa, Français",
         helpTitle: "Taimako", helpSub: "WhatsApp · 09137239611", aboutTitle: "Game da SharpBalance",
         copyrightShort: "© 2026 Ferdicop Global enterprise", copyrightFull: "© 2026 Ferdicop Global enterprise.",
@@ -1065,7 +1141,7 @@
         gwFooter: "Le vrai profit d'un agent POS vient des frais de transaction—SharpBalance vous évite de perdre 1 Kobo.",
         gwMini1: "Réconciliation instantanée", gwMini2: "Calculateur journalier", gwMini3: "Cloud et mode hors ligne",
         navHome: "Accueil", navBalance: "Solde", navProfit: "Profit", navAnalysis: "Analyse", navSettings: "Paramètres",
-        localMode: "Connexion requise", cloudSynced: "Cloud synchronisé", guestMode: "Non connecté", guestSub: "Toucher pour connecter",
+        localMode: "Connexion requise", cloudSynced: "Cloud synchronisé", demoMode: "Mode Démo", guestMode: "Non connecté", guestSub: "Toucher pour connecter",
         signedInAs: "Connecté : {email}", cloudSyncSub: "Synchronisé", authSubtitle: "Connectez-vous.",
         recoverySubtitle: "Nouveau mot de passe (6+ chiffres).", emailLabel: "E-mail", emailPlaceholder: "vous@exemple.com",
         passwordLabel: "Mot de passe (6+ chiffres)", newPasswordLabel: "Nouveau mot de passe (6+ chiffres)",
@@ -1096,25 +1172,16 @@
         unclosed: "Non clôturé", historySummary: "{count} tx • Profit {profit} • Total {total}", openBtn: "Ouvrir",
         tiersTitle: "Paliers", tiersSub: "Frais", tierUpTo: "{side} jusqu'à {max}", maxPlaceholder: "Max ₦",
         feePlaceholder: "Frais ₦", addTier: "+ Ajouter",
-        tutorialTitle: "Guide rapide (Tutoriel)", tutorialSub: "Paliers, ajustement, solde et profit",
-        tutStepBadge: "Étape {step} sur {total}", tutBack: "Retour", tutNext: "Suivant", tutDone: "Terminé", tutSkip: "Passer",
-        tutOpenTiers: "Ouvrir Paliers", tutOpenBalance: "Ouvrir Solde", tutOpenProfit: "Ouvrir Profit", tutOpenAnalysis: "Ouvrir Analyse",
-        tut1Title: "1. Configurer les paliers",
-        tut1B1: "Ouvrez Paramètres → Paliers avant de saisir des opérations.",
-        tut1B2: "Ajoutez vos frais pour Envoi et Retrait (ex. jusqu'à ₦5,000 → ₦100).",
-        tut1B3: "SharpBalance calcule Auto ₦ automatiquement.",
-        tut2Title: "2. Équilibrer & Ajuster les frais",
-        tut2B1: "Saisissez l'Ouverture, puis ajoutez Envoi, Retrait, Ajout ou Retiré.",
-        tut2B2: "Pour un frais différent, saisissez Ajuster (ou cochez Sans frais).",
-        tut2B3: "Pour Ajout et Retiré, ajoutez la note sous le montant.",
-        tut2B4: "Saisissez les Espèces comptées pour voir l'écart.",
-        tut3Title: "3. Calcul du profit",
-        tut3B1: "Vérifiez Ouverture, Terminal et Ajout.",
-        tut3B2: "Saisissez Clôture, Terminal clôture et Retiré.",
-        tut3B3: "Consultez Croissance et Profit ajusté.",
-        tut4Title: "4. Enregistrer & Analyse",
-        tut4B1: "Touchez Enregistrer pour synchroniser avec le cloud.",
-        tut4B2: "Utilisez Analyse pour consulter l'historique.",
+        tutorialTitle: "Visite Démo Interactive", tutorialSub: "Touchez les zones guidées en mode démo",
+        demoStepTag: "Démo {step}/{total}", demoExit: "Quitter", demoAutoFill: "Exemple", demoNextSpot: "Suivant", demoFinish: "Terminer",
+        demoToastSaved: "Démo terminée — vos données réelles sont intactes.",
+        demoS1: "Touchez Paramètres pour ouvrir vos réglages.",
+        demoS2: "Touchez Paliers pour gérer vos frais.",
+        demoS3: "Touchez + Ajouter (exemple ₦5,000 → ₦100).",
+        demoS4: "Touchez Solde en bas pour équilibrer la caisse.",
+        demoS5: "Touchez + Envoi pour ajouter ₦5,000.",
+        demoS6: "Touchez Profit en bas pour voir le profit.",
+        demoS7: "Touchez Analyse pour consulter l'historique.",
         languageTitle: "Langue", languageSub: "English, Hausa, Français",
         helpTitle: "Aide", helpSub: "WhatsApp · 09137239611", aboutTitle: "À propos",
         copyrightShort: "© 2026 Ferdicop Global enterprise", copyrightFull: "© 2026 Ferdicop Global enterprise.",
@@ -1124,7 +1191,8 @@
       }
     };
 
-    let currentLang = localStorage.getItem("sb_lang") || "en";
+    let currentLang = "en";
+    try { currentLang = localStorage.getItem("sb_lang") || "en"; } catch (_) {}
     if (!I18N[currentLang]) currentLang = "en";
 
     function t(key, vars = {}) {
@@ -1155,12 +1223,12 @@
       renderCalc2(false);
       renderHome();
       renderAnalysis();
-      if (isTutorialOpen()) renderTutorialStep();
+      if (demoState.active) positionDemoOverlay();
     }
 
     function setLanguage(lang) {
       currentLang = I18N[lang] ? lang : "en";
-      localStorage.setItem("sb_lang", currentLang);
+      try { localStorage.setItem("sb_lang", currentLang); } catch (_) {}
       applyLanguage();
     }
 
@@ -1180,127 +1248,275 @@
       if (row) row.setAttribute("aria-expanded", String(expanded));
     }
 
-    // === 2B. 4-STEP TUTORIAL ===
-    const TUTORIAL_KEY = "sb_tutorial_done_v1";
-    let tutorialStepIndex = 0;
+    // === 2B. INTERACTIVE DEMO TOUR (SANDBOXED) ===
+    const DEMO_SEEN_KEY = "sb_demo_done_v1";
+    let demoState = {
+      active: false,
+      step: 0,
+      backupTiers: null,
+      backupDrafts: null,
+      backupRecords: null,
+      backupActiveDate: null,
+      backupViewMode: false,
+      rafId: null
+    };
 
-    const TUTORIAL_STEPS = [
-      {
-        titleKey: "tut1Title",
-        bullets: ["tut1B1", "tut1B2", "tut1B3"],
-        actionLabelKey: "tutOpenTiers",
-        action: () => {
-          goTab("settings");
-          toggleTierDrawer(true);
-          const row = document.getElementById("tierRow");
-          if (row) row.scrollIntoView({ behavior: "smooth", block: "start" });
+    const DEMO_STEPS = [
+      { selector: '.nav-btn[data-tab="settings"]', promptKey: "demoS1", tab: "settings", prefill: null, advanceOnTap: true },
+      { selector: '#tierRow', promptKey: "demoS2", tab: "settings", prefill: null, advanceOnTap: true },
+      { selector: '#btnAddTier', promptKey: "demoS3", tab: "settings", advanceOnTap: true, prefill: () => {
+        toggleTierDrawer(true);
+        document.getElementById("newTierSide").value = "deposit";
+        document.getElementById("newTierMax").value = "5000";
+        document.getElementById("newTierFee").value = "100";
+      }},
+      { selector: '.nav-btn[data-tab="balance"]', promptKey: "demoS4", tab: "balance", advanceOnTap: true, prefill: () => {
+        if (!document.getElementById("c1OpeningCash").value) {
+          document.getElementById("c1OpeningCash").value = "50000";
+          syncOpeningAndCalc();
         }
-      },
-      {
-        titleKey: "tut2Title",
-        bullets: ["tut2B1", "tut2B2", "tut2B3", "tut2B4"],
-        actionLabelKey: "tutOpenBalance",
-        action: () => goTab("balance")
-      },
-      {
-        titleKey: "tut3Title",
-        bullets: ["tut3B1", "tut3B2", "tut3B3"],
-        actionLabelKey: "tutOpenProfit",
-        action: () => goTab("profit")
-      },
-      {
-        titleKey: "tut4Title",
-        bullets: ["tut4B1", "tut4B2"],
-        actionLabelKey: "tutOpenAnalysis",
-        action: () => goTab("analysis")
-      }
+      }},
+      { selector: '#btnAddSend', promptKey: "demoS5", tab: "balance", prefill: null, advanceOnTap: false },
+      { selector: '.nav-btn[data-tab="profit"]', promptKey: "demoS6", tab: "profit", advanceOnTap: true, prefill: () => {
+        const d = getWorkingDay(activeDate);
+        d.opening_cash = 50000;
+        d.opening_terminal = 100000;
+        d.closing_cash = 55200;
+        d.closing_terminal = 100000;
+        loadDayIntoUI(activeDate);
+      }},
+      { selector: '.nav-btn[data-tab="analysis"]', promptKey: "demoS7", tab: "analysis", advanceOnTap: true, prefill: () => {
+        records[activeDate] = {
+          record_date: activeDate,
+          opening_cash: 50000,
+          opening_terminal: 100000,
+          cash_added: 0,
+          closing_cash: 55200,
+          closing_terminal: 100000,
+          personal_drawings: 0,
+          transactions: [{ id: 1, side: "deposit", terminalAmount: 5000, overrideCharge: "", skipCharge: false, note: "" }]
+        };
+        openAnalysisPreset(30, false);
+      }}
     ];
 
-    function hasSeenTutorial() {
-      try { return localStorage.getItem(TUTORIAL_KEY) === "1"; } catch (_) { return false; }
+    function markDemoSeen() {
+      try { localStorage.setItem(DEMO_SEEN_KEY, "1"); } catch (_) {}
     }
 
-    function markTutorialSeen() {
-      try { localStorage.setItem(TUTORIAL_KEY, "1"); } catch (_) {}
+    function clearDemoHighlight() {
+      document.querySelectorAll(".demo-spotlight-target").forEach(el => el.classList.remove("demo-spotlight-target"));
     }
 
-    function isTutorialOpen() {
-      const el = document.getElementById("tutorialModal");
-      return Boolean(el && !el.classList.contains("hidden"));
-    }
-
-    function isPaywallOpen() {
-      const el = document.getElementById("paywallModal");
-      return Boolean(el && !el.classList.contains("hidden"));
-    }
-
-    function renderTutorialStep() {
-      const total = TUTORIAL_STEPS.length;
-      tutorialStepIndex = Math.max(0, Math.min(total - 1, tutorialStepIndex));
-      const step = TUTORIAL_STEPS[tutorialStepIndex];
-
-      document.getElementById("tutStepBadge").textContent = t("tutStepBadge", { step: tutorialStepIndex + 1, total });
-      document.getElementById("tutTitle").textContent = t(step.titleKey);
-      document.getElementById("tutBullets").innerHTML = step.bullets.map(k => `<li>${t(k)}</li>`).join("");
-
-      const actionBtn = document.getElementById("tutActionBtn");
-      if (step.actionLabelKey && step.action) {
-        actionBtn.textContent = t(step.actionLabelKey);
-        actionBtn.classList.remove("hidden");
-      } else {
-        actionBtn.classList.add("hidden");
-      }
-
-      const prevBtn = document.getElementById("tutPrevBtn");
-      prevBtn.textContent = t("tutBack");
-      prevBtn.disabled = tutorialStepIndex === 0;
-
-      const nextBtn = document.getElementById("tutNextBtn");
-      nextBtn.textContent = tutorialStepIndex === total - 1 ? t("tutDone") : t("tutNext");
-
-      document.getElementById("tutSkipBtn").textContent = t("tutSkip");
-    }
-
-    function openTutorial(startStep = 0) {
+    function startInteractiveDemo(startStep = 0) {
       if (isPaywallOpen()) return;
-      tutorialStepIndex = Number(startStep) || 0;
-      renderTutorialStep();
-      document.getElementById("tutorialModal").classList.remove("hidden");
-    }
-
-    function prevTutorialStep() {
-      if (tutorialStepIndex > 0) {
-        tutorialStepIndex -= 1;
-        renderTutorialStep();
+      if (!demoState.active) {
+        demoState.backupTiers = JSON.parse(JSON.stringify(tiers));
+        demoState.backupDrafts = JSON.parse(JSON.stringify(drafts));
+        demoState.backupRecords = JSON.parse(JSON.stringify(records));
+        demoState.backupActiveDate = activeDate;
+        demoState.backupViewMode = viewMode;
+        demoState.active = true;
+        document.body.classList.add("demo-active");
+        applyCalculatorLockUI();
+        updateAuthUI();
       }
+      demoState.step = Math.max(0, Math.min(DEMO_STEPS.length - 1, Number(startStep) || 0));
+      document.getElementById("demoBackdrop").classList.remove("hidden");
+      document.getElementById("demoHand").classList.remove("hidden");
+      document.getElementById("demoTooltip").classList.remove("hidden");
+      renderDemoSpotlight();
     }
 
-    function nextTutorialStep() {
-      if (tutorialStepIndex < TUTORIAL_STEPS.length - 1) {
-        tutorialStepIndex += 1;
-        renderTutorialStep();
+    function exitInteractiveDemo(showToastMsg = false) {
+      if (!demoState.active) return;
+      demoState.active = false;
+      if (demoState.rafId) {
+        cancelAnimationFrame(demoState.rafId);
+        demoState.rafId = null;
+      }
+      document.body.classList.remove("demo-active");
+      clearDemoHighlight();
+      document.getElementById("demoBackdrop").classList.add("hidden");
+      document.getElementById("demoHand").classList.add("hidden");
+      document.getElementById("demoTooltip").classList.add("hidden");
+
+      if (demoState.backupTiers) tiers = demoState.backupTiers;
+      if (demoState.backupDrafts) drafts = demoState.backupDrafts;
+      if (demoState.backupRecords) records = demoState.backupRecords;
+      if (demoState.backupActiveDate) activeDate = demoState.backupActiveDate;
+      viewMode = demoState.backupViewMode;
+      editingAmtTxId = null;
+
+      demoState.backupTiers = null;
+      demoState.backupDrafts = null;
+      demoState.backupRecords = null;
+      demoState.backupActiveDate = null;
+
+      applyCalculatorLockUI();
+      updateAuthUI();
+      loadDayIntoUI(activeDate);
+      renderTiers();
+      renderAnalysis();
+      if (showToastMsg) showToast(t("demoToastSaved"));
+    }
+
+    function positionDemoOverlay() {
+      if (!demoState.active) return;
+      const s = DEMO_STEPS[demoState.step];
+      const target = document.querySelector(s.selector);
+      const tip = document.getElementById("demoTooltip");
+      const hand = document.getElementById("demoHand");
+      const topbarEl = document.querySelector(".topbar");
+      const topbarH = (topbarEl ? topbarEl.getBoundingClientRect().height : 64) + 10;
+      const navH = 92;
+
+      document.getElementById("demoStepTag").textContent = t("demoStepTag", { step: demoState.step + 1, total: DEMO_STEPS.length });
+      document.getElementById("demoPrompt").textContent = t(s.promptKey);
+      document.getElementById("demoExitBtn").textContent = t("demoExit");
+      document.getElementById("demoSampleBtn").textContent = t("demoAutoFill");
+      const nextBtn = document.getElementById("demoContinueBtn");
+      nextBtn.textContent = demoState.step === DEMO_STEPS.length - 1 ? t("demoFinish") : t("demoNextSpot");
+
+      if (!target) {
+        tip.style.top = `${topbarH}px`;
+        tip.style.bottom = "auto";
+        return;
+      }
+
+      const rect = target.getBoundingClientRect();
+      hand.style.left = `${Math.min(window.innerWidth - 28, Math.max(28, rect.left + rect.width * 0.72))}px`;
+      hand.style.top = `${Math.min(window.innerHeight - 68, Math.max(topbarH + 14, rect.top + rect.height * 0.55))}px`;
+
+      const tipH = tip.offsetHeight || 128;
+      if (rect.top > topbarH + tipH + 18) {
+        tip.style.top = "auto";
+        tip.style.bottom = `${Math.max(navH, window.innerHeight - rect.top + 14)}px`;
       } else {
-        dismissTutorial(true);
+        tip.style.bottom = "auto";
+        tip.style.top = `${topbarH}px`;
       }
     }
 
-    function runTutorialAction() {
-      const step = TUTORIAL_STEPS[tutorialStepIndex];
-      const action = step && step.action;
-      dismissTutorial(false);
-      if (typeof action === "function") action();
+    function renderDemoSpotlight() {
+      if (!demoState.active) return;
+      clearDemoHighlight();
+      const s = DEMO_STEPS[demoState.step];
+      if (s.tab) goTab(s.tab);
+      if (typeof s.prefill === "function") s.prefill();
+
+      const target = document.querySelector(s.selector);
+      if (target) {
+        target.classList.add("demo-spotlight-target");
+        target.scrollIntoView({ behavior: "auto", block: "center" });
+      }
+      if (demoState.rafId) cancelAnimationFrame(demoState.rafId);
+      demoState.rafId = requestAnimationFrame(() => {
+        demoState.rafId = null;
+        positionDemoOverlay();
+      });
     }
 
-    function dismissTutorial(markDone = true) {
-      if (markDone) markTutorialSeen();
-      document.getElementById("tutorialModal").classList.add("hidden");
+    function demoAutoFillStep() {
+      if (!demoState.active) return;
+      if (demoState.step === 1) {
+        toggleTierDrawer(true);
+      } else if (demoState.step === 2) {
+        document.getElementById("newTierSide").value = "deposit";
+        document.getElementById("newTierMax").value = "5000";
+        document.getElementById("newTierFee").value = "100";
+        addTier();
+      } else if (demoState.step === 4) {
+        addTx("deposit");
+        const day = getWorkingDay(activeDate);
+        if (day.transactions.length) {
+          day.transactions[day.transactions.length - 1].terminalAmount = "5000";
+          editingAmtTxId = null;
+          renderCalc1();
+        }
+      }
+      demoAdvanceStep();
     }
+
+    function demoAdvanceStep() {
+      if (!demoState.active) return;
+      if (demoState.step < DEMO_STEPS.length - 1) {
+        demoState.step += 1;
+        renderDemoSpotlight();
+      } else {
+        markDemoSeen();
+        exitInteractiveDemo(true);
+      }
+    }
+
+    function handleDemoTargetClick(clickedEl) {
+      if (!demoState.active) return false;
+      const s = DEMO_STEPS[demoState.step];
+      const target = document.querySelector(s.selector);
+      if (!target || !clickedEl || !target.contains(clickedEl)) return true;
+
+      // Allow native typing/selection on form controls inside spotlight
+      if (clickedEl.closest("input, select, textarea, label")) return false;
+
+      if (demoState.step === 0) {
+        goTab("settings");
+      } else if (demoState.step === 1) {
+        toggleTierDrawer(true);
+      } else if (demoState.step === 2) {
+        if (!document.getElementById("newTierMax").value) {
+          document.getElementById("newTierSide").value = "deposit";
+          document.getElementById("newTierMax").value = "5000";
+          document.getElementById("newTierFee").value = "100";
+        }
+        addTier();
+      } else if (demoState.step === 3) {
+        goTab("balance");
+      } else if (demoState.step === 4) {
+        addTx("deposit");
+        const day = getWorkingDay(activeDate);
+        if (day.transactions.length) {
+          day.transactions[day.transactions.length - 1].terminalAmount = "5000";
+          editingAmtTxId = null;
+          renderCalc1();
+        }
+        positionDemoOverlay();
+        return true;
+      } else if (demoState.step === 5) {
+        goTab("profit");
+      } else if (demoState.step === 6) {
+        goTab("analysis");
+      }
+
+      if (s.advanceOnTap) demoAdvanceStep();
+      return true;
+    }
+
+    document.addEventListener("click", (e) => {
+      if (!demoState.active) return;
+      if (e.target.closest("#demoTooltip")) return;
+      const s = DEMO_STEPS[demoState.step];
+      const target = document.querySelector(s.selector);
+      if (target && target.contains(e.target) && e.target.closest("input, select, textarea, label")) {
+        return;
+      }
+      e.preventDefault();
+      e.stopPropagation();
+      handleDemoTargetClick(e.target);
+    }, true);
+
+    window.addEventListener("scroll", () => {
+      if (demoState.active) positionDemoOverlay();
+    }, { passive: true });
+
+    window.addEventListener("resize", () => {
+      if (demoState.active) positionDemoOverlay();
+    });
 
     // === 3. STATE & SUBSCRIPTION / DEVICE TRIAL ===
     let currentUser = null;
     let inRecoveryMode = false;
     let subscriptionInfo = { allowed: true, status: "trialing", reason: null, trialEndsAt: null, periodEnd: null };
-    const todayStr = () => new Date().toISOString().slice(0, 10);
+    const todayStr = () => formatLocalDate(new Date());
     let activeDate = todayStr();
     let viewMode = false;
     let editingAmtTxId = null;
@@ -1314,16 +1530,17 @@
       { side: "withdrawal", max: 20000, fee: 200 }
     ];
 
-    let tiers = JSON.parse(localStorage.getItem("sb_tiers") || "null") || defaultTiers;
-    let records = JSON.parse(localStorage.getItem("sb_records") || "{}");
-    let drafts = JSON.parse(localStorage.getItem("sb_drafts") || "{}");
+    let tiers = safeJsonParse("sb_tiers", null) || defaultTiers;
+    let records = safeJsonParse("sb_records", {});
+    let drafts = safeJsonParse("sb_drafts", {});
 
     function getOrCreateDeviceId() {
       const key = "sb_device_id";
-      let id = localStorage.getItem(key);
+      let id = "";
+      try { id = localStorage.getItem(key) || ""; } catch (_) {}
       if (!id || id.length < 16) {
         id = (crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2)}-${Math.random().toString(36).slice(2)}`);
-        localStorage.setItem(key, id);
+        try { localStorage.setItem(key, id); } catch (_) {}
       }
       return id;
     }
@@ -1361,7 +1578,7 @@
     }
 
     function applyCalculatorLockUI() {
-      const locked = Boolean(currentUser && !subscriptionInfo.allowed);
+      const locked = Boolean(currentUser && !subscriptionInfo.allowed && !demoState.active);
       const banner = document.getElementById("calcLockBanner");
       const lockText = document.getElementById("calcLockText");
       const subText = document.getElementById("subStatusText");
@@ -1452,8 +1669,13 @@
       openPaywallModal();
     }
 
+    function isPaywallOpen() {
+      const el = document.getElementById("paywallModal");
+      return Boolean(el && !el.classList.contains("hidden"));
+    }
+
     function openPaywallModal(customReason) {
-      dismissTutorial(false);
+      exitInteractiveDemo(false);
       const titleEl = document.getElementById("paywallTitle");
       const reasonEl = document.getElementById("paywallReason");
       if (titleEl) titleEl.textContent = "Unlock POS Calculators";
@@ -1500,7 +1722,7 @@
 
     function clearLocalAccountCache() {
       records = {}; drafts = {}; editingAmtTxId = null; viewMode = false;
-      localStorage.removeItem("sb_records"); localStorage.removeItem("sb_drafts");
+      try { localStorage.removeItem("sb_records"); localStorage.removeItem("sb_drafts"); } catch (_) {}
     }
 
     function emptyDay(date) {
@@ -1526,9 +1748,12 @@
     }
 
     function saveLocal() {
-      localStorage.setItem("sb_tiers", JSON.stringify(tiers));
-      localStorage.setItem("sb_records", JSON.stringify(records));
-      localStorage.setItem("sb_drafts", JSON.stringify(drafts));
+      if (demoState.active) return;
+      try {
+        localStorage.setItem("sb_tiers", JSON.stringify(tiers));
+        localStorage.setItem("sb_records", JSON.stringify(records));
+        localStorage.setItem("sb_drafts", JSON.stringify(drafts));
+      } catch (_) {}
     }
 
     let toastTimer = null;
@@ -1576,7 +1801,7 @@
 
       sb.auth.onAuthStateChange((event) => {
         if (event === "PASSWORD_RECOVERY") {
-          dismissTutorial(false);
+          exitInteractiveDemo(false);
           document.getElementById("appShell").classList.add("hidden");
           document.getElementById("gatewayView").classList.add("hidden");
           document.getElementById("authView").classList.remove("hidden");
@@ -1592,13 +1817,13 @@
         currentUser = session.user;
         await pullFromCloud();
         await syncDeviceTrialAndSubscription();
-        showApp(true);
+        showApp();
         return;
       }
       document.getElementById("gatewayView").classList.remove("hidden");
     }
 
-    function showApp(allowAutoTutorial = false) {
+    function showApp() {
       if (!currentUser) {
         document.getElementById("appShell").classList.add("hidden");
         document.getElementById("authView").classList.remove("hidden");
@@ -1611,9 +1836,6 @@
       applyCalculatorLockUI();
       loadDayIntoUI(activeDate);
       applyLanguage();
-      if (allowAutoTutorial && !hasSeenTutorial() && !isPaywallOpen()) {
-        openTutorial(0);
-      }
     }
 
     async function handleLogin() {
@@ -1630,7 +1852,7 @@
       clearLocalAccountCache();
       await pullFromCloud();
       await syncDeviceTrialAndSubscription();
-      showApp(true);
+      showApp();
     }
 
     async function handleSignup() {
@@ -1672,12 +1894,12 @@
     }
 
     async function signOutOrLogin() {
+      exitInteractiveDemo(false);
       if (sb) await sb.auth.signOut();
       currentUser = null;
       subscriptionInfo = { allowed: true, status: "trialing", reason: null, trialEndsAt: null, periodEnd: null };
       clearLocalAccountCache();
       closePaywallModal();
-      dismissTutorial(false);
       setRecoveryMode(false);
       updateAuthUI();
       document.getElementById("appShell").classList.add("hidden");
@@ -1688,12 +1910,16 @@
       const badge = document.getElementById("syncBadge");
       const title = document.getElementById("accountEmailText");
       const sub = document.getElementById("accountSubText");
+      if (badge) {
+        badge.classList.toggle("is-demo", demoState.active);
+        if (demoState.active) badge.textContent = t("demoMode");
+        else if (currentUser) badge.textContent = subscriptionInfo.allowed ? t("cloudSynced") : "Trial Locked";
+        else badge.textContent = t("localMode");
+      }
       if (currentUser) {
-        if (badge) badge.textContent = subscriptionInfo.allowed ? t("cloudSynced") : "Trial Locked";
         if (title) title.textContent = t("signedInAs", { email: currentUser.email });
         if (sub) sub.textContent = t("cloudSyncSub");
       } else {
-        if (badge) badge.textContent = t("localMode");
         if (title) title.textContent = t("guestMode");
         if (sub) sub.textContent = t("guestSub");
       }
@@ -1759,7 +1985,7 @@
 
     // === 5. NAVIGATION & GATING ===
     function goTab(tab) {
-      if ((tab === "balance" || tab === "profit") && currentUser && !subscriptionInfo.allowed) {
+      if (!demoState.active && (tab === "balance" || tab === "profit") && currentUser && !subscriptionInfo.allowed) {
         openPaywallModal();
         return;
       }
@@ -1775,7 +2001,7 @@
       activeDate = date;
       editingAmtTxId = null;
       if (drafts[date] && hasContent(drafts[date])) { viewMode = false; loadDayIntoUI(date); return; }
-      if (currentUser && sb) await fetchDayFromCloud(date);
+      if (!demoState.active && currentUser && sb) await fetchDayFromCloud(date);
       viewMode = Boolean(records[date]);
       loadDayIntoUI(date);
     }
@@ -1787,7 +2013,7 @@
     function getActiveData(date) { return (viewMode && records[date]) ? records[date] : getWorkingDay(date); }
 
     function enableEditMode() {
-      if (currentUser && !subscriptionInfo.allowed) return openPaywallModal();
+      if (!demoState.active && currentUser && !subscriptionInfo.allowed) return openPaywallModal();
       if (!records[activeDate]) { viewMode = false; loadDayIntoUI(activeDate); return; }
       drafts[activeDate] = JSON.parse(JSON.stringify(records[activeDate]));
       saveLocal();
@@ -1812,7 +2038,7 @@
     }
 
     function addTx(side) {
-      if (currentUser && !subscriptionInfo.allowed) return openPaywallModal();
+      if (!demoState.active && currentUser && !subscriptionInfo.allowed) return openPaywallModal();
       if (viewMode) return;
       const day = getWorkingDay(activeDate);
       const id = Date.now() + Math.floor(Math.random() * 1000);
@@ -1823,7 +2049,7 @@
     }
 
     function startEditAmt(id) {
-      if (currentUser && !subscriptionInfo.allowed) return openPaywallModal();
+      if (!demoState.active && currentUser && !subscriptionInfo.allowed) return openPaywallModal();
       if (viewMode) return;
       editingAmtTxId = id;
       renderCalc1();
@@ -1949,7 +2175,7 @@
         }).join("");
       }
 
-      if (editingAmtTxId) {
+      if (editingAmtTxId && !demoState.active) {
         const el = document.getElementById("tx-amt-" + editingAmtTxId);
         if (el && document.activeElement !== el) el.focus();
       }
@@ -2014,6 +2240,11 @@
     }
 
     async function saveCurrentDay() {
+      if (demoState.active) {
+        markDemoSeen();
+        exitInteractiveDemo(true);
+        return;
+      }
       if (currentUser && !subscriptionInfo.allowed) return openPaywallModal();
       if (!currentUser || !sb) { showToast(t("guestMode")); signOutOrLogin(); return; }
       const day = getWorkingDay(activeDate);
@@ -2069,8 +2300,8 @@
 
     function openAnalysisPreset(days, navigate = true) {
       const end = new Date(); const start = new Date(); start.setDate(end.getDate() - (days - 1));
-      document.getElementById("rangeStart").value = start.toISOString().slice(0, 10);
-      document.getElementById("rangeEnd").value = end.toISOString().slice(0, 10);
+      document.getElementById("rangeStart").value = formatLocalDate(start);
+      document.getElementById("rangeEnd").value = formatLocalDate(end);
       renderAnalysis();
       if (navigate) goTab("analysis");
     }
@@ -2120,7 +2351,7 @@
 
     async function openSavedDay(date) {
       activeDate = date; editingAmtTxId = null; document.getElementById("activeDate").value = date;
-      if (currentUser && sb) await fetchDayFromCloud(date);
+      if (!demoState.active && currentUser && sb) await fetchDayFromCloud(date);
       viewMode = Boolean(records[date]); loadDayIntoUI(date); goTab("balance");
     }
 
